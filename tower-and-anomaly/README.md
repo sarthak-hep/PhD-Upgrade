@@ -84,3 +84,21 @@ python3 check_ope.py
 ```
 
 [The script](check_ope.py) expands the contact functions with rational arithmetic. It recovers the dimension shifts from the logarithmic coefficients and the OPE corrections from the remaining terms. Only then does it compare the 29 rules with the saved output, separately for the base solution and the five deformations. The check covers powers through six in each variable.
+
+## How many OPE entries fix the answer?
+
+Hold the reference solution $f_7$ fixed. Vary the coefficients of $H_{13},H_{15},H_{17},H_{19}^{(1)},H_{19}^{(2)}$. These are the five directions left by the short-distance and Barnes constraints. No additional condition from `eq16` is used.
+
+Each OPE entry in the finite expansion changes linearly in those five coefficients. Of 29 entries, the protected coefficient `a1[D,D]` is constant and eight orientations repeat a response already present. This leaves **20 distinct nonzero rows**. Nine are shifts per chiral weight and eleven are corrections to block coefficients.
+
+```sh
+python3 five_rows.py
+```
+
+[The script](five_rows.py) reconstructs the responses from the contact expansion at two cutoffs, checks that they agree, clears denominators row by row and evaluates all $\binom{20}{5}=15{,}504$ five-row determinants over the integers. Every determinant is nonzero.
+
+Consequently any five of the 20 response rows determine the deformation. Any four leave a direction along which **each remaining distinct response changes**. If one further row were constant along that direction, the corresponding five-row determinant would vanish. The [notebook](../verification/one_check.ipynb) gives an explicit example of a surviving deformation.
+
+This result concerns exact input data, through degree six in each variable, in this particular affine family. It does not settle physical admissibility, resolve operator mixing or bound the effects of finite precision. In the [channel selection experiment](../verification/selection/), different invertible choices amplify error by very different amounts.
+
+[Return to the spectrum calculation](../README.md#6-reading-the-spectrum) · [Research portfolio](../PORTFOLIO.md)

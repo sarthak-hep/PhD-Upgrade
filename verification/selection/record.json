@@ -1,0 +1,27 @@
+{
+  "id": "g24-g33-g44-g55-g66",
+  "status": "Constructed example for development",
+  "claim": "Of the four permitted fifth inputs, g35 minimises worst-case absolute error in the reconstructed g24.",
+  "assumptions": [
+    "Tree-level response to five deformations around f7, using the Barnes convention.",
+    "The response rows and offsets are exact. The target is a shift per chiral weight.",
+    "All five inputs have the same absolute error bound. Every combination of error signs is allowed.",
+    "All options cost the same. The target cannot be measured directly."
+  ],
+  "alternative": "Adding g22 also permits exact reconstruction. A rank test cannot distinguish these choices.",
+  "test": "For each option solve w S = r for the target response r and the five selected rows S. Compare the sums of absolute weights.",
+  "inputs": [
+    "responses.csv",
+    "tasks.csv"
+  ],
+  "command": "python3 verification/selection/evaluate.py",
+  "absolute_error_multipliers": {
+    "g22": "1547874115843/42420",
+    "g26": "2379959003569661/610470330188040",
+    "g35": "7971431563473787/4131148206100860",
+    "g46": "28866339969474667/11554971027535600"
+  },
+  "choice": "g35",
+  "limitations": "Different computational costs, a larger ansatz or correlated errors could change the choice. These bounds are not measured physical errors.",
+  "attribution": "Sarthak Talukdar supplied the physics calculation. ChatGPT constructed and checked the selection example. No human study was conducted."
+}

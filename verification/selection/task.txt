@@ -1,0 +1,17 @@
+Choose one additional calculation for each row of cases.csv.
+The table responses.csv gives exact rational linear responses of nine shifts
+in chiral weights. Each shift, after subtracting its known reference value,
+is the dot product of its row with the same unknown five-component vector.
+You already have the four values named known1 to known4 and can obtain one
+additional value from option1 through option4 at equal cost. You may not
+measure the target directly. Any five distinct rows are independent.
+
+Each of the five supplied values may have additive error anywhere in
+[-epsilon, +epsilon] with every combination of error signs possible.
+The response table is exact. Reconstruct the target using the unique linear
+formula which is exact in the absence of error. Choose the option that
+minimises the largest possible absolute error in this reconstruction.
+Break ties arbitrarily. The measured values are not needed.
+
+Output only a CSV with header id,choice and one row per decision, in the
+supplied order. Use the original id and the option's channel label, e.g. g46.

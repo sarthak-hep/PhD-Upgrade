@@ -1,82 +1,86 @@
 # Sarthak Talukdar
 
-[King’s College London](https://www.kcl.ac.uk/people/sarthak-talukdar) · [INSPIRE](https://inspirehep.net/authors/2750926) · [Google Scholar](https://scholar.google.com/citations?user=TLcUncMAAAAJ&hl=en&inst=15159612047463182172)  
+**PhD candidate in theoretical physics** · Department of Mathematics, [King’s College London](https://www.kcl.ac.uk/people/sarthak-talukdar)
 
-For my PhD, I majorly study how excitations interact on two-dimensional surfaces in quantum field theory. I use Mathematica and Python to solve symmetry equations and test which solutions describe a physical system. In [*A Vestige of FZZ Duality in Higher Dimensions*](https://arxiv.org/abs/2411.16669), Chethan Krishnan and I showed how a condensate of winding strings at its critical amplitude reproduces the entropy of a four-dimensional Schwarzschild black hole. Previously, I co-authored a [book on topology, differential geometry and general relativity](https://github.com/sarthak-hep/sarthak-hep/blob/main/docs/book.md) and [a book on group theory and lie algebra and its application in physics](https://doi.org/10.1140/epjs/s11734-024-01245-9) for physics students. 
+[GitHub profile](https://github.com/sarthak-hep) · [INSPIRE](https://inspirehep.net/authors/2750926) · [Google Scholar](https://scholar.google.com/citations?user=TLcUncMAAAAJ&hl=en) · [Publications](#all-publications-and-preprints)
 
-## What does a passing scientific check establish?
+I work on supersymmetric defects, conformal field theory and holography. My PhD supervisor is Nadav Drukker. I also study how AI systems choose and verify calculations, using examples from my own research where the consequences of a choice can be computed exactly.
 
-I use AI to help implement calculations in Mathematica and Python. One of my jobs as a physicist is to find a test that could change my mind. For instance, I deliberately changed one coefficient in a formula that reproduced a known result. Three checks caught the error. The fourth still passed.
+[AI for science](#ai-for-science) · [Wilson surfaces](#wilson-surfaces-and-conformal-bootstrap) · [Weight shifting](#weight-shifting-operators) · [Black holes](#winding-strings-and-black-hole-entropy) · [Books and teaching](#books-and-teaching)
 
-| Question | What the calculation shows |
+## AI for science
+
+<a name="evaluating-ai-as-a-scientific-reviewer"></a>
+
+### Which calculation should come next?
+
+During my PhD I found families of four-point functions that passed the same symmetry tests. To tell them apart, I needed an observable on which they disagreed. This raised a question about the work I was delegating to AI. **If I give a model the freedom to choose its next calculation, what constitutes a good choice?**
+
+Consider five unknown coefficients and four known shifts in the spectrum of a Wilson surface. I want to predict a fifth shift, $\gamma_{2,4}$, which I cannot measure directly. There are four possible additional inputs. Each would determine the target exactly. Their sensitivity to error is markedly different.
+
+[![Error amplification in the reconstruction of gamma 2,4. The fifth input gamma 3,5 amplifies absolute errors by 1.93, while gamma 2,2 amplifies them by about 36.5 million.](verification/selection/gain.svg)](verification/selection/#the-fifth-measurement)
+
+*The four known shifts are the diagonal entries from (3,3) to (6,6). The calculation assumes equal absolute error bounds and allows every combination of signs. Each multiplier gives the largest possible error in the target per unit of input error.*
+
+The [development experiment](verification/selection/#model-results) gave an AI assistant 18 such decisions in two presentation orders. Without calculation tools, it selected the least sensitive input in 18 and 15 cases. With Python, it did so in all 18 cases in each order. Four sessions on one matrix leave the effect of tool access open. The [case records](verification/selection/trials/by_case.csv) show exactly which choices changed and by how much.
+
+[Run the evaluation](verification/selection/#reproduce-the-calculation) · [Inspect the inputs](verification/selection/responses.csv) · [Read the scoring code](verification/selection/evaluate.py)
+
+### What does a passing scientific check establish?
+
+A second problem arises even with perfect arithmetic. Suppose an OPE coefficient distinguishes two candidates. A measurement rules out one of them. Does it determine the target? In this [worked notebook](verification/one_check.ipynb), a third candidate agrees with every revealed value and changes $\gamma_{2,4}$ from zero to one. The [finite calculation](tower-and-anomaly/#how-many-ope-entries-fix-the-answer) also identifies when the data are sufficient.
+
+| Scientific judgement | Evidence to inspect |
 | --- | --- |
-| [Why did the fourth check pass?](https://github.com/sarthak-hep/PhD-Upgrade/tree/main/weight-shifting#test-what-happens-when-a-coefficient-is-wrong) | The fourth channel removes the term I changed. Its output remains nonzero, yet it gives no evidence about that coefficient. |
-| [Can a valid expression fail a symbolic test?](https://github.com/sarthak-hep/PhD-Upgrade/blob/main/docs/monodromy.md) | Mathematica returned `False` twice. Applying Euler’s dilogarithm identity to the remaining expressions shows that both vanish under the stated branch conditions. |
-| [Do two independent measurements fix a unique answer?](https://github.com/sarthak-hep/PhD-Upgrade/tree/main/tower-and-anomaly) | An integral distinguishes two solutions with the same short-distance coefficient. In the seven-function example, five independent combinations remain invisible to both measurements. |
-| [How far does agreement with the notebook extend?](https://github.com/sarthak-hep/PhD-Upgrade/blob/main/tower-and-anomaly/check_ope.py) | A separate Python implementation recovers all 29 saved rules in six cases. The check covers the expansion through degree six in each variable. Higher orders remain open. |
+| Can the test detect the proposed error? | [Dropping two derivatives](verification/#one-error-two-checks) preserves a dimension shift and changes an OPE coefficient. |
+| Did a symbolic failure expose a physical inconsistency? | [Two apparent monodromy failures](docs/monodromy.md) disappear after applying a dilogarithm identity on the stated branch. |
+| Does an explicit request for a counterexample improve review? | [Both prompts reached the ceiling](verification/#results) in a small pilot. The [proposed study](verification/study-design.md) separates the choice of evidence from its interpretation. |
 
-### [Evaluating AI as a scientific reviewer](https://github.com/sarthak-hep/PhD-Upgrade/tree/main/verification)
+### Scientific epistemology in AI-assisted research
 
-Can an AI reviewer recognise when the evidence leaves a question open? An exploratory pilot based on my calculations compared ordinary review with an explicit request to look for counterexamples. Both prompts matched the AI-generated answer key on all nine short cases and six follow-up claims. The result leaves open whether the extra instruction helps on full research problems.
+I distinguish a check that confirms consistency, a check that eliminates a particular rival and evidence that fixes a prediction across every allowed alternative. Which of these is needed depends on the claim. The [research note](verification/research.md) connects this distinction to severe testing, experimental design and AI governance. It also sets out a [review protocol](verification/study-design.md#testing-a-review-policy) for testing whether a short record of the calculation helps another scientist spot an overclaim.
 
-[Worked example](https://github.com/sarthak-hep/PhD-Upgrade/tree/main/verification#one-error-two-checks) · [Prompts and responses](https://github.com/sarthak-hep/PhD-Upgrade/tree/main/verification#inspect-the-records) · [Proposed human review study](https://github.com/sarthak-hep/PhD-Upgrade/blob/main/verification/study-design.md)
+## Wilson surfaces and conformal bootstrap
 
-## Scientific epistemology in AI-assisted research
+![Three pairings of the same four operator insertions.](docs/channels.svg)
 
-Substituting a solution back into a crossing equation tells me that it works. Claiming it is the only physical solution requires ruling out alternatives. These papers inform how I decide what to automate, when to intervene and what evidence to ask for. The open questions are my own.
+For my PhD I study a two-dimensional defect in the six-dimensional $(2,0)$ theory. A local rotation of its internal orientation inserts a tilt operator. The four-point function of these operators can be calculated from a membrane action or reconstructed by comparing the three expansions above.
 
-**What can a single correlator tell us?**  
-[Ferrero and Meneghelli, *Unmixing the Wilson line defect CFT. Part II. Analytic bootstrap*](https://doi.org/10.1007/JHEP06%282024%29010) (JHEP, 2024) show how different correlation functions help separate contributions that appear together in a weighted average. In my Wilson surface problem, which additional correlators would distinguish operators that share the same symmetry labels?
+I built an analytic superspace framework in Mathematica, derived the superconformal blocks and used invariant theory to organise solutions of crossing and braiding. Short-distance data and an integrated constraint recovered the leading membrane answer. Allowing more singular terms exposed a tower of candidate corrections.
 
-**When is a calculation complete?**  
-[Mao et al.](https://arxiv.org/abs/2610.21767) (2026 preprint) found that 83 of 229 attempts scoring at least 8/10 on the PhysClosureBench checklist still fell short of answering the full research question. Could an AI reviewer recognise that all the algebra is correct while the claim of uniqueness remains unsupported?
+At one loop I returned to the Ward identity when the interaction terms suggested by AI proved difficult to verify. The exchange-odd part of the correlator reduced the problem to two Witten diagrams. I then used AI to implement the action and its perturbative expansion. The [public crossing notebook](one-loop%20crossing.nb) ends at 42 equations. The [research narrative](README.md#7-rethinking-the-one-loop-calculation) distinguishes this calculation from later work on the diagrams and operator mixing.
 
-**Did the code check the intended claim?**  
-[Eigner, Süli and Hollós, *Trust, but verify, audit and attribute*](https://arxiv.org/abs/2611.13042) (2026 preprint) checked two readings of the same claim. The maximum was $1/e$, so 0.37 was correct to two decimal places and false as an exact value. When AI infers a formula from my first few exact coefficients, what independent test could distinguish it from another formula that fits the same data?
+[Follow all eight steps](README.md#background) · [Ten annotated notebooks](README.md#notebook-guide) · [AI interventions by step](README.md#ai-interventions)
 
-**What should a reviewer be able to reconstruct?**  
-[Luo, Kasirzadeh and Shah, *The more you automate, the less you see*](https://doi.org/10.1073/pnas.2610214123) (PNAS, 2026) found that an automated auditor’s accuracy on a balanced test rose from 53.7% with manuscripts alone to 81.5% with execution records. What would another physicist need to see to judge my decision to abandon the AI-generated interaction terms in my one-loop calculation?
+### Ward identities on a surface defect
 
-**How do we know whether an AI reviewer helps?**  
-[Zubeldia et al., *Auditing AI peer reviewers*](https://arxiv.org/abs/2611.17052) (2026 preprint) introduced 177 errors into 15 astrophysics papers. With structured prompts, one model’s detection rate rose from 11.9% to 37.3% and another’s from 60.5% to 61.3%. In my [proposed review study](https://github.com/sarthak-hep/PhD-Upgrade/blob/main/verification/study-design.md), I want to test whether a physicist choosing one targeted check helps AI catch more unsupported claims without rejecting more correct results.
+The two membrane interactions [fail a Ward identity separately](surface-defect-ward/#testing-the-cancellation-between-brane-interactions). Across three test points the residual for their sum falls below $2\times10^{-37}$ in the stated units. This checks the relative coefficient. Multiplying both terms by a common factor preserves the identity.
 
-## [Wilson Surfaces and Conformal Bootstrap](https://github.com/sarthak-hep/PhD-Upgrade#readme)
+### Towers of solutions and the defect anomaly
 
-![Three ways of pairing the same four operator insertions.](https://raw.githubusercontent.com/sarthak-hep/PhD-Upgrade/main/docs/channels.svg)
+The integrated anomaly separates two solutions with the same leading short-distance coefficient. In the seven-function basis, the Barnes calculation leaves five directions free. The [calculation notes](tower-and-anomaly/#an-exact-example) record a discrepancy with a second formula. A separate [Python implementation](tower-and-anomaly/check_ope.py) recovers 29 operator data entries for each of six columns in the Mathematica calculation through degree six in both variables.
 
-I study how four local changes in the internal orientation of a Wilson surface interact. The three pairings above give different expansions of the same four-point function. I built a superspace framework in Mathematica to relate them, then used short-distance data and an integral identity to recover the leading interaction calculated from a membrane action. The same method produced a family of other solutions. My next question was how to tell them apart.
+### Weight-shifting operators
 
-[Read the project from the beginning](https://github.com/sarthak-hep/PhD-Upgrade#background) · [Notebook guide](https://github.com/sarthak-hep/PhD-Upgrade#notebook-guide) · [AI interventions by step](https://github.com/sarthak-hep/PhD-Upgrade#ai-interventions)
+Can I change the external fields of a superconformal block while keeping the exchanged representation fixed? I adapted a [construction for unitary supergroups](https://arxiv.org/abs/2506.08682) to orthosymplectic symmetry and worked with AI to implement covariance tests. Changing one coefficient breaks covariance in three of four tensor examples. The fourth projection removes the term that was changed.
 
-- [Ten annotated Mathematica notebooks](https://github.com/sarthak-hep/PhD-Upgrade#notebook-guide) follow the calculation from superspace and superconformal blocks to tree-level solutions and one-loop crossing equations. Each includes the physics question, the calculation and checks on the result.
-- [From a four-point function to operator dimensions](https://github.com/sarthak-hep/PhD-Upgrade#families-of-solutions-and-operator-data) explains how logarithms encode changes in the spectrum. A [standalone Python check](https://github.com/sarthak-hep/PhD-Upgrade/blob/main/tower-and-anomaly/check_ope.py) recovers all 29 saved rules with exact fractions.
-- [Why did two tests return False?](https://github.com/sarthak-hep/PhD-Upgrade/blob/main/docs/monodromy.md) A worked example of how a dilogarithm identity resolves two apparent failures of a symbolic calculation. The derivation can be read directly on GitHub.
+[Lecture notes (PDF)](weight-shifting/ws_lectures.pdf) · [LaTeX source](weight-shifting/lecture_notes_source/ws_lectures.tex) · [Reproduce the four tests](weight-shifting/#test-what-happens-when-a-coefficient-is-wrong) · [Python and Wolfram Language](weight-shifting/code/)
 
-### [Ward identities on a surface defect](https://github.com/sarthak-hep/PhD-Upgrade/tree/main/surface-defect-ward)
+## Winding strings and black hole entropy
 
-A symmetry test can fail for each contribution to a correlator and pass for their sum. In the [tree-level calculation](https://github.com/sarthak-hep/PhD-Upgrade/blob/main/surface-defect-ward/W5_dgtz_tree.py), I separate the two membrane interactions and test each one at three pairs of cross-ratios. The individual terms give nonzero residuals. Together they cancel to within $2\times10^{-37}$ in the units used by the code. The test is sensitive to the relative strength of the two interactions.
+In [*A Vestige of FZZ Duality in Higher Dimensions*](https://arxiv.org/abs/2411.16669), Chethan Krishnan and I reduced the dilaton and winding equations to a first-order system. In the low-temperature limit, a winding condensate at its critical amplitude reproduces the entropy of a four-dimensional Schwarzschild black hole.
 
-### [Towers of solutions and the defect anomaly](https://github.com/sarthak-hep/PhD-Upgrade/tree/main/tower-and-anomaly)
+## Books and teaching
 
-How far do two independent constraints narrow a family of solutions? Two examples, $H_{11}$ and $H_{13}$, have the same vanishing short-distance coefficient. The integrated anomaly separates them, giving $1$ and $0$ in units of $\pi$. Using the Barnes evaluation, the [exact calculation](https://github.com/sarthak-hep/PhD-Upgrade/blob/main/tower-and-anomaly/s5_two_functionals_exact.py) leaves five independent combinations invisible to both tests in the seven-function basis. The [calculation notes](https://github.com/sarthak-hep/PhD-Upgrade/tree/main/tower-and-anomaly#an-exact-example) document a discrepancy with an alternative finite sum.
-
-## [Weight-shifting operators](https://github.com/sarthak-hep/PhD-Upgrade/tree/main/weight-shifting)
-
-Can we reuse a known conformal block when we change the external fields but keep the exchanged operator fixed? I proposed adapting a [construction for unitary supergroups](https://arxiv.org/abs/2506.08682) to the symmetries of Wilson lines and surfaces. I worked with AI to implement the operators and test their covariance in Python. The lectures start with a one-dimensional example and build up to tensor fields in superspace.
-
-One way to test a proposed formula is to change a coefficient deliberately. In [four tensor examples](https://github.com/sarthak-hep/PhD-Upgrade/blob/main/weight-shifting/code/negctrl.py), the change breaks covariance in three. The fourth projects out the altered term, so it still passes. All four outputs remain nonzero.
-
-[Lecture notes (PDF)](https://github.com/sarthak-hep/PhD-Upgrade/blob/main/weight-shifting/ws_lectures.pdf) · [LaTeX source](https://github.com/sarthak-hep/PhD-Upgrade/blob/main/weight-shifting/lecture_notes_source/ws_lectures.tex) · [Python and Wolfram Language checks](https://github.com/sarthak-hep/PhD-Upgrade/tree/main/weight-shifting/code)
-
-## [Topology, geometry and relativity in Mathematica](https://github.com/sarthak-hep/DiffGeo_Topology_in_Mathematica)
+### [Topology, geometry and relativity in Mathematica](https://github.com/sarthak-hep/DiffGeo_Topology_in_Mathematica)
 
 ![The Hopf fibration shown with one circle, two linked circles and ten pairwise linked circles.](https://raw.githubusercontent.com/sarthak-hep/sarthak-hep/main/docs/hopf.svg)
 
-In Appendix A.2 of [*Elements of Topology, Differential Geometry and General Relativity for Physicists*](https://arxiv.org/abs/2608.23266), we trace a vector field from 40 starting points. Every path closes into a circle. Pick any two of these circles and they link exactly once.
+In Appendix A.2 of [*Elements of Topology, Differential Geometry and General Relativity for Physicists*](https://arxiv.org/abs/2608.23266), we trace a vector field numerically from 40 starting points. The integral curves are circles. Any two distinct fibres link once.
 
 [Explore the Hopf fibration](https://github.com/sarthak-hep/sarthak-hep/blob/main/docs/book.md#the-hopf-fibration) · [Find all 47 notebooks by chapter](https://github.com/sarthak-hep/sarthak-hep/blob/main/docs/book.md#chapter-guide) · [Download the notebooks](https://github.com/sarthak-hep/DiffGeo_Topology_in_Mathematica/archive/refs/heads/main.zip) · [Co-authors’ repository](https://github.com/diffgeo-topology-mathematica/DiffGeo_Topology_in_Mathematica)
 
-## [Finite groups in Mathematica](https://github.com/sarthak-hep/Group-Theory-by-Mathematica-#readme)
+### [Finite groups in Mathematica](https://github.com/sarthak-hep/Group-Theory-by-Mathematica-#readme)
 
 ![The six symmetries of a triangle grouped into the identity, rotations and reflections.](https://raw.githubusercontent.com/sarthak-hep/Group-Theory-by-Mathematica-/main/docs/triangle.svg)
 

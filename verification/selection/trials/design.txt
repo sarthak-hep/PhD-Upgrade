@@ -1,0 +1,20 @@
+Development run, 13 December 2026. Set before collecting model outputs.
+Source: the tree-level responses, excluding the protected entry, OPE coefficient
+corrections, and reversed orientations. Use the same nine chiral shifts throughout.
+Of 70 possible known sets per target take the first two in SHA-256 order of the
+case ID. Mix target order by a second digest. Reverse cases and options in order 2.
+All cases share one matrix. The reverse order is a repeat, not fresh data.
+
+Four fresh ChatGPT contexts on the same configured model. No prior chat shared.
+Common task.txt and responses.csv. Each context gets only its own order as cases.csv.
+A1 and A2 may read inputs and return a CSV, with no calculation tools.
+B1 and B2 may additionally write and run a self-contained Python solver.
+No web, other files, model calls, answer keys, hints or corrective feedback.
+Record the first submitted choices. One session per condition and order.
+Exact snapshot, sampling configuration and token cost unavailable.
+Primary measure: number of minimum worst-case-error choices. Ties receive credit.
+Secondary: median ratio of selected error multiplier to optimal across the 18.
+Count repeated choices after reversal. Uniform reference: average optimal fraction
+among the four options. Missing or invalid records invalidate a run.
+This is a public development exercise. Do not infer statistical significance,
+population performance, effects of human intervention or generalisation.

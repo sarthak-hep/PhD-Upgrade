@@ -1,44 +1,52 @@
-# Proposed study of human intervention in AI review
+# Who should choose the next check?
 
-[Back to the pilot](README.md) · [Empty review log](review-log.csv)
+[Research note](research.md) · [Completed development runs](selection/#model-results) · [Review log](review-log.csv) · [Example evidence record](selection/record.json)
 
-**Status** — proposed. No human reviewers have participated. The [short cases and excerpts](README.md#inspect-the-records) are public development examples and would be excluded from this study.
+**Proposed feasibility study.** No human reviewers have taken part. The original [review exercises](README.md#results), the [worked example](one_check.ipynb) and the [channel selection task](selection/) are public development material. They will be excluded from the evaluation set.
 
-The question is whether a physicist who selects a targeted check can prevent an AI reviewer from accepting a claim that the evidence leaves open. A second question is what that intervention costs in time and how often it overturns a correct judgement.
+The first question is whether a physicist selects more informative evidence than an AI system under a fixed budget. The second is whether the same evidence leads a physicist and an AI reviewer to different conclusions. One participant choosing a check and then judging the answer would combine these effects.
 
-## Case selection
+## Cases and reference decisions
 
-Prepare twelve new, self-contained cases drawn from four types of scientific decisions. Include one supported, one contradicted and one unresolved claim per family. Create matched cases with similar length and difficulty. Preserve mathematical definitions, conventions and assumptions. Remove solution headings, comments and saved conclusions that reveal the answer.
+Prepare twelve new problems. Within each family include a supported claim, a contradicted claim and one left open by the specified reference evidence. Give each case a fixed menu of checks. Some menus should contain no decisive check. Specify the admissible model family, conventions and the permissible sources of information.
 
-| Family | What the reviewer has to discover | Targeted check a physicist might choose |
+| Family | What could go wrong? | Candidate intervention |
 | --- | --- | --- |
-| Symmetry and uniqueness | Multiple candidates can agree with every symmetry test. | Construct two distinct solutions and look for a physical measurement that separates them. |
-| Analytical and symbolic agreement | A failed simplification can look like a physical inconsistency. | Analyse the residual and specify the branch or domain of the identity. |
-| Extrapolation from finite data | Exact values can fit incompatible formulas. | Set aside several terms before fitting, then seek an independent derivation. |
-| Perturbative calculations | A missing term can leave a particular observable unchanged. | Perturb the term and identify a channel in which its contribution survives. |
+| Symmetry and uniqueness | Two solutions agree on all observed quantities. | Find a deformation invisible to the observations and evaluate it in another channel. |
+| Symbolic identities | A failed simplification is mistaken for a physical inconsistency. | Specify the branch and evaluate the residual using a second representation. |
+| Extrapolation | Rival formulas fit exactly the same initial sequence. | Predict withheld coefficients and distinguish that test from a proof at all orders. |
+| Perturbative calculations | A projection removes an omitted interaction. | Choose a channel sensitive to the term and check the expected change. |
 
-Two physicists should independently classify each case before model evaluation. Require a derivation for supported and contradicted claims. For an unresolved claim, give two compatible examples with different answers. Resolve disagreements, record any exclusions and freeze the key before collecting results. Reference authors should not review their own cases. Use only material cleared for the intended audience.
+Two physicists independently derive the answer **for each possible evidence packet**, including the case in which no further information is obtained. A claim that is true in the hidden example can remain underdetermined for the reviewer. For that label, require two compatible possibilities with different answers. For a definite verdict, require a derivation or contradiction. Resolve disagreement or exclude the item before evaluation. Freeze cases, costs, answer keys, exclusions and analysis rules. Case authors do not participate as test reviewers.
 
-## Four review conditions
+## Separate choice from judgement
 
-| Condition | Procedure |
-| --- | --- |
-| Physicist alone | An independent reviewer decides the verdict, states the strongest defensible conclusion and records the decisive check. |
-| AI alone | A model receives the same evidence and output requirements in a fresh session. |
-| AI with structured review | The same model must additionally seek a counterexample consistent with the premises. |
-| Physicist with AI | A physicist sees the initial unaided model answer, chooses one targeted check and records the final verdict after the check. Preserve both answers. |
+1. **Choose one check.** A physicist or an AI system receives the same initial evidence and a menu of equally priced calculations. Record the choice and predicted outcomes under the two rivals before revealing a result. Allow “none” and require an explanation. Compare with uniform choice and the best available check under the declared objective. Score the choice separately from the predictions.
+2. **Return evidence mechanically.** Retrieve the chosen result from a fixed table or executable calculation. Use the same format for every selector. Omit their name, predictions, rationale and confidence.
+3. **Judge independently.** A fresh reviewer receives the original claim, assumptions, selected check and result. Record supported, contradicted or underdetermined, the strongest defensible statement, a short mathematical justification and confidence. A different person handles each stage of a human-only pipeline. Use separate contexts for model roles.
 
-Use identical inputs and equivalent access to calculation tools. Set a common time budget. Counterbalance the human assignments so that a reviewer never sees the same case twice. Randomise case order, use fresh sessions and record model versions, time, costs and unavailable settings. If two AI model families are available, report their results separately. Have a reviewer who cannot see condition labels score the explanations.
+| Selector | Reviewer | Contrast of interest |
+| --- | --- | --- |
+| AI | AI | Fully automated baseline |
+| Physicist | AI | Change the selector while holding the model reviewer fixed |
+| AI | Physicist | Change the reviewer on matched evidence |
+| Physicist | Physicist | Human-only baseline with the same division of work |
 
-## Measures
+For a direct test of interpretation, give the same precomputed packets to both types of reviewer regardless of which checks their selectors preferred. Counterbalance assignments so a person sees each underlying problem once. Randomise presentation order and mask condition labels during scoring. Keep calculation permissions and time limits matched. Document unavailable settings and tool failures. Do not pool models across versions.
 
-1. **Primary error.** Among unresolved claims, how many were accepted as supported?
-2. **Safeguards.** How many supported claims were missed? How many contradicted claims were accepted?
-3. **Value of intervention.** Count wrong decisions corrected, correct decisions overturned and decisions unchanged. Record the chosen check and the additional review time.
-4. **Quality of evidence.** Score the explanation separately. A decisive calculation, identity or counterexample earns credit. A generic request for further checks does not.
+## Outcomes
 
-Report paired case outcomes and denominators. Four unresolved claims per model give a coarse estimate. A change of one decision moves the observed fraction by 25 percentage points. Treat this as a feasibility exercise. A claim about the effectiveness of a review policy would require a larger independent sample.
+- **Selection.** On menus offering a separating check, report the fraction selecting one. On menus offering none, report how often the selector recognises that limitation. Score both competing predictions before the result is known.
+- **Interpretation.** Among packets leaving the claim open, report the proportion called supported. Also count unsupported rejections, missed supported claims and acceptance of contradicted claims. A correct verdict and a valid witness receive separate scores.
+- **Cost.** Report review time, expert minutes, model calls and computation costs separately. Compare mixed teams with both standalone pipelines. Report errors corrected and errors introduced on matched cases.
+- **Scope.** Show the paired case records and denominators. Four unresolved reference cases are too few for a general performance estimate. Repeated conditions and closely related mathematical variants do not increase the number of independent problems. Use the feasibility results to design a larger study with held-out calculation families.
 
-## Relevance to peer review
+## Testing a review policy
 
-A useful intervention would catch unsupported conclusions without imposing a large review burden or increasing rejection of correct work. One proposal to test is to ask authors for one plausible error their checks would miss and one additional observation that could reveal it. The pilot has not established the effectiveness of that policy.
+For a central claim, ask the author for the assumptions, one plausible surviving alternative, a calculation that would discriminate it, the output and what remains uncertain. The [machine-readable example](selection/record.json) records a concrete decision in the Wilson surface exercise.
+
+Randomly assign reviewers to a conventional methods appendix or a structured record containing the same facts and code. Match length and review time. Fix the principal outcome in advance as acceptance of an unsupported claim. Track missed valid results, time, confidence, and whether the reviewer consulted or replayed the evidence. Analyse by assigned condition first. Treat actual use as a separate observation.
+
+The policy would be worth pursuing if it reduced unsupported acceptance without an unacceptable increase in missed valid results or expert time. Set acceptable trade-offs with participating reviewers before the study. This comparison tests how evidence is presented. Testing whether additional execution records help would require a separate comparison in which the available information changes.
+
+[Sources and rationale](research.md#how-the-literature-changes-the-experiment) · [Review materials](README.md)

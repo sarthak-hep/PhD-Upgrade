@@ -1,14 +1,23 @@
 # Evaluating AI as a scientific reviewer
 
-[Research portfolio](../PORTFOLIO.md) · [Physics notebooks](../README.md#notebook-guide) · [Run the checks](#reproduce-the-scores) · [Proposed human review study](study-design.md)
+[Research portfolio](../PORTFOLIO.md) · [Research note](research.md) · [Channel selection](selection/) · [Review pilot](#one-error-two-checks) · [Proposed study](study-design.md)
 
-**Can an AI reviewer tell when a successful check leaves room for an error?** This pilot compares a standard request for scientific review with an instruction to look for a counterexample. The examples come from calculations in theoretical physics.
+**What should a scientist ask the model to check?** A symmetry equation can be satisfied by many correlators. A test can distinguish two of them while remaining insensitive to a third. Even when a prediction is fixed, its numerical reliability depends on which inputs we choose.
 
-Both instructions matched the provisional answer key on every claim. These exercises were too easy to reveal whether asking for a counterexample helps. The most informative finding concerns the design of the test itself. A reviewer can recognise a limitation when a short question points to it. A harder task is to choose the right check from a full calculation.
+| Question | Material | Status |
+| --- | --- | --- |
+| [Which calculation should come next?](selection/) | Choose an additional input to reconstruct a shift in the spectrum with the smallest worst-case error. | [18 decisions in two orders](selection/#model-results) and [630 cases for replay](selection/tasks.csv) |
+| [Does one additional measurement identify the answer?](one_check.ipynb) | Construct two competing predictions and then a third that survives the proposed test. | Executed notebook with exact arithmetic |
+| [Can a reviewer spot an unsupported conclusion?](#one-error-two-checks) | Compare ordinary review with an explicit request to find a counterexample. | [Saved model responses](#inspect-the-records) and [scores](#results) |
+| [Where does a physicist help?](study-design.md) | Separate choosing evidence from interpreting it. Compare a conventional appendix with a structured record of the same evidence. | Proposed study |
 
-**Who did what.** Sarthak Talukdar supplied the physics research and described where he intervened in AI-assisted calculations. ChatGPT adapted the examples, created the provisional keys, ran the model reviews and prepared the scoring code. No independent physicist has adjudicated the cases. The examples include deliberately introduced errors and hypothetical claims. They do not document errors by the original research collaborators.
+The [research note](research.md) sets out the argument, related literature and open physics questions. The model exercises use public development examples from a single research programme. No human evaluation has taken place.
 
 ## One error, two checks
+
+The first pilot supplied the evidence and varied the review instructions. Both prompts matched the provisional key on every item. This ceiling prompted the [second exercise](selection/), in which the model has to choose an input.
+
+**Attribution.** Sarthak Talukdar supplied the underlying research and described his decisions. ChatGPT adapted the examples, created the provisional keys, ran the model reviews and prepared the scoring code. The introduced errors are hypothetical. No independent physicist has adjudicated the cases.
 
 A [Mathematica notebook](../AnomalousTree.nb) extracts two quantities from a four-point function. One describes how an operator’s scaling changes. The other describes how its contribution to the correlation function changes. A [second implementation in Python](../tower-and-anomaly/check_ope.py) recovers the saved values using exact fractions.
 

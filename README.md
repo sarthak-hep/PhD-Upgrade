@@ -2,7 +2,7 @@
 
 **Sarthak Talukdar** · Theoretical Physics, King’s College London · [Research portfolio](PORTFOLIO.md)
 
-[Background](#background) · [Notebook guide](#notebook-guide) · [Running the notebooks](#running-the-notebooks) · [AI interventions](#ai-interventions)
+[Background](#background) · [Notebook guide](#notebook-guide) · [Running the notebooks](#running-the-notebooks) · [AI interventions](#ai-interventions) · [Scientific verification](verification/)
 
 **How much of an interaction can I reconstruct from symmetry, and at what point do I need to know the dynamics?** I study this question for four local excitations on a Wilson surface. My first target was a result that had already been calculated from a membrane action. Recovering it gave me a way to test my method before asking what else the same equations allow.
 
@@ -176,6 +176,8 @@ The working notebook called `OPE` without saving its definition. The annotated v
 
 </details>
 
+**How many pieces of operator data would fix the answer?** In the finite tree-level calculation, 20 distinct nonconstant responses remain after identifying equivalent orientations. [Every choice of five](tower-and-anomaly/#how-many-ope-entries-fix-the-answer) fixes the five deformations. Any four leave at least one free direction. This led to a [test of AI-assisted calculation](verification/selection/). When several measurements are sufficient, can the system choose the one least sensitive to errors?
+
 ## Functions and equations at one loop
 
 ### 7. Rethinking the one-loop calculation
@@ -252,6 +254,6 @@ Each link goes back to the code and the decision at that stage.
 | [7. One-loop diagrams](#one-loop-code-and-ai) | Translating the equations and expanding the action after the reduction | I isolated the exchange-odd part and checked lower orders against the literature. |
 | [8. Elliptic functions](#elliptic-code-and-ai) | Numerical continuation and symbolic coefficient matching | I separated a simplification failure from the question of which functions the physics requires. |
 
-These experiences motivated a separate [AI review pilot](verification/). In one [worked example](verification/#one-error-two-checks), omitting two derivatives leaves the anomalous dimension unchanged while shifting the OPE correction from $-121/100$ to $-1/100$. A reviewer who checks only the first number misses the error. The pilot documents which tasks AI performed, and the [proposed follow-up](verification/study-design.md) asks whether a physicist choosing one targeted check improves the review.
+These decisions led to two experiments in scientific verification. The [review pilot](verification/#one-error-two-checks) asks whether an AI reviewer notices that two omitted derivatives change the OPE coefficient while leaving a dimension shift untouched. The [channel selection exercise](verification/selection/) asks the system to decide which quantity to compute next. The [proposed study with physicists](verification/study-design.md) separates the choice of a check from the interpretation of its result.
 
 [Back to the notebook guide](#notebook-guide) · [Research portfolio](PORTFOLIO.md)
