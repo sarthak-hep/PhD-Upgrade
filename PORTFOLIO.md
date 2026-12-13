@@ -1,8 +1,10 @@
-# Sarthak Talukdar
+<a name="sarthak-talukdar"></a>
+
+# <picture><img src="https://raw.githubusercontent.com/sarthak-hep/sarthak-hep/main/docs/masthead.svg" alt="Sarthak Talukdar · Conformal field theory, holography and AI for science" width="100%"></picture>
 
 **PhD candidate in theoretical physics** · Department of Mathematics, [King’s College London](https://www.kcl.ac.uk/people/sarthak-talukdar)
 
-[GitHub profile](https://github.com/sarthak-hep) · [INSPIRE](https://inspirehep.net/authors/2750926) · [Google Scholar](https://scholar.google.com/citations?user=TLcUncMAAAAJ&hl=en) · [Publications](#all-publications-and-preprints)
+[GitHub profile](https://github.com/sarthak-hep) · [INSPIRE](https://inspirehep.net/authors/2750926) · [Google Scholar](https://scholar.google.com/citations?user=TLcUncMAAAAJ&hl=en) · [Publications](#all-publications-and-preprints) · [Collaborations](https://github.com/sarthak-hep/sarthak-hep/blob/main/docs/publications.md)
 
 I work on supersymmetric defects, conformal field theory and holography. My PhD supervisor is Nadav Drukker. I also study how AI systems choose and verify calculations, using examples from my own research where the consequences of a choice can be computed exactly.
 
@@ -88,24 +90,38 @@ How can you tell which representations are hidden inside a set of matrices? Star
 
 ## All publications and preprints
 
-### Preprints
+[Co-author index](https://github.com/sarthak-hep/sarthak-hep/blob/main/docs/publications.md#co-author-index) · [Download the interactive page (HTML)](https://github.com/sarthak-hep/sarthak-hep/raw/refs/heads/main/docs/index.html)
 
-**[Elements of Topology, Differential Geometry and General Relativity for Physicists: A Mathematica-based Tutorial Approach](https://arxiv.org/abs/2608.23266)**  
-B. Ananthanarayan, Souvik Bera, Subhasish Chakrabarty, Souradeep Das, Amitabha Lahiri, Suhas Sheikh and **Sarthak Talukdar**  
+<a href="https://github.com/sarthak-hep/sarthak-hep/blob/main/docs/publications.md#co-author-index"><picture><source media="(max-width: 620px)" srcset="https://raw.githubusercontent.com/sarthak-hep/sarthak-hep/main/docs/network-mobile.svg"><img src="https://raw.githubusercontent.com/sarthak-hep/sarthak-hep/main/docs/network.svg" alt="Sarthak Talukdar and 7 co-authors. See the author index for all names and titles." width="100%"></picture></a>
+
+ST is Sarthak Talukdar. Lines connect authors who share a publication. A filled circle marks two works with me and an open circle marks one.
+
+<a name="preprints"></a>
+
+### 2026
+
+**[Elements of Topology, Differential Geometry and General Relativity for Physicists: A Mathematica-based Tutorial Approach](https://arxiv.org/abs/2608.23266)**<br>
+B. Ananthanarayan, Souvik Bera, Subhasish Chakrabarty, Souradeep Das, Amitabha Lahiri, Suhas Sheikh and **Sarthak Talukdar**<br>
 Book preprint (2026) · [arXiv:2608.23266](https://arxiv.org/abs/2608.23266) · [Companion notebooks](https://github.com/sarthak-hep/sarthak-hep/blob/main/docs/book.md#chapter-guide)
 
-### Journal articles
+<a name="journal-articles"></a>
 
-**[A Vestige of FZZ Duality in Higher Dimensions](https://doi.org/10.1007/JHEP01%282025%29177)**  
-Chethan Krishnan and **Sarthak Talukdar**  
-*Journal of High Energy Physics* **01**, 177 (2025) · [arXiv:2411.16669](https://arxiv.org/abs/2411.16669)
+### 2025
 
-**[Group Theory in Physics: An Introduction with Mathematica](https://doi.org/10.1140/epjs/s11734-024-01245-9)**  
-B. Ananthanarayan, Souradeep Das, Amitabha Lahiri, Suhas Sheikh and **Sarthak Talukdar**  
-*The European Physical Journal Special Topics* **233**, 1443–1513 (2024) · [arXiv:2408.01441](https://arxiv.org/abs/2408.01441) · [Companion notebooks](https://github.com/iisc-ug-20/Group_Theory_for_Mathematica)
+**[A Vestige of FZZ Duality in Higher Dimensions](https://doi.org/10.1007/JHEP01%282025%29177)**<br>
+Chethan Krishnan and **Sarthak Talukdar**<br>
+*Journal of High Energy Physics* **01**, 177 (2025) · [DOI](https://doi.org/10.1007/JHEP01%282025%29177) · [arXiv:2411.16669](https://arxiv.org/abs/2411.16669)
 
-### Expository articles
+### 2024
 
-**[An Excursion to the Information Paradox](https://www.journalofyoungphysicists.org/post/an-excursion-to-the-information-paradox)**  
-**Sarthak Talukdar**  
+**[Group Theory in Physics: An Introduction with Mathematica](https://doi.org/10.1140/epjs/s11734-024-01245-9)**<br>
+B. Ananthanarayan, Souradeep Das, Amitabha Lahiri, Suhas Sheikh and **Sarthak Talukdar**<br>
+*The European Physical Journal Special Topics* **233**, 1443–1513 (2024) · [DOI](https://doi.org/10.1140/epjs/s11734-024-01245-9) · [arXiv:2408.01441](https://arxiv.org/abs/2408.01441) · [Companion notebooks](https://github.com/iisc-ug-20/Group_Theory_for_Mathematica)
+
+<a name="expository-articles"></a>
+
+### 2023
+
+**[An Excursion to the Information Paradox](https://www.journalofyoungphysicists.org/post/an-excursion-to-the-information-paradox)**<br>
+**Sarthak Talukdar**<br>
 *The Journal of Young Physicists*, 9 November 2023

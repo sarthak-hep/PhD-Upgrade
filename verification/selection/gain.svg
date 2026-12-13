@@ -1,41 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 312" width="960" height="312" role="img" aria-labelledby="title desc">
   <title id="title">Error amplification in the reconstruction of the chiral shift at (2,4)</title>
   <desc id="desc">The four known shifts have weights (3,3), (4,4), (5,5) and (6,6). Adding (3,5) gives an error multiplier of 1.93, (4,6) gives 2.50, (2,6) gives 3.90 and (2,2) gives 36,489,253.08. Multipliers assume equal absolute errors with arbitrary signs.</desc>
-  <rect width="960" height="312" rx="14" fill="#102439"/>
-  <g font-family="DejaVu Sans, Arial, sans-serif" fill="#f2f7fb">
-    <text x="32" y="41" font-size="19" font-weight="600">Fifth input</text>
-    <text x="192" y="41" font-size="19" font-weight="600">Error amplification</text>
-    <text x="927" y="41" text-anchor="end" fill="#b3cadb" font-size="17">Logarithmic scale</text>
-    <path d="M32 60 H928" fill="none" stroke="#395165"/>
-    <path d="M192 73 V259" stroke="#36526a" fill="none" stroke-dasharray="3 5"/>
-    <text x="192" y="284" font-size="16" fill="#b3cadb" text-anchor="middle">1</text>
-    <path d="M262 73 V259" stroke="#36526a" fill="none" stroke-dasharray="3 5"/>
-    <path d="M332 73 V259" stroke="#36526a" fill="none" stroke-dasharray="3 5"/>
-    <text x="332" y="284" font-size="16" fill="#b3cadb" text-anchor="middle">100</text>
-    <path d="M402 73 V259" stroke="#36526a" fill="none" stroke-dasharray="3 5"/>
-    <path d="M472 73 V259" stroke="#36526a" fill="none" stroke-dasharray="3 5"/>
-    <text x="472" y="284" font-size="16" fill="#b3cadb" text-anchor="middle">10,000</text>
-    <path d="M542 73 V259" stroke="#36526a" fill="none" stroke-dasharray="3 5"/>
-    <path d="M612 73 V259" stroke="#36526a" fill="none" stroke-dasharray="3 5"/>
-    <text x="612" y="284" font-size="16" fill="#b3cadb" text-anchor="middle">1M</text>
-    <path d="M682 73 V259" stroke="#36526a" fill="none" stroke-dasharray="3 5"/>
-    <path d="M752 73 V259" stroke="#36526a" fill="none" stroke-dasharray="3 5"/>
-    <text x="752" y="284" font-size="16" fill="#b3cadb" text-anchor="middle">100M</text>
-    <text x="32" y="100" font-size="23" font-family="DejaVu Serif, Georgia, serif" fill="#61e1cc">γ<tspan dy="5" font-size="17">3,5</tspan></text>
-    <path d="M192 94 H211.983" fill="none" stroke="#61e1cc" stroke-width="4" stroke-linecap="round"/>
-    <circle cx="211.983" cy="94" r="6.5" fill="#61e1cc"/>
-    <text x="927" y="101" fill="#61e1cc" font-size="21" text-anchor="end" font-family="DejaVu Sans Mono, monospace">1.93×</text>
-    <text x="32" y="149" font-size="23" font-family="DejaVu Serif, Georgia, serif" fill="#96bcd8">γ<tspan dy="5" font-size="17">4,6</tspan></text>
-    <path d="M192 143 H219.834" fill="none" stroke="#96bcd8" stroke-width="4" stroke-linecap="round"/>
-    <circle cx="219.834" cy="143" r="6.5" fill="#96bcd8"/>
-    <text x="927" y="150" fill="#96bcd8" font-size="21" text-anchor="end" font-family="DejaVu Sans Mono, monospace">2.50×</text>
-    <text x="32" y="198" font-size="23" font-family="DejaVu Serif, Georgia, serif" fill="#96bcd8">γ<tspan dy="5" font-size="17">2,6</tspan></text>
-    <path d="M192 192 H233.363" fill="none" stroke="#96bcd8" stroke-width="4" stroke-linecap="round"/>
-    <circle cx="233.363" cy="192" r="6.5" fill="#96bcd8"/>
-    <text x="927" y="199" fill="#96bcd8" font-size="21" text-anchor="end" font-family="DejaVu Sans Mono, monospace">3.90×</text>
-    <text x="32" y="247" font-size="23" font-family="DejaVu Serif, Georgia, serif" fill="#ffbe79">γ<tspan dy="5" font-size="17">2,2</tspan></text>
-    <path d="M192 241 H721.352" fill="none" stroke="#ffbe79" stroke-width="4" stroke-linecap="round"/>
-    <circle cx="721.352" cy="241" r="6.5" fill="#ffbe79"/>
-    <text x="927" y="248" fill="#ffbe79" font-size="21" text-anchor="end" font-family="DejaVu Sans Mono, monospace">36,489,253×</text>
+  <rect width="960" height="312" rx="6" fill="#DCE0E8"/>
+  <g font-family="Arial, Helvetica, DejaVu Sans, sans-serif" fill="#27363F">
+    <text x="32" y="41" font-size="20" font-weight="600">Fifth input</text>
+    <text x="192" y="41" font-size="20" font-weight="600">Error amplification</text>
+    <text x="927" y="41" text-anchor="end" fill="#27363F" font-size="17">Logarithmic scale</text>
+    <path d="M32 60 H928" fill="none" stroke="#8EA1AE"/>
+    <path d="M192 73 V259" stroke="#8EA1AE" fill="none" stroke-dasharray="2 5" stroke-opacity="0.88"/>
+    <text x="192" y="284" font-size="16" fill="#685652" text-anchor="middle">1</text>
+    <path d="M262 73 V259" stroke="#8EA1AE" fill="none" stroke-dasharray="2 5" stroke-opacity="0.88"/>
+    <path d="M332 73 V259" stroke="#8EA1AE" fill="none" stroke-dasharray="2 5" stroke-opacity="0.88"/>
+    <text x="332" y="284" font-size="16" fill="#685652" text-anchor="middle">100</text>
+    <path d="M402 73 V259" stroke="#8EA1AE" fill="none" stroke-dasharray="2 5" stroke-opacity="0.88"/>
+    <path d="M472 73 V259" stroke="#8EA1AE" fill="none" stroke-dasharray="2 5" stroke-opacity="0.88"/>
+    <text x="472" y="284" font-size="16" fill="#685652" text-anchor="middle">10,000</text>
+    <path d="M542 73 V259" stroke="#8EA1AE" fill="none" stroke-dasharray="2 5" stroke-opacity="0.88"/>
+    <path d="M612 73 V259" stroke="#8EA1AE" fill="none" stroke-dasharray="2 5" stroke-opacity="0.88"/>
+    <text x="612" y="284" font-size="16" fill="#685652" text-anchor="middle">1M</text>
+    <path d="M682 73 V259" stroke="#8EA1AE" fill="none" stroke-dasharray="2 5" stroke-opacity="0.88"/>
+    <path d="M752 73 V259" stroke="#8EA1AE" fill="none" stroke-dasharray="2 5" stroke-opacity="0.88"/>
+    <text x="752" y="284" font-size="16" fill="#685652" text-anchor="middle">100M</text>
+    <text x="32" y="100" font-size="23" font-family="DejaVu Serif, Georgia, serif" fill="#6B212C">γ<tspan dy="5" font-size="17">3,5</tspan></text>
+    <path d="M192 94 H211.983" fill="none" stroke="#6B212C" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="211.983" cy="94" r="6.5" fill="#6B212C"/>
+    <text x="927" y="101" fill="#6B212C" font-weight="700" font-size="21" text-anchor="end" font-family="DejaVu Sans Mono, monospace">1.93×</text>
+    <text x="32" y="149" font-size="23" font-family="DejaVu Serif, Georgia, serif" fill="#27363F">γ<tspan dy="5" font-size="17">4,6</tspan></text>
+    <path d="M192 143 H219.834" fill="none" stroke="#27363F" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="219.834" cy="143" r="6.5" fill="#27363F"/>
+    <text x="927" y="150" fill="#27363F" font-size="21" text-anchor="end" font-family="DejaVu Sans Mono, monospace">2.50×</text>
+    <text x="32" y="198" font-size="23" font-family="DejaVu Serif, Georgia, serif" fill="#27363F">γ<tspan dy="5" font-size="17">2,6</tspan></text>
+    <path d="M192 192 H233.363" fill="none" stroke="#27363F" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="233.363" cy="192" r="6.5" fill="#27363F"/>
+    <text x="927" y="199" fill="#27363F" font-size="21" text-anchor="end" font-family="DejaVu Sans Mono, monospace">3.90×</text>
+    <text x="32" y="247" font-size="23" font-family="DejaVu Serif, Georgia, serif" fill="#685652">γ<tspan dy="5" font-size="17">2,2</tspan></text>
+    <path d="M192 241 H721.352" fill="none" stroke="#685652" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="721.352" cy="241" r="6.5" fill="#685652"/>
+    <text x="927" y="248" fill="#685652" font-size="21" text-anchor="end" font-family="DejaVu Sans Mono, monospace">36,489,253×</text>
   </g>
 </svg>

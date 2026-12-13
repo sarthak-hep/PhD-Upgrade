@@ -1,46 +1,46 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 239" width="1080" height="239" role="img" aria-labelledby="fig-title fig-desc">
   <title id="fig-title">Three pairings of four insertions</title>
   <desc id="fig-desc">The same four marked points are paired as 12 with 34, 13 with 24, or 14 with 23. A line crossing does not represent a vertex.</desc>
-  <rect x="0" y="0" width="1080" height="239" rx="14" fill="#102439"/>
-  <g font-family="DejaVu Sans, Arial, sans-serif" fill="#f6fafb" text-anchor="middle">
-    <path d="M101 48h158v104h-158z" fill="none" stroke="#345169" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 8"/>
-    <path d="M101 48L259 48" fill="none" stroke="#61e1cc" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M259 152L101 152" fill="none" stroke="#ffbe79" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-    <circle cx="101" cy="48" r="17" fill="#61e1cc"/>
-    <text x="101" y="54" font-size="17" fill="#0c2236" font-weight="700" letter-spacing="0">1</text>
-    <circle cx="259" cy="48" r="17" fill="#61e1cc"/>
-    <text x="259" y="54" font-size="17" fill="#0c2236" font-weight="700" letter-spacing="0">2</text>
-    <circle cx="259" cy="152" r="17" fill="#ffbe79"/>
-    <text x="259" y="158" font-size="17" fill="#0c2236" font-weight="700" letter-spacing="0">3</text>
-    <circle cx="101" cy="152" r="17" fill="#ffbe79"/>
-    <text x="101" y="158" font-size="17" fill="#0c2236" font-weight="700" letter-spacing="0">4</text>
-    <text x="180" y="211" font-size="22" fill="#f3f8fa" font-weight="600" letter-spacing="2">(12)   (34)</text>
-    <path d="M360 30v178" fill="none" stroke="#345169" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M461 48h158v104h-158z" fill="none" stroke="#345169" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 8"/>
-    <path d="M461 48L619 152" fill="none" stroke="#61e1cc" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M619 48L461 152" fill="none" stroke="#102439" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M619 48L461 152" fill="none" stroke="#ffbe79" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-    <circle cx="461" cy="48" r="17" fill="#61e1cc"/>
-    <text x="461" y="54" font-size="17" fill="#0c2236" font-weight="700" letter-spacing="0">1</text>
-    <circle cx="619" cy="48" r="17" fill="#ffbe79"/>
-    <text x="619" y="54" font-size="17" fill="#0c2236" font-weight="700" letter-spacing="0">2</text>
-    <circle cx="619" cy="152" r="17" fill="#61e1cc"/>
-    <text x="619" y="158" font-size="17" fill="#0c2236" font-weight="700" letter-spacing="0">3</text>
-    <circle cx="461" cy="152" r="17" fill="#ffbe79"/>
-    <text x="461" y="158" font-size="17" fill="#0c2236" font-weight="700" letter-spacing="0">4</text>
-    <text x="540" y="211" font-size="22" fill="#f3f8fa" font-weight="600" letter-spacing="2">(13)   (24)</text>
-    <path d="M720 30v178" fill="none" stroke="#345169" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M821 48h158v104h-158z" fill="none" stroke="#345169" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 8"/>
-    <path d="M821 48L821 152" fill="none" stroke="#61e1cc" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M979 48L979 152" fill="none" stroke="#ffbe79" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-    <circle cx="821" cy="48" r="17" fill="#61e1cc"/>
-    <text x="821" y="54" font-size="17" fill="#0c2236" font-weight="700" letter-spacing="0">1</text>
-    <circle cx="979" cy="48" r="17" fill="#ffbe79"/>
-    <text x="979" y="54" font-size="17" fill="#0c2236" font-weight="700" letter-spacing="0">2</text>
-    <circle cx="979" cy="152" r="17" fill="#ffbe79"/>
-    <text x="979" y="158" font-size="17" fill="#0c2236" font-weight="700" letter-spacing="0">3</text>
-    <circle cx="821" cy="152" r="17" fill="#61e1cc"/>
-    <text x="821" y="158" font-size="17" fill="#0c2236" font-weight="700" letter-spacing="0">4</text>
-    <text x="900" y="211" font-size="22" fill="#f3f8fa" font-weight="600" letter-spacing="2">(14)   (23)</text>
+  <rect x="0" y="0" width="1080" height="239" rx="6" fill="#DCE0E8"/>
+  <g font-family="Arial, Helvetica, DejaVu Sans, sans-serif" fill="#27363F" text-anchor="middle">
+    <path d="M101 48h158v104h-158z" fill="none" stroke="#8EA1AE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 8"/>
+    <path d="M101 48L259 48" fill="none" stroke="#27363F" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M259 152L101 152" fill="none" stroke="#6B212C" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="101" cy="48" r="17" fill="#27363F"/>
+    <text x="101" y="54" font-size="17" fill="#FFFFFF" font-weight="700" letter-spacing="0">1</text>
+    <circle cx="259" cy="48" r="17" fill="#27363F"/>
+    <text x="259" y="54" font-size="17" fill="#FFFFFF" font-weight="700" letter-spacing="0">2</text>
+    <circle cx="259" cy="152" r="17" fill="#6B212C"/>
+    <text x="259" y="158" font-size="17" fill="#FFFFFF" font-weight="700" letter-spacing="0">3</text>
+    <circle cx="101" cy="152" r="17" fill="#6B212C"/>
+    <text x="101" y="158" font-size="17" fill="#FFFFFF" font-weight="700" letter-spacing="0">4</text>
+    <text x="180" y="211" font-family="Georgia, DejaVu Serif, serif" font-size="24" fill="#27363F" font-weight="500" letter-spacing="1">(12)  ·  (34)</text>
+    <path d="M360 30v178" fill="none" stroke="#8EA1AE" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M461 48h158v104h-158z" fill="none" stroke="#8EA1AE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 8"/>
+    <path d="M461 48L619 152" fill="none" stroke="#27363F" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M619 48L461 152" fill="none" stroke="#DCE0E8" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M619 48L461 152" fill="none" stroke="#6B212C" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="461" cy="48" r="17" fill="#27363F"/>
+    <text x="461" y="54" font-size="17" fill="#FFFFFF" font-weight="700" letter-spacing="0">1</text>
+    <circle cx="619" cy="48" r="17" fill="#6B212C"/>
+    <text x="619" y="54" font-size="17" fill="#FFFFFF" font-weight="700" letter-spacing="0">2</text>
+    <circle cx="619" cy="152" r="17" fill="#27363F"/>
+    <text x="619" y="158" font-size="17" fill="#FFFFFF" font-weight="700" letter-spacing="0">3</text>
+    <circle cx="461" cy="152" r="17" fill="#6B212C"/>
+    <text x="461" y="158" font-size="17" fill="#FFFFFF" font-weight="700" letter-spacing="0">4</text>
+    <text x="540" y="211" font-family="Georgia, DejaVu Serif, serif" font-size="24" fill="#27363F" font-weight="500" letter-spacing="1">(13)  ·  (24)</text>
+    <path d="M720 30v178" fill="none" stroke="#8EA1AE" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M821 48h158v104h-158z" fill="none" stroke="#8EA1AE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 8"/>
+    <path d="M821 48L821 152" fill="none" stroke="#27363F" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M979 48L979 152" fill="none" stroke="#6B212C" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="821" cy="48" r="17" fill="#27363F"/>
+    <text x="821" y="54" font-size="17" fill="#FFFFFF" font-weight="700" letter-spacing="0">1</text>
+    <circle cx="979" cy="48" r="17" fill="#6B212C"/>
+    <text x="979" y="54" font-size="17" fill="#FFFFFF" font-weight="700" letter-spacing="0">2</text>
+    <circle cx="979" cy="152" r="17" fill="#6B212C"/>
+    <text x="979" y="158" font-size="17" fill="#FFFFFF" font-weight="700" letter-spacing="0">3</text>
+    <circle cx="821" cy="152" r="17" fill="#27363F"/>
+    <text x="821" y="158" font-size="17" fill="#FFFFFF" font-weight="700" letter-spacing="0">4</text>
+    <text x="900" y="211" font-family="Georgia, DejaVu Serif, serif" font-size="24" fill="#27363F" font-weight="500" letter-spacing="1">(14)  ·  (23)</text>
   </g>
 </svg>
