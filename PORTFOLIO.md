@@ -61,7 +61,26 @@ In Appendix A.2 of [*Elements of Topology, Differential Geometry and General Rel
 
 How can you tell which representations are hidden inside a set of matrices? Start with the [three-trace example](https://github.com/sarthak-hep/Group-Theory-by-Mathematica-#from-three-traces-to-two-representations), then explore nine collaborative notebooks on permutations, character tables and tensor products. The collection includes individual author credits and links to the [companion materials for our paper](https://github.com/iisc-ug-20/Group_Theory_for_Mathematica).
 
-## Selected papers
+## All publications and preprints
 
-- [A Vestige of FZZ Duality in Higher Dimensions](https://arxiv.org/abs/2411.16669) — with Chethan Krishnan, *Journal of High Energy Physics* (2025).
-- [Group Theory in Physics: An Introduction with Mathematica](https://arxiv.org/abs/2408.01441) — with B. Ananthanarayan, Souradeep Das, Amitabha Lahiri and Suhas Sheikh, *European Physical Journal Special Topics* (2024).
+### Preprints
+
+**[Elements of Topology, Differential Geometry and General Relativity for Physicists: A Mathematica-based Tutorial Approach](https://arxiv.org/abs/2608.23266)**  
+B. Ananthanarayan, Souvik Bera, Subhasish Chakrabarty, Souradeep Das, Amitabha Lahiri, Suhas Sheikh and **Sarthak Talukdar**  
+Book preprint (2026) · [arXiv:2608.23266](https://arxiv.org/abs/2608.23266) · [Companion notebooks](https://github.com/sarthak-hep/sarthak-hep/blob/main/docs/book.md#chapter-guide)
+
+### Journal articles
+
+**[A Vestige of FZZ Duality in Higher Dimensions](https://doi.org/10.1007/JHEP01%282025%29177)**  
+Chethan Krishnan and **Sarthak Talukdar**  
+*Journal of High Energy Physics* **01**, 177 (2025) · [arXiv:2411.16669](https://arxiv.org/abs/2411.16669)
+
+**[Group Theory in Physics: An Introduction with Mathematica](https://doi.org/10.1140/epjs/s11734-024-01245-9)**  
+B. Ananthanarayan, Souradeep Das, Amitabha Lahiri, Suhas Sheikh and **Sarthak Talukdar**  
+*The European Physical Journal Special Topics* **233**, 1443–1513 (2024) · [arXiv:2408.01441](https://arxiv.org/abs/2408.01441) · [Companion notebooks](https://github.com/iisc-ug-20/Group_Theory_for_Mathematica)
+
+### Expository articles
+
+**[An Excursion to the Information Paradox](https://www.journalofyoungphysicists.org/post/an-excursion-to-the-information-paradox)**  
+**Sarthak Talukdar**  
+*The Journal of Young Physicists*, 9 November 2023
