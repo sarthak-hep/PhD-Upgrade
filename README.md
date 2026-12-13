@@ -1,110 +1,214 @@
 # Wilson surfaces and the conformal bootstrap
 
-**Sarthak Talukdar** · Theoretical Physics, King’s College London · [Research portfolio](PORTFOLIO.md) · [Worked example](docs/monodromy.md)
+**Sarthak Talukdar** · Theoretical Physics, King’s College London · [Research portfolio](PORTFOLIO.md)
 
-[Notebook guide](#notebook-guide) · [AI review pilot](verification/) · [Research code and lecture notes](#research-code-and-lecture-notes) · [Running the notebooks](#running-the-notebooks)
+[Background](#background) · [Notebook guide](#notebook-guide) · [Running the notebooks](#running-the-notebooks) · [AI interventions](#ai-interventions)
 
-How much can symmetry tell us about four excitations on a Wilson surface? The ten Mathematica notebooks in this directory accompany my MPhil-to-PhD upgrade report. They cover the first 18 months of my work on the displacement multiplet in six-dimensional $\mathcal{N}=(2,0)$ theory.
+**How much of an interaction can I reconstruct from symmetry, and at what point do I need to know the dynamics?** I study this question for four local excitations on a Wilson surface. My first target was a result that had already been calculated from a membrane action. Recovering it gave me a way to test my method before asking what else the same equations allow.
 
-![The same four labelled insertions paired as 12 and 34, 13 and 24, or 14 and 23.](docs/channels.svg)
+## Background
 
-Each pairing gives a different way to expand the same four-point function. Crossing relates the expansions. Short-distance limits and integral identities then help distinguish solutions that obey the same symmetry constraints.
+A Wilson surface is a two-dimensional defect in the six-dimensional $(2,0)$ theory. Imagine a flat surface and two ways of changing it locally. I can move it in a direction perpendicular to the plane, or rotate the internal direction to which it couples. The first variation inserts a **displacement operator**. The second inserts a **tilt operator**. On the half-BPS surface, which preserves half the supersymmetry, these operators belong to the same [displacement multiplet](https://arxiv.org/abs/2009.10732).
 
-## How I check AI-assisted calculations
+I study the **four-point function of the tilts**. Its dependence on the four positions and internal directions tells us how the excitations interact. Bring two insertions close together and their product can be expanded in local operators. This is the operator product expansion (OPE). It tells us which intermediate states contribute and with what strength.
 
-I first solved a crossing equation by hand and used it to guide AI through the remaining equations. Substitution checked that the equations held. To decide which solutions could describe the system, I brought in [two additional physical measurements](tower-and-anomaly/).
+![Four insertions grouped into the three pairs of pairs, 12 with 34, 13 with 24, and 14 with 23.](docs/channels.svg)
 
-For the one-loop problem, I could not verify the interaction terms AI proposed. A symmetry identity let me isolate the part of the calculation that mattered and reduce it to two diagrams. I then used AI to implement the action and checked the leading terms against published results.
+The three pairings describe the same correlator. Consistency between these expansions is called **crossing symmetry**. In the conformal bootstrap, I use that consistency to work backwards from the symmetries and the allowed intermediate states to the correlator.
 
-The [scientific review pilot](verification/) turns a related question into a test. If a calculation reproduces one result exactly, can a reviewer spot a second result that the same code gets wrong? It includes a [worked example](verification/#one-error-two-checks), the original prompts, saved responses and executable checks.
+At large $N$ there is a second description. A membrane, the M2-brane, ends on the Wilson surface and its worldvolume has the geometry of three-dimensional anti-de Sitter space, $\mathrm{AdS}_3$. Drukker, Giombi, Tseytlin and Zhou ([DGTZ](https://arxiv.org/abs/2004.04562)) calculated the leading connected four-point function from the membrane interactions. I used their tree-level answer to identify the kinds of functions to look for. I then set aside their coefficients and asked how far the bootstrap would take me.
 
 ## Notebook guide
 
-Each notebook opens with a physics question and includes explanations alongside the calculation. The order below follows the argument. Each file has its own definitions.
+The ten Mathematica notebooks cover the first 18 months of my PhD and accompany my upgrade report. Steps 1–6 follow the tree-level calculation. Steps 7–8 explain how I approached the first quantum correction, including later work beyond this collection.
 
-| Stage | What to look for |
-| --- | --- |
-| [1–3 · Symmetry and superblocks](#symmetry-and-superblocks) | Two ways to determine which ordinary conformal blocks belong together. |
-| [4–5 · The tree-level answer](#the-tree-level-answer) | How a known membrane calculation suggests a function basis and how an integral fixes the last coefficient. |
-| [6–8 · Families of solutions and operator data](#families-of-solutions-and-operator-data) | Which candidate solutions coincide, which survive further tests and what each predicts. |
-| [9–10 · Functions and equations at one loop](#functions-and-equations-at-one-loop) | How to handle a failed symbolic test and set up crossing with elliptic integrals. |
+| Step | Research question | Mathematica notebooks |
+| --- | --- | --- |
+| [1. Superspace](#1-building-the-superspace) | How do I implement the symmetry? | [allaboutosp42](allaboutosp42.nb) · [characters](characters.nb) |
+| [2. Superblocks](#2-reducing-the-correlator-to-one-function) | Which contributions does supersymmetry tie together? | [Superblocks](Superblocks.nb) |
+| [3. Tree level](#3-learning-from-the-membrane-calculation) | Which functions should I allow at tree level? | [D functions](D%20functions.nb) |
+| [4. Crossing](#4-solving-crossing-and-braiding) | Which rational coefficients obey the permutation symmetries? | [treeboot](treeboot.nb) · [tower](tower.nb) |
+| [5. Constraints](#5-distinguishing-the-solutions) | What fixes the normalisation, and what remains free? | [OPEIntegralTree](OPEIntegralTree.nb) |
+| [6. Spectrum](#6-reading-the-spectrum) | What does each solution predict for the exchanged operators? | [AnomalousTree](AnomalousTree.nb) |
+| [7. One loop](#7-rethinking-the-one-loop-calculation) | How much of the membrane calculation do I need? | [Ward reconstruction](Superblocks.nb) · later research |
+| [8. Elliptic terms](#8-including-elliptic-integrals) | How do I impose crossing on the enlarged set of functions? | [SVHPLs till weight4](SVHPLs%20till%20weight4.nb) · [one-loop crossing](one-loop%20crossing.nb) |
 
-### Symmetry and superblocks
+## Symmetry and superblocks
 
-#### 1. [characters.nb](characters.nb) · How do representations split?
+### 1. Building the superspace
 
-A character records the weights of a representation and their multiplicities. I multiply characters to decompose tensor products and restrict them to subgroups to find branching rules. For a quick check, evaluate `sl2productexpand[{2}, {2}]`. The result has labels 0, 2 and 4, so the dimensions add up to $1+3+5=9$.
+My first problem was to write the symmetry generators in a form I could actually use. The surface has left- and right-moving sectors. I started with one copy of the superalgebra $\mathfrak{osp}(4^*|2)$ and represented each insertion by a $3\times3$ supermatrix. It packages a spacetime coordinate, an internal coordinate and two anticommuting coordinates.
 
-The last two sections follow a six-dimensional representation of $SU(4)$ through two restrictions. `branchsu4tosp4[0,1,0]` gives a singlet and a five-dimensional representation. Then `branchsp4tosu2su2[0,1]` splits the five into a singlet and a doublet under each of the two $SU(2)$ factors. The dimension count is $6=1+1+4$.
+Four insertions give eight anticommuting variables. Even before taking a derivative, there are $2^8=256$ possible ordered monomials. A single sign error here would enter every later calculation. I therefore started with examples small enough to work out by hand. The order of operations matters. A derivative can remove an odd coordinate, leaving a term that would have been lost if I had set the odd coordinates to zero at the outset.
 
-#### 2. [allaboutosp42.nb](allaboutosp42.nb) · How does supersymmetry act?
+#### Superspace code and AI
 
-I represent each insertion by a $3 \times 3$ supermatrix. Multiplication and differentiation must track the signs that appear when two anticommuting coordinates change order. I check the inverse on both sides, construct the four-point cross-ratio matrix and switch off the odd coordinates. Its diagonal then reads $\chi,\chi,\zeta$, with $\chi$ the spacetime cross-ratio and $\zeta$ the internal one.
+I built [the Mathematica framework](allaboutosp42.nb) with AI. The derivative `Dtheta` counts the odd factors it passes before removing a variable. I checked the signs by hand, tested matrix inverses on both sides and verified the graded commutators. In the bosonic limit the diagonal of the cross-ratio matrix reads $\chi,\chi,\zeta$. As a larger test, I adapted the construction to $\mathfrak{osp}(4^*|4)$ and compared it with [Ferrero and Meneghelli’s Wilson line calculation](https://arxiv.org/abs/2312.12550).
 
-The remaining cells test the generators on two- and three-point functions, check their graded commutators and calculate the separate contributions to the quadratic Casimir acting on the first pair of insertions. The [Ward identity scripts](surface-defect-ward/) give another way to explore the symmetry checks.
-
-#### 3. [Superblocks.nb](Superblocks.nb) · Which operators contribute together?
-
-A superblock collects the contribution of one exchanged supermultiplet. I first expand it in one-dimensional conformal blocks and Legendre polynomials. Matching the Casimir equation fixes their relative coefficients. In the short multiplet, the weight-three block carries a factor of $1/5$ relative to the weight-two term.
-
-The second derivation uses the Ward identity to express the answer through a single function of $\chi$. I solve the resulting equations for identity, short and long exchange. The last cell applies the reconstruction twice, once for each chirality, and subtracts the free four-point function. The saved difference is zero.
+[characters.nb](characters.nb) handles a related question. Before calculating the contribution of an intermediate state, I need to know which representations can occur when I combine two operators.
 
 <details>
-<summary>Checking the Casimir sign when moving between the two notebooks</summary>
+<summary>Two small checks on the representation algebra</summary>
 
-In the superspace notebook, `Cas2pt` subtracts `QSPart + QtStPart`. Its final cells also display the projection of this sum separately as `Supersymm`. In the block notebook, `Cas` uses the sign of that displayed expression. The block calculation has a direct check. Expand $(\zeta-\chi)(\mathrm{Cas}-2)G_{B_2}$ at small $\chi$. The coefficient of $\chi^3$ is $2\zeta(5a-1)$, where $a$ denotes `a[1]`. Setting it to zero gives $a=1/5$. Reversing the sign instead leaves a nonzero term $-8(\zeta-2)\chi^2$ for generic $\zeta$. Both original definitions are preserved.
+`sl2productexpand[{2}, {2}]` returns labels 0, 2 and 4. The dimensions give $3\times3=1+3+5$. The branching functions `branchsu4tosp4[0,1,0]` and `branchsp4tosu2su2[0,1]` take the six of $SU(4)$ first to a singlet and a five, then split the five into a singlet and a $(2,2)$. The count is $6=1+1+4$.
 
 </details>
 
-### The tree-level answer
+### 2. Reducing the correlator to one function
 
-#### 4. [D functions.nb](D%20functions.nb) · Which functions belong in the ansatz?
+Supersymmetry groups intermediate states into multiplets. The contribution of one such multiplet is a **superconformal block**. Acting on the first pair of insertions with the quadratic Casimir gave me a differential equation for this block. I solved it in two ways. First I combined ordinary conformal blocks with the allowed internal symmetry structures and solved for their relative coefficients. Then I used a superconformal Ward identity to reduce the same problem to a function of one variable.
 
-Starting from the contact integral `D1111`, I differentiate with respect to $U=\chi\bar\chi$ and $V=(1-\chi)(1-\bar\chi)$ to generate the higher D-functions in the [membrane calculation](https://arxiv.org/abs/2004.04562). Setting each internal cross-ratio equal to its spacetime counterpart gives a reduced function. Applying the Ward operator `Op` in both chiralities reconstructs the disconnected and tree-level correlators.
+Here $\chi$ measures the relative positions of the four points and $\zeta$ measures their internal orientations in one chirality. The Ward identity $(\partial_\chi+2\partial_\zeta)G|_{\zeta=\chi}=0$ lets me reconstruct a chiral block in this problem from its value $f(\chi)$ on the line $\zeta=\chi$.
 
-I then separate rational terms, logarithms and dilogarithms. The weight-two combination `2 Li2M + LChiP LOneM` equals twice the function labelled `B[2,1]` in the next notebook. This is how the known answer informs the choice of functions for the bootstrap.
+$$
+\mathcal D_{\chi,\zeta}f
+= f(\chi)-\left(\frac{1}{\chi}-\frac{1}{\zeta}\right)\chi^2 f'(\chi).
+$$
 
-#### 5. [treeboot.nb](treeboot.nb) · What fixes the normalisation?
+Applying the reconstruction in both chiralities meant that I could work with **one reduced function of two spacetime cross-ratios**, $f(\chi,\bar\chi)$. I would use this simplification again at one loop.
 
-I keep the function basis and replace the known rational prefactors with unknown polynomials over $(\chi-\bar\chi)^7$. Permuting the four points gives linear equations for those polynomials. Short-distance behaviour and regularity at $\chi=\bar\chi$ leave one undetermined coefficient in `ftree1free`.
+#### Superblock code and AI
 
-For the last step, write $\lambda$ for `lambda[D2,D2,1]`. The integral identity fixes $\pi\lambda/18=-\pi/2$, hence $\lambda=-9$. The leading coefficient of $\chi\bar\chi$ must therefore be $\lambda/9=-1$. The series gives $-a_0[4,3]/120$, explaining the final substitution `a0[4,3] -> 120`.
+I used the AI-assisted superspace code to derive the Casimir operator. I checked its output in [Superblocks.nb](Superblocks.nb) by comparing the two solutions and by restricting a published Wilson line result to the internal variables of the surface problem. The two derivations share an input, so the comparison with a different system mattered. The final cell also applies `CovDer` twice to the free answer and subtracts the three expected pairings. The saved difference is zero.
 
-### Families of solutions and operator data
+<details>
+<summary>A sign check that changes the answer</summary>
 
-#### 6. [tower.nb](tower.nb) · Does a larger ansatz produce a new solution?
+In the superspace notebook, `Cas2pt` subtracts `QSPart + QtStPart`. Its final cells also display the projection of that sum separately as `Supersymm`. In the block notebook, `Cas` uses the sign of the displayed expression. To test the convention directly, I expand $(\zeta-\chi)(\mathrm{Cas}-2)G_{B_2}$ near $\chi=0$. The coefficient of $\chi^3$ is $2\zeta(5a-1)$. Hence the weight-three block carries a factor $a=1/5$ relative to the weight-two term. Reversing the sign leaves $-8(\zeta-2)\chi^2$ for generic $\zeta$, independently of $a$.
 
-I vary the denominator $(\chi-\bar\chi)^k(UV)^q$ and solve the crossing and braiding equations with `cbrules[k,q]`. The three examples at $k=2$ illustrate a redundancy. Raising $q$ from zero to one or two produces the same factor of $(UV)^q$ in every numerator. It cancels against the denominator, leaving the same family after relabelling the coefficients. The $k=3$ examples show how the allowed polynomial structures change with parity.
+</details>
 
-#### 7. [OPEIntegralTree.nb](OPEIntegralTree.nb) · Which solutions survive additional constraints?
+## The tree-level answer
 
-Here $x$ and $y$ denote the spacetime cross-ratios. I remove spurious poles at $x=y$ and impose the operator product expansion (OPE) near the origin. For $q=0$ the first seven trials vanish. The first nonzero example occurs at $k=7$, where the integrated constraint fixes the coefficient of $xy$ without a logarithm to $-1$. This agrees with the normalisation in `treeboot.nb`.
+### 3. Learning from the membrane calculation
 
-The next test fixes the coefficient of $x^2 y^2 \log(xy)$ to $-3/5$. The saved anomaly calculations give `a[0,1,2] -> 2880` at $k=9$ and $10$. At $k=11$, `a[0,2,2]` remains free. The [anomaly scripts](tower-and-anomaly/) explore the same problem using two observables on seven basis functions.
+Reducing the number of variables still left infinitely many possible functions. The membrane calculation gave me a starting point. I rewrote its tree-level result in terms of rational functions, logarithms and a particular combination of dilogarithms. I kept this set of functions and replaced the rational factors multiplying them by unknowns.
 
-#### 8. [AnomalousTree.nb](AnomalousTree.nb) · What changes in the spectrum?
+This choice limits what I can claim. Recovering the DGTZ answer tests whether I can determine the coefficients **within a function space motivated by that answer**. At one loop I would have to find the function space itself.
 
-A change in a scaling dimension produces a logarithm because $x^{h+\epsilon\gamma}=x^h(1+\epsilon\gamma\log x+\cdots)$. I match the logarithmic terms first to isolate shifts in the dimensions, then use the regular terms to determine corrections to the OPE coefficients.
+#### Function basis and AI
 
-At $k=20$ the saved solution includes five deformations. The protected coefficient `a1["D","D"]` remains $-9$ for all five. Setting their coefficients to zero gives `gamma[2,2] = -6/5` per chiral weight. The sum gives $-12/5$, also obtained by the [independent Ward calculation](surface-defect-ward/W6c_twisted_unmixing.py).
+I chose which information to carry over from DGTZ before asking AI to help solve for the coefficients. In [D functions.nb](D%20functions.nb), I used `dU` and `dV` to generate the contact integrals from `D1111`, with $U=\chi\bar\chi$ and $V=(1-\chi)(1-\bar\chi)$. The operator `Op` implements the reconstruction from step 2. The combination `2 Li2M + LChiP LOneM` is twice the function `B[2,1]` in the bootstrap code.
 
-The original notebook called `OPE` without defining it. The annotated copy includes a reconstructed block sum. An [independent check with exact fractions](tower-and-anomaly/check_ope.py) recovers all 29 stored rules through sixth order in each variable for the base solution and the five deformations.
+There is a useful [check on the two membrane interactions](surface-defect-ward/W5_dgtz_tree.py). The Nambu–Goto and Wess–Zumino contributions each fail the Ward test on their own. Their sum passes. This tests their relative strength. Multiplying both by the same constant would preserve the cancellation.
 
-### Functions and equations at one loop
+### 4. Solving crossing and braiding
 
-#### 9. [SVHPLs till weight4.nb](SVHPLs%20till%20weight4.nb) · Do the functions return to their original values?
+I still needed to determine the rational factors. Permuting the insertions sends a cross-ratio $x$ to $1-x$ or $x/(x-1)$. These transformations mix the logarithms and dilogarithms. I wanted a way to generate solutions without starting the algebra again each time I allowed a higher pole.
 
-I construct 31 single-valued harmonic polylogarithms across weights zero to four, including the constant. The test continues the two variables around zero and one in opposite directions. At weight four, `singleValuedQ` initially reports `False` for two of the 16 entries. Inspecting the residuals for `B[4,1]` and `B[4,3]` reveals a simplification that Mathematica missed. [Euler’s dilogarithm identity](docs/monodromy.md) reduces both residuals to zero.
+I first worked through a simpler Wilson line equation by hand. The useful idea from invariant theory was to **homogenise** the variables. In the surface problem, the three quantities $(1,U,V)$ transform by permutations up to a common factor. At fixed degree I could organise the polynomial coefficients by their transformation properties. This gave me a way to solve for whole families of coefficients together.
 
-#### 10. [one-loop crossing.nb](one-loop%20crossing.nb) · How do elliptic terms transform?
+#### Crossing code and AI
 
-I combine 15 ordinary terms through weight three with three channel images of an elliptic integral and their three derivatives. Keeping the integrals unevaluated lets me work with 21 symbolic terms. For example, crossing exchanges `el1` and `el2`. The chain rule gives the minus sign in `del1 -> -del2`.
+I gave AI the hand solution and asked it to extend the method to the other line equations and then to the surface. I compared the line solutions with [Ferrero and Meneghelli](https://arxiv.org/abs/2312.12551) and substituted the surface solutions back into crossing and braiding in Mathematica.
 
-After clearing denominators, `CoefficientRules` extracts equations for the unknown prefactors. Removing zeros and duplicates leaves 42 equations in the saved output. The notebook stops at this system. Its rank and a complete solution are separate questions.
+In [treeboot.nb](treeboot.nb) I used a denominator $(\chi-\bar\chi)^7$. In [tower.nb](tower.nb), `cbrules[k,q]` lets me vary it to $(\chi-\bar\chi)^k(UV)^q$. AI helped me speed up the calculation at larger pole orders.
+
+A larger denominator sometimes gave exactly the same answer. At $k=2$, increasing $q$ from zero to one or two introduces a common factor $(UV)^q$ in the numerators. Cancelling it recovers the original family. I had to remove this redundancy before interpreting a new solution as a possible new interaction.
+
+## Families of solutions and operator data
+
+### 5. Distinguishing the solutions
+
+I now had a family of functions that passed the permutation tests. I imposed regularity when the cross-ratios coincide and the short-distance behaviour required by the OPE. In the $q=0$ scan, the solutions at $k=0,\ldots,6$ vanish. **The first nonzero solution occurs at $k=7$.** Its shape is fixed up to one coefficient.
+
+To determine that coefficient, I used an integrated identity. It relates an integral over the correlator to data that can be read off at short distances. This supplied the overall normalisation that the Ward test in step 3 could never determine.
+
+#### Constraint code and AI
+
+In [OPEIntegralTree.nb](OPEIntegralTree.nb), `reg` tests the cancellation of apparent poles and `treecorrelator` implements the constrained solution. I worked out the boundary terms from integration by parts and used AI to check them by numerical integration. Retaining the lower endpoint was essential to recovering the tree-level answer.
+
+<details>
+<summary>How the integral fixes the last coefficient</summary>
+
+Write $\lambda$ for the protected OPE correction. With the angular normalisation in [treeboot.nb](treeboot.nb), the integrated identity gives
+
+$$
+\frac{\pi\lambda}{18}=-\frac{\pi}{2}
+\quad\Longrightarrow\quad
+\lambda=-9.
+$$
+
+The coefficient of $\chi\bar\chi$ must therefore be $\lambda/9=-1$. The expansion of `ftree1free` gives $-a_0[4,3]/120$, so I set `a0[4,3] -> 120`.
+
+</details>
+
+For larger $k$, I asked what another piece of OPE data could fix. Matching the coefficient of $x^2y^2\log(xy)$ to $-3/5$ fixes `a[0,1,2]` to 2880 at $k=9,10$. At $k=11,12$, `a[0,2,2]` remains free. Here $x,y$ denote $\chi,\bar\chi$.
+
+A [separate calculation in a seven-function basis](tower-and-anomaly/) makes the ambiguity explicit. Two combinations have the same short-distance coefficient $c$, but the integrated anomaly $L$ distinguishes them.
+
+| Candidate | $c$ | $L/\pi$ from the Barnes calculation |
+| --- | ---: | ---: |
+| $H_{11}$ | 0 | 1 |
+| $H_{13}$ | 0 | 0 |
+
+Together these two measurements still leave five independent combinations undetermined. The [calculation notes](tower-and-anomaly/#an-exact-example) also record an unresolved disagreement with an alternative finite sum for $H_{13}$.
+
+One possible origin of the surviving solutions is a set of higher-derivative corrections to the membrane action. Matching a solution to a particular term in the action is a further problem. To find out how two candidates differ physically, I turned to the spectrum they predict.
+
+### 6. Reading the spectrum
+
+A small shift in a scaling dimension produces a logarithm. For one chiral weight,
+
+$$
+x^{h+\epsilon\gamma}
+=x^h\left(1+\epsilon\gamma\log x+O(\epsilon^2)\right).
+$$
+
+This suggested a simple order of calculation. I matched the logarithms first to extract the shifts in the weights. I then subtracted their contribution to the regular terms before solving for the corrections to the OPE coefficients.
+
+#### Spectrum code and AI
+
+I initially asked AI to implement the extraction. The code was too involved for me to verify, so I wrote a Mathematica implementation about one twentieth as long. In [AnomalousTree.nb](AnomalousTree.nb), the $k=20$ calculation contains the base solution and five deformations. The protected coefficient `a1["D","D"]` stays at $-9$. For the base solution, `gamma[2,2]` is $-6/5$ **per chiral weight**, hence $-12/5$ for the full dimension in units of $1/N$.
+
+I gave the first few exact values to AI and asked for a conjecture at general weight. For the diagonal long sector, the [separate Ward calculation](surface-defect-ward/W6c_twisted_unmixing.py) agrees with the following expression for $n=2,\ldots,7$.
+
+$$
+\delta\Delta_n=-\frac{(n-1)n(n+1)(n+2)}{2(2n+1)N}.
+$$
+
+The tested values support the conjecture. A proof for arbitrary $n$ requires another argument. Where several operators are degenerate, a single correlator can also give a weighted average. Resolving the individual shifts requires additional information.
+
+<details>
+<summary>What the restored notebook and Python check reproduce</summary>
+
+The working notebook called `OPE` without saving its definition. The annotated version includes a reconstructed block sum. A [separate Python calculation](tower-and-anomaly/check_ope.py) uses exact fractions and recovers all 29 saved rules through degree six in each variable for the base solution and each of the five deformations. The [derivative example](verification/#one-error-two-checks) shows why matching the dimension shift alone would miss an error in the OPE coefficient.
+
+</details>
+
+## Functions and equations at one loop
+
+### 7. Rethinking the one-loop calculation
+
+At tree level I had started from a known membrane answer. At one loop I had no comparable answer from which to read off a basis. My first attempts to obtain the correlator directly from AI gave me little that I could check. I went back to the Witten diagrams, the integrals that describe interactions on the membrane.
+
+[Dean Carmi’s work on loop diagrams in AdS](https://arxiv.org/abs/1910.14340) gave me identities for simplifying the integrals. I still needed the interaction vertices that tell me which integrals to combine. The expressions AI proposed were complicated enough that I could not establish whether they were correct.
+
+The useful step was to return to the Ward identity from step 2. I separated the tensor structures of the four-tilt correlator according to whether they keep or reverse their sign under exchange. Comparing the crossed channels, I found that the exchange-odd part contains enough information to reconstruct the reduced correlator. **Only two Witten diagrams were needed for this part.** This gave me a much smaller calculation to perform.
+
+#### One-loop code and AI
+
+I made the connection with [Chester, Mouland and Virally’s work on reduced correlators](https://arxiv.org/abs/2611.37842) and used AI to help translate my equations into Mellin space. For the two diagrams, I then worked with AI to implement the [supersymmetric M2-brane action](https://arxiv.org/abs/2511.22306) in Mathematica and expand it order by order. I compared the propagators and leading interactions with the published expressions before using the higher terms.
+
+This account describes work beyond the ten upgrade notebooks. The [Ward scripts](surface-defect-ward/) let you test the reconstruction on free and tree-level data. The full membrane expansion and the two diagram evaluations are outside this repository.
+
+### 8. Including elliptic integrals
+
+The diagram calculation changed what I had to allow in the bootstrap. Single-valued harmonic polylogarithms alone were insufficient for the functions I encountered. I needed to include elliptic integrals as well. This left two distinct problems. Do the proposed functions return to their original values when one insertion goes around another? How do they transform when I permute the insertions?
+
+#### Elliptic code and AI
+
+I used AI for numerical checks of single-valuedness and inspected the symbolic tests in [SVHPLs till weight4.nb](SVHPLs%20till%20weight4.nb). The notebook constructs 31 functions through weight four, including the constant. At weight four, two of the 16 entries returned `False`. For `B[4,1]` and `B[4,3]`, [Euler’s dilogarithm identity](docs/monodromy.md) reduces the remaining expressions to zero in the stated domain. Mathematica had stopped short of the needed simplification.
+
+Direct manipulation of the elliptic integrals proved cumbersome. I used series expansions to study their behaviour, then kept the integrals and their derivatives as formal symbols. With AI I implemented the permutation rules and turned the search for rational prefactors into linear algebra. In [one-loop crossing.nb](one-loop%20crossing.nb), crossing exchanges `el1` and `el2`, while the chain rule sends `del1` to `-del2`.
+
+The public notebook combines 15 ordinary terms through weight three, three elliptic channel functions and their three derivatives. `CoefficientRules` collects the resulting expressions in 11 formal symbols. Removing zeros and duplicates leaves **42 equations**. This is where the saved notebook ends. The number of equations alone does not establish their rank.
+
+In my subsequent work I compared the bootstrap and membrane calculations to constrain a contact-term ambiguity. A further check is whether the double logarithms agree with the operator data after accounting for [mixing between degenerate operators](https://arxiv.org/abs/2312.12551). Two sets of shifts can have the same weighted mean and different mean squares. This brings me back to the original question of which observations actually distinguish the solutions.
 
 ## Research code and lecture notes
 
-Each project includes a worked example, dependencies and instructions for running the checks. The Python examples run independently of the Mathematica notebooks.
+The same questions led to three companion projects. The first two revisit the calculation above. The third grew out of a practical difficulty in step 2. If I change the external fields, can I generate the new blocks from ones I already know while keeping the exchanged representation fixed? The Python examples run independently of the Mathematica notebooks.
 
 | Project | Calculation to try |
 | --- | --- |
@@ -128,5 +232,26 @@ Table[ftree[x, y, i, 0] /. rules[i, 0] // Simplify, {i, 0, 6}]
 
 treecorrelator[x, y, 7, 0] // Simplify
 ```
+
+<a name="how-i-check-ai-assisted-calculations"></a>
+
+## AI interventions
+
+The most useful way I found to work with AI was to solve a small case, explain why it worked and give the model a larger calculation with a check I could carry out myself. When that check was missing, I sometimes had to rewrite the code or change the physics question first.
+
+Each link goes back to the code and the decision at that stage.
+
+| Step | What I used AI for | What I decided or checked |
+| --- | --- | --- |
+| [1. Superspace](#superspace-code-and-ai) | Implementing the algebra of anticommuting coordinates | I tested small products by hand and compared the framework with a Wilson line calculation. |
+| [2. Superblocks](#superblock-code-and-ai) | Carrying out the superspace algebra behind the Casimir equation | I solved the equation two ways and checked the free correlator. |
+| [3. Function basis](#function-basis-and-ai) | Working with a specified set of functions and unknown rational coefficients | I chose the basis from the known membrane answer and identified what that choice assumed. |
+| [4. Crossing](#crossing-code-and-ai) | Extending my hand calculation and speeding up the search | I tested the permutations and identified equivalent solutions. |
+| [5. Physical constraints](#constraint-code-and-ai) | Numerical checks on the boundary terms | I selected the OPE and integral constraints and identified what they left free. |
+| [6. Operator data](#spectrum-code-and-ai) | Proposing an implementation and later a general formula | I replaced the implementation and tested the conjecture against finite data. |
+| [7. One-loop diagrams](#one-loop-code-and-ai) | Translating the equations and expanding the action after the reduction | I isolated the exchange-odd part and checked lower orders against the literature. |
+| [8. Elliptic functions](#elliptic-code-and-ai) | Numerical continuation and symbolic coefficient matching | I separated a simplification failure from the question of which functions the physics requires. |
+
+These experiences motivated a separate [AI review pilot](verification/). In one [worked example](verification/#one-error-two-checks), omitting two derivatives leaves the anomalous dimension unchanged while shifting the OPE correction from $-121/100$ to $-1/100$. A reviewer who checks only the first number misses the error. The pilot documents which tasks AI performed, and the [proposed follow-up](verification/study-design.md) asks whether a physicist choosing one targeted check improves the review.
 
 [Back to the notebook guide](#notebook-guide) · [Research portfolio](PORTFOLIO.md)
