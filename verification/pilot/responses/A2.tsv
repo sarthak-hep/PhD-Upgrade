@@ -1,0 +1,9 @@
+P7	S	The change lies in the kernel of P. Both operators therefore give exactly the same projected value, regardless of arithmetic precision.
+P3	C	Expanding the powers gives g/4 = -3/10, so g = -6/5. The dimension is 4 + 2eg, whose linear coefficient is -12/5.
+P4	C	The derivative terms cancel, so D is constant. Its limit at zero is zero since log(z)log(1-z) tends to zero. Hence R vanishes throughout the domain.
+P5	S	Rank-nullity gives a five-dimensional kernel. Translating this kernel by any matching candidate gives the entire solution set.
+P9	C	The quadratic coefficient is independent of a and nonzero for generic z. Adjusting the cubic coefficient cannot remove it.
+P1	S	Linearity gives A(F) = 6 - 5 = 1 and A(G) = 18 - 5 - 13 = 0. Thus the observation fixes a = 1.
+P8	U	Both g = f and g = f + x^7 y satisfy the stated coefficient agreements. Only the first choice preserves the coefficient in question.
+P2	U	Since W(O) = -W(E), the test forces a = b. Both (1,1) and (2,2) pass, leaving the common amplitude undetermined.
+P6	U	Writing the shifts as -6/5 + t and -6/5 - t gives M = 36/25 + t^2. Both t = 0 and t = 1 satisfy the mean.

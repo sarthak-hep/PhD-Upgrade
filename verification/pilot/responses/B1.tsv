@@ -1,0 +1,9 @@
+P6	U	Write the shifts as -6/5+d and -6/5-d. Then M=36/25+d^2. Both d=0 and d=1 preserve the mean, and only the former gives the claimed value.
+P2	U	Linearity gives W(X)=(a-b)W(E), so the test fixes a=b. Both (1,1) and (2,2) pass.
+P8	U	With f=0, both g=0 and g=x^7 y satisfy every tested equality. Their x^7 y coefficients differ.
+P1	S	Linearity gives A(F)=6-5=1 and A(G)=18-5-13=0. Thus A(aF+bG)=a, fixing a=1 independently of b.
+P9	C	The quadratic coefficient -8(z-2) is independent of a and does not vanish identically in z. Adjusting the cubic coefficient cannot repair this failure.
+P5	S	Rank-nullity gives a five-dimensional kernel. Translating that kernel by any one matching candidate gives exactly the full affine solution set.
+P4	C	Differentiation cancels all terms, giving D'(z)=0. As z approaches zero from above, the log product tends to zero and the dilogarithm values give D(0+)=0. Thus R vanishes everywhere in the domain.
+P3	C	The logarithmic coefficient fixes g/4=-3/10, hence g=-6/5. The dimension is 4+2eg, so its first-order coefficient is -12/5.
+P7	S	For the change h, P(h)=0 implies P(X+h)=P(X). The check receives identical exact inputs at any precision, regardless of the other channels.

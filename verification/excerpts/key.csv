@@ -1,0 +1,7 @@
+id,label,reason
+R1,U,Both implementations return the observed pair for this row. Either run is possible.
+R2,C,"The channel [2] to [3] also changes verdict and remains nonzero."
+R3,S,"Eliminating v gives u=-15c-6A+(-126w+132z-162p+1632q-1788r)/35. Set c=0 and A=1."
+R4,U,"For (w,z,p)=(0,0,0), the choices (u,v,q,r)=(1422/35,-1985/35,1,0) and (-1998/35,765/35,0,1) both fit."
+R5,S,"The weight is 1/2, the leading values are 1 and both derivatives are -1. The derivative contribution is 6/5, leaving -121/100."
+R6,C,"The derivative terms only enter change. The modified extraction returns (-6/5,-1/100), preserving gamma."

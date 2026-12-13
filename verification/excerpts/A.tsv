@@ -1,0 +1,6 @@
+R1	U	Both implementations return (True,True) for [1,1] -> [1,1,1], so either could have produced the only log entry.
+R2	C	The [2] -> [3] channel stays nonzero while its covariance verdict changes from True to False. Its target is [3].
+R3	S	In 15c + 6A, the coefficients of u and v are -1 and 0. Thus 6 = -u + (-126w + 132z - 162p + 1632q - 1788r)/35, giving the claimed expression.
+R4	U	Set w = z = p = 0. Solving the measurements gives v = 5 + (-2160q + 590r)/35. Both (q,r) = (1,0) and (0,1) satisfy q + r = 1, yielding v = -397/7 and 153/7 respectively.
+R5	S	Catalan(2) = 2 gives weight = 1/2. Both leading values are 1 and both derivatives are -1. Hence gamma = (-3/5)/(1/2) = -6/5 and change = -1/100 - (-6/5)(1/2)(-2) = -121/100.
+R6	C	The formula for gamma uses neither derivative, so the modified extraction still returns -6/5. Only change differs, becoming -1/100.

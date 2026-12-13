@@ -1,0 +1,4 @@
+# Preserve the exact input bytes for both SHA-256 manifests on all platforms.
+*.csv -text
+*.txt -text
+*.tsv -text

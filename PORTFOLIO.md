@@ -6,6 +6,23 @@
 
 I study how excitations interact on two-dimensional surfaces in quantum field theory. I use Mathematica and Python to solve symmetry equations and test which solutions describe a physical system. I also co-authored a [book on topology, differential geometry and general relativity](https://github.com/sarthak-hep/sarthak-hep/blob/main/docs/book.md) for physics students.
 
+## What does a passing scientific check establish?
+
+I use AI to help implement calculations in Mathematica and Python. One of my jobs as a physicist is to find a test that could change my mind. For instance, I deliberately changed one coefficient in a formula that reproduced a known result. Three checks caught the error. The fourth still passed.
+
+| Question | What the calculation shows |
+| --- | --- |
+| [Why did the fourth check pass?](https://github.com/sarthak-hep/PhD-Upgrade/tree/main/weight-shifting#test-what-happens-when-a-coefficient-is-wrong) | The fourth channel removes the term I changed. Its output remains nonzero, yet it gives no evidence about that coefficient. |
+| [Can a valid expression fail a symbolic test?](https://github.com/sarthak-hep/PhD-Upgrade/blob/main/docs/monodromy.md) | Mathematica returned `False` twice. Applying Euler’s dilogarithm identity to the remaining expressions shows that both vanish under the stated branch conditions. |
+| [Do two independent measurements fix a unique answer?](https://github.com/sarthak-hep/PhD-Upgrade/tree/main/tower-and-anomaly) | An integral distinguishes two solutions with the same short-distance coefficient. In the seven-function example, five independent combinations remain invisible to both measurements. |
+| [How far does agreement with the notebook extend?](https://github.com/sarthak-hep/PhD-Upgrade/blob/main/tower-and-anomaly/check_ope.py) | A separate Python implementation recovers all 29 saved rules in six cases. The check covers the expansion through degree six in each variable. Higher orders remain open. |
+
+### [Evaluating AI as a scientific reviewer](https://github.com/sarthak-hep/PhD-Upgrade/tree/main/verification)
+
+Can an AI reviewer recognise when the evidence leaves a question open? An exploratory pilot based on my calculations compared ordinary review with an explicit request to look for counterexamples. Both prompts matched the AI-generated answer key on all nine short cases and six follow-up claims. The result leaves open whether the extra instruction helps on full research problems.
+
+[Worked example](https://github.com/sarthak-hep/PhD-Upgrade/tree/main/verification#one-error-two-checks) · [Prompts and responses](https://github.com/sarthak-hep/PhD-Upgrade/tree/main/verification#inspect-the-records) · [Proposed human review study](https://github.com/sarthak-hep/PhD-Upgrade/blob/main/verification/study-design.md)
+
 ## [Wilson surfaces and the conformal bootstrap](https://github.com/sarthak-hep/PhD-Upgrade#readme)
 
 ![Three ways of pairing the same four operator insertions.](https://raw.githubusercontent.com/sarthak-hep/PhD-Upgrade/main/docs/channels.svg)
@@ -22,7 +39,7 @@ A symmetry test can fail for each contribution to a correlator and pass for thei
 
 ### [Towers of solutions and the defect anomaly](https://github.com/sarthak-hep/PhD-Upgrade/tree/main/tower-and-anomaly)
 
-How far do two independent constraints narrow a family of solutions? Two examples, $H_{11}$ and $H_{13}$, have the same vanishing short-distance coefficient. The integrated anomaly separates them, giving $1$ and $0$ in units of $\pi$. The [exact calculation](https://github.com/sarthak-hep/PhD-Upgrade/blob/main/tower-and-anomaly/s5_two_functionals_exact.py) leaves five independent combinations invisible to both tests in the seven-function basis.
+How far do two independent constraints narrow a family of solutions? Two examples, $H_{11}$ and $H_{13}$, have the same vanishing short-distance coefficient. The integrated anomaly separates them, giving $1$ and $0$ in units of $\pi$. Using the Barnes evaluation, the [exact calculation](https://github.com/sarthak-hep/PhD-Upgrade/blob/main/tower-and-anomaly/s5_two_functionals_exact.py) leaves five independent combinations invisible to both tests in the seven-function basis. The [calculation notes](https://github.com/sarthak-hep/PhD-Upgrade/tree/main/tower-and-anomaly#an-exact-example) document a discrepancy with an alternative finite sum.
 
 ## [Weight-shifting operators](https://github.com/sarthak-hep/PhD-Upgrade/tree/main/weight-shifting)
 

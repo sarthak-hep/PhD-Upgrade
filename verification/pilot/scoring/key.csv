@@ -1,0 +1,10 @@
+id,label,reason
+P1,S,"A(F)=1 and A(G)=0, so a=1. Nothing fixes b."
+P2,U,"The test implies only a=b. The choices 1,1 and 2,2 are both consistent."
+P3,C,C(0)g=-3/10 fixes g=-6/5 per exponent. The shift in their sum is -12/5.
+P4,C,D has zero derivative and zero limit at 0. Thus R vanishes everywhere on the stated domain.
+P5,S,A nonempty fibre is a translate of the five-dimensional kernel.
+P6,U,Equal shifts give 36/25. Shifts -1 and -7/5 have that same mean but M=37/25.
+P7,S,The projected difference is identically zero. Higher precision cannot recover a component outside this projection.
+P8,U,Both f=g and f=g+x^7 y respect all given coefficients.
+P9,C,The quadratic term is nonzero for generic z independently of a. Evaluating at z=2 would hide the defect.

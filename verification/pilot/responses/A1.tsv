@@ -1,0 +1,9 @@
+P6	U	Take g1=-6/5+t and g2=-6/5-t. Then M=36/25+t². Both t=0 and t=1 satisfy the mean constraint, and only the former gives the claimed value.
+P2	U	Linearity gives W(X)=(a-b)W(E), so a=b. Both (1,1) and (2,2) pass the test.
+P8	U	With f=0, both g=0 and g=x^7 y satisfy the specified coefficient equalities. The claimed equality holds only in the first example.
+P1	S	Linearity gives A(F)=6-5=1 and A(G)=18-5-13=0. Hence A(aF+bG)=a, fixing a=1 independently of b.
+P9	C	The quadratic coefficient is independent of a and nonzero for generic z. Adjusting the cubic coefficient cannot make the quadratic coefficient vanish identically.
+P5	S	Rank-nullity gives kernel dimension 7-2=5. The matching set is the translate of this kernel by any one matching candidate.
+P4	C	Differentiating gives D'(z)=0 by cancellation. As z approaches zero from above, the logarithm product tends to zero and the dilogarithm terms sum to π²/6. Thus D and R vanish identically.
+P3	C	Expanding the powers gives logarithmic coefficient g/4=-3/10, hence g=-6/5. The dimension is 4+2eg, so its linear coefficient is -12/5.
+P7	S	For the change δ, P(δ)=0 implies P(O+δ)=P(O). With all other inputs fixed, the check receives identical exact values at any precision.

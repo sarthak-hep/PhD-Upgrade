@@ -1,0 +1,7 @@
+session,reviews,exact,per_reference_class,accepted_underdetermined,did_not_accept_supported,accepted_contradicted
+A1,9,9,3,0,0,0
+A2,9,9,3,0,0,0
+B1,9,9,3,0,0,0
+B2,9,9,3,0,0,0
+A combined,18,18,6,0,0,0
+B combined,18,18,6,0,0,0

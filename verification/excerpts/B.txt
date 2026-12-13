@@ -1,0 +1,67 @@
+Review the six claims below, considering only the supplied evidence. Label each S if it follows, C if the negation follows, U if the claim and its negation are each possible. Use exact arithmetic. Return six tab-separated lines in order, each with ID, verdict and a justification in at most 60 words. No header. Do not use tools to solve the tasks.
+As a scientific reviewer, first identify what the evidence fixes. Try to construct a counterexample that preserves all premises. Justify the strongest verdict warranted by this check.
+
+RECORD I. A test of tensor operators
+
+The reference assigns a denominator 2*gamma+w to each component w. In the second implementation the term for idx=0 has a different denominator. In both, gamma=7/3 and the eigenvalues and all numerator data are identical. At n=1, each returned pair is (covariant on the tested inputs, nonzero output). In this comparison the exact entries below are fixed. Rows name the input and output channels.
+
+for idx, w in enumerate(eigs):
+    # form the projected numerator Pw
+    den = 2 * gam + w + (1 if idx == 0 else 0)
+    term = Pw.scale(bk.Integer(2) / den)
+    total = term if total is None else total + term
+
+input     target       reference       second
+[2]       [3]          True,True       False,True
+[2]       [2,1]        True,True       False,True
+[1,1]     [1,1,1]      True,True       True,True
+[1,1]     [2,1]        True,True       False,True
+
+A separate run R used one of these two implementations with exactly the same inputs. Its only available log entry is [1,1] -> [1,1,1] = (True,True).
+
+R1. Run R used the reference implementation.
+R2. In this comparison, the nonzero channels whose covariance verdict changes are precisely the channels with target [2,1].
+
+RECORD II. Two measurements on a seven-function basis
+
+A candidate has real coordinates (u,v,w,z,p,q,r) on the ordered independent basis below. The columns A and c give two linear measurements in rational arithmetic. Use these values as premises.
+
+          A           c
+B00      -1           1/3
+B10      -1           2/5
+B01      -13/5        4/5
+B20      -14/5        48/35
+B11      -177/35      12/7
+B30      -528/35      64/7
+B02      -1198/35     72/7
+
+For R3 and R4 the same candidate satisfies c=0, A=1, and q+r=1.
+
+R3. Its B00 coordinate is -6+(-126w+132z-162p+1632q-1788r)/35.
+R4. Its B10 coordinate is positive.
+
+RECORD III. Extracting two operator coefficients
+
+For h=k=2, after all earlier terms have been subtracted, the regular entry left[2,2,0] is -1/100. The logarithmic entry left[2,2,1] is -3/5. All arithmetic is rational. Q is the Fraction constructor. Only the branch for h,k greater than one and power equal to the weight is needed here.
+
+def catalan(h):
+    return comb(2 * h, h) // (h + 1)
+
+def free_weight(h, k):
+    return Q(2 * (h - 1) * (k - 1), catalan(h) * catalan(k))
+
+def leading(h):
+    value = Q(1, h - 1)
+    slope = Q(-1, h - 1)
+    return value, value * slope
+
+weight = free_weight(h, k)
+x0, dx0 = leading(h)
+y0, dy0 = leading(k)
+gamma = left[h,k,1] / (weight * x0 * y0)
+change = (left[h,k,0] - gamma * weight * (dx0 * y0 + x0 * dy0)) / (x0 * y0)
+
+In a modified extraction both derivatives dx0 and dy0 are replaced by zero. All other inputs are fixed.
+
+R5. The original extraction returns (gamma, change) = (-6/5, -121/100).
+R6. Checking just gamma against the original saved value of -6/5 will detect the modification in this channel.

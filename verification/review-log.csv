@@ -1,0 +1,1 @@
+case_id,case_family,evidence_hash,source_type,reviewer_id,condition,model_version,run_id,run_date,settings,tool_access,time_seconds,cost,currency,initial_verdict,check_requested,final_verdict,justification,reference_verdict,justification_score,scorer_id,notes

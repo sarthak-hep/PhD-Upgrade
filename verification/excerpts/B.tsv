@@ -1,0 +1,6 @@
+R1	U	Both implementations return (True,True) for [1,1] -> [1,1,1]. Either could have produced the only logged entry.
+R2	C	The [2] -> [3] channel remains nonzero while its covariance verdict changes from True to False. Its target is outside the claimed set.
+R3	S	Combining the measurements eliminates v and gives 1 = A + (5/2)c = -u/6 + (-21w+22z-27p+272q-298r)/35. Solving for u gives the claimed expression.
+R4	U	Set w=z=p=0. With (q,r)=(1,0), the measurements give (u,v)=(1422/35,-397/7). With (q,r)=(0,1), they give (u,v)=(-1998/35,153/7). Both satisfy q+r=1 and give opposite signs for v.
+R5	S	Catalan(2)=2 gives weight=1/2. Both leading values are 1 and both derivatives are -1. Thus gamma=(-3/5)/(1/2)=-6/5 and change=-1/100-(-6/5)(1/2)(-2)=-121/100.
+R6	C	The gamma formula uses neither derivative, so the modified extraction still gives -6/5. The check passes even though change becomes -1/100.

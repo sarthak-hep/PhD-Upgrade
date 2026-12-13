@@ -2,13 +2,21 @@
 
 **Sarthak Talukdar** · Theoretical Physics, King’s College London · [Research portfolio](PORTFOLIO.md) · [Worked example](docs/monodromy.md)
 
-[Notebook guide](#notebook-guide) · [Research code and lecture notes](#research-code-and-lecture-notes) · [Running the notebooks](#running-the-notebooks)
+[Notebook guide](#notebook-guide) · [AI review pilot](verification/) · [Research code and lecture notes](#research-code-and-lecture-notes) · [Running the notebooks](#running-the-notebooks)
 
 How much can symmetry tell us about four excitations on a Wilson surface? The ten Mathematica notebooks in this directory accompany my MPhil-to-PhD upgrade report. They cover the first 18 months of my work on the displacement multiplet in six-dimensional $\mathcal{N}=(2,0)$ theory.
 
 ![The same four labelled insertions paired as 12 and 34, 13 and 24, or 14 and 23.](docs/channels.svg)
 
 Each pairing gives a different way to expand the same four-point function. Crossing relates the expansions. Short-distance limits and integral identities then help distinguish solutions that obey the same symmetry constraints.
+
+## How I check AI-assisted calculations
+
+I first solved a crossing equation by hand and used it to guide AI through the remaining equations. Substitution checked that the equations held. To decide which solutions could describe the system, I brought in [two additional physical measurements](tower-and-anomaly/).
+
+For the one-loop problem, I could not verify the interaction terms AI proposed. A symmetry identity let me isolate the part of the calculation that mattered and reduce it to two diagrams. I then used AI to implement the action and checked the leading terms against published results.
+
+The [scientific review pilot](verification/) turns a related question into a test. If a calculation reproduces one result exactly, can a reviewer spot a second result that the same code gets wrong? It includes a [worked example](verification/#one-error-two-checks), the original prompts, saved responses and executable checks.
 
 ## Notebook guide
 
