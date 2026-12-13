@@ -74,3 +74,13 @@ python s7_dks_kernel_integrate.py 24 32
 | Step 7 | [Build the channels](s7_dks_kernel_build.py), [compare their leading-order normalisation](s7_dks_compare_explicit.py) and [integrate the curvature kernel](s7_dks_kernel_integrate.py) of [Drukker, Kong and Sakkas](https://arxiv.org/abs/2203.17157). |
 
 The two integer arguments set the radial and angular resolutions. Increase both and compare successive outputs to assess convergence. The exact rank statement applies only to the seven functions listed in `KEYS`.
+
+## From the correlator to the spectrum
+
+[AnomalousTree.nb](../AnomalousTree.nb) matches two series for the same correlator. Its original OPE sum was missing. The annotated notebook reconstructs the sum from the protected and long blocks. Run the following independent check with Python 3.9 or later from this directory.
+
+```bash
+python3 check_ope.py
+```
+
+[The script](check_ope.py) expands the contact functions with rational arithmetic. It recovers the dimension shifts from the logarithmic coefficients and the OPE corrections from the remaining terms. Only then does it compare the 29 rules with the saved output, separately for the base solution and the five deformations. The check covers powers through six in each variable.

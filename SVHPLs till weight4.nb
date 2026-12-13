@@ -1,30 +1,21 @@
 (* Content-type: application/vnd.wolfram.mathematica *)
 
 (*** Wolfram Notebook File ***)
-(* http://www.wolfram.com/nb *)
-
-(* CreatedBy='Wolfram 14.3' *)
-
-(*CacheID: 234*)
-(* Internal cache information:
-NotebookFileLineBreakTest
-NotebookFileLineBreakTest
-NotebookDataPosition[       154,          7]
-NotebookDataLength[     87788,       2142]
-NotebookOptionsPosition[     84936,       2086]
-NotebookOutlinePosition[     85411,       2104]
-CellTagsIndexPosition[     85368,       2101]
-WindowTitle->DDP SVHPLs through weight 4
-WindowFrame->Normal*)
 
 (* Beginning of Notebook Content *)
 Notebook[{
+Cell["Single-valued harmonic polylogarithms through weight four", "Title"],
+
+Cell["Sarthak Talukdar", "Author"],
+
+Cell["Department of Mathematics, King\:2019s College London", "Affiliation"],
+
+Cell["A Euclidean four-point function must return to its original value when one insertion circles another. Here I test this property for a set of functions that can enter the correlator. Two apparent failures at weight four illustrate why it is worth inspecting the expressions left over after a symbolic check.", "Text"],
 
 Cell[CellGroupData[{
-Cell["Definitions of SVHPLs from 1207.0186 Appendix A", "Section",
- CellChangeTimes->{{3.997960057444044*^9, 3.9979600642731266`*^9}, {
-  3.997960178950989*^9, 
-  3.9979601817698*^9}},ExpressionUUID->"712fbd7d-b61f-914b-87c7-688d9a62e18f"],
+Cell["Constructing the basis", "Section"],
+
+Cell["I follow Dixon, Duhr and Pennington, Appendix A of arXiv:1207.0186. B labels the basic functions. SVHPLBasis combines them and their products at a fixed weight. The assumptions place both cross-ratios between zero and one at the start of the continuation and fix the logarithm branches for simplification.", "Text"],
 
 Cell[BoxData[{
  RowBox[{
@@ -782,20 +773,14 @@ Cell[BoxData[{
         RowBox[{"weight", ",", "0", ",", 
          RowBox[{"Min", "[", 
           RowBox[{"maximumWeight", ",", "4"}], "]"}]}], "}"}]}], "]"}], ",", 
-     "1"}], "]"}]}], ";"}]}], "Input",
- CellChangeTimes->{{3.9978524279123917`*^9, 3.997852512968628*^9}, {
-   3.997852577110035*^9, 3.9978527544278793`*^9}, {3.9978528850328197`*^9, 
-   3.9978531715899677`*^9}, {3.99785498708634*^9, 3.997854996922741*^9}, 
-   3.997855056108782*^9, {3.9978551107429085`*^9, 3.997855205657032*^9}, {
-   3.9978552415679245`*^9, 3.9978553766583633`*^9}, {3.997855498222784*^9, 
-   3.997855550452162*^9}, 3.9978556025360622`*^9, 3.997855835092493*^9, {
-   3.9978559019113674`*^9, 3.99785591822715*^9}, {3.997855948273365*^9, 
-   3.997855952817278*^9}, {3.9978559840624523`*^9, 3.9978560599796505`*^9}, {
-   3.997856408848583*^9, 3.9978564273188934`*^9}},
- CellLabel->"In[2]:=",ExpressionUUID->"818ae9ce-d41c-d843-a5ea-a65a799370c5"],
+     "1"}], "]"}]}], ";"}]}], "Input"],
 
 Cell[CellGroupData[{
+Cell["Count the functions at each weight", "Subsection"],
 
+Cell["The five counts run from weight zero to weight four. Their sum is 31, including the constant at weight zero.", "Text"],
+
+Cell[CellGroupData[{
 Cell[BoxData[{
  RowBox[{"Table", "[", 
   RowBox[{
@@ -808,31 +793,21 @@ Cell[BoxData[{
  RowBox[{"Length", "[", 
   RowBox[{
    RowBox[{"SVHPLBasisUpToWeight", "[", "4", "]"}], "[", 
-   RowBox[{"x", ",", "y"}], "]"}], "]"}]}], "Input",
- CellChangeTimes->{{3.997856077117466*^9, 3.9978561241254025`*^9}},
- CellLabel->"In[16]:=",ExpressionUUID->"2edbc3fc-11c0-fd4c-912d-116a9fc574ee"],
+   RowBox[{"x", ",", "y"}], "]"}], "]"}]}], "Input"],
 
 Cell[BoxData[
  RowBox[{"{", 
-  RowBox[{"1", ",", "2", ",", "4", ",", "8", ",", "16"}], "}"}]], "Output",
- CellChangeTimes->{{3.997856101527416*^9, 3.9978561244107285`*^9}, 
-   3.997866885649273*^9, 3.997878210549629*^9},
- CellLabel->"Out[16]=",ExpressionUUID->"b5c1c9ef-f43a-0840-9a72-38a066340d34"],
+  RowBox[{"1", ",", "2", ",", "4", ",", "8", ",", "16"}], "}"}]], "Output", CellLabel->"Out[16]="],
 
-Cell[BoxData["31"], "Output",
- CellChangeTimes->{{3.997856101527416*^9, 3.9978561244107285`*^9}, 
-   3.997866885649273*^9, 3.9978782105516434`*^9},
- CellLabel->"Out[17]=",ExpressionUUID->"64250eb9-9c9c-d04d-8bce-594818b3cd7f"]
-}, Open  ]]
-}, Open  ]],
+Cell[BoxData["31"], "Output", CellLabel->"Out[17]="]
+}, Open]]
+}, Open]]
+}, Open]],
 
 Cell[CellGroupData[{
+Cell["Continuation around zero and one", "Section"],
 
-Cell["Checking vanishing monodromy", "Section",
- CellChangeTimes->{{3.9978771324493484`*^9, 3.997877137402956*^9}, {
-  3.997960203734581*^9, 
-  3.997960211531559*^9}},ExpressionUUID->"95f3fa1f-1463-2442-adf4-\
-79866f7d6a70"],
+Cell["The two cross-ratios circle a branch point in opposite directions. For example, in log(xy) = log(x) + log(y), one logarithm gains 2\:03c0i around zero and the other loses 2\:03c0i. The rules below track these shifts for each function. Subtracting the starting expression gives the monodromy residual, which must vanish for both paths.", "Text"],
 
 Cell[BoxData[{
  RowBox[{
@@ -1646,126 +1621,80 @@ AIBO+P8BiS3CeA==
       RowBox[{"monodromyAroundZero", "[", "expression", "]"}], "==", "0"}], "&&", 
      RowBox[{
       RowBox[{"monodromyAroundOne", "[", "expression", "]"}], "==", "0"}]}], 
-    "]"}]}], ";"}]}], "Input",
- CellChangeTimes->{{3.9978771422491417`*^9, 3.997877194590328*^9}, 
-   3.997903008892515*^9, {3.9979031456352615`*^9, 3.9979032324379616`*^9}, {
-   3.9979032872494316`*^9, 3.9979033552050858`*^9}, {3.99794902577343*^9, 
-   3.997949034225069*^9}, {3.997949109450756*^9, 3.997949119455065*^9}, {
-   3.9979558741117287`*^9, 3.9979558756870537`*^9}, {3.9979602377504883`*^9, 
-   3.9979602715290318`*^9}},ExpressionUUID->"4c325825-26d3-d84e-adc1-\
-d3311b8dbeca"],
+    "]"}]}], ";"}]}], "Input"],
 
 Cell[CellGroupData[{
+Cell["Weights one to three", "Subsection"],
 
+Cell["Each call to singleValuedQ checks both paths for one basis element. All 14 entries at these three weights pass.", "Text"],
+
+Cell[CellGroupData[{
 Cell[BoxData[
  RowBox[{"singleValuedQ", "/@", 
   RowBox[{
    RowBox[{"SVHPLBasis", "[", "1", "]"}], "[", 
-   RowBox[{"\[Chi]", ",", "\[Chi]b"}], "]"}]}]], "Input",
- CellChangeTimes->{{3.997876135657135*^9, 3.9978762109992104`*^9}, {
-  3.997876471358494*^9, 3.99787648044985*^9}},
- CellLabel->"In[25]:=",ExpressionUUID->"c895e0d5-7ce9-5344-bf78-64b9d4f6b490"],
+   RowBox[{"\[Chi]", ",", "\[Chi]b"}], "]"}]}]], "Input"],
 
 Cell[BoxData[
  RowBox[{"{", 
-  RowBox[{"True", ",", "True"}], "}"}]], "Output",
- CellChangeTimes->{{3.997876166604809*^9, 3.997876211402912*^9}, {
-   3.9978764724140167`*^9, 3.997876480897089*^9}, 3.9978772036376553`*^9, 
-   3.997878224939932*^9, 3.9979033675805798`*^9, 3.997949149458065*^9, {
-   3.997955978290905*^9, 3.9979560008166523`*^9}},
- CellLabel->"Out[25]=",ExpressionUUID->"15c19483-1794-d847-8a76-07498566faae"]
-}, Open  ]],
+  RowBox[{"True", ",", "True"}], "}"}]], "Output", CellLabel->"Out[25]="]
+}, Open]],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{"singleValuedQ", "/@", 
   RowBox[{
    RowBox[{"SVHPLBasis", "[", "2", "]"}], "[", 
-   RowBox[{"\[Chi]", ",", "\[Chi]b"}], "]"}]}]], "Input",
- CellChangeTimes->{{3.9978764888639336`*^9, 3.9978764888639336`*^9}},
- CellLabel->"In[26]:=",ExpressionUUID->"af746616-02a2-fd4f-973d-28ed10d6f27e"],
+   RowBox[{"\[Chi]", ",", "\[Chi]b"}], "]"}]}]], "Input"],
 
 Cell[BoxData[
  RowBox[{"{", 
-  RowBox[{"True", ",", "True", ",", "True", ",", "True"}], "}"}]], "Output",
- CellChangeTimes->{3.997876490512882*^9, 3.9978772064957657`*^9, 
-  3.9978782277512455`*^9, 3.9979033699901752`*^9, 3.9979491522286167`*^9, 
-  3.9979560037589893`*^9},
- CellLabel->"Out[26]=",ExpressionUUID->"6450d125-b174-cc45-b162-75dccb806d0a"]
-}, Open  ]],
+  RowBox[{"True", ",", "True", ",", "True", ",", "True"}], "}"}]], "Output", CellLabel->"Out[26]="]
+}, Open]],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{"singleValuedQ", "/@", 
   RowBox[{
    RowBox[{"SVHPLBasis", "[", "3", "]"}], "[", 
-   RowBox[{"\[Chi]", ",", "\[Chi]b"}], "]"}]}]], "Input",
- CellChangeTimes->{{3.9978764919830246`*^9, 3.99787649397118*^9}},
- CellLabel->"In[27]:=",ExpressionUUID->"ed2ef30e-643a-e84d-a547-99a029d40196"],
+   RowBox[{"\[Chi]", ",", "\[Chi]b"}], "]"}]}]], "Input"],
 
 Cell[BoxData[
  RowBox[{"{", 
   RowBox[{
   "True", ",", "True", ",", "True", ",", "True", ",", "True", ",", "True", ",",
-    "True", ",", "True"}], "}"}]], "Output",
- CellChangeTimes->{3.99787649460923*^9, 3.9978772094352074`*^9, 
-  3.997878230813198*^9, 3.997903371977396*^9, 3.997949155118042*^9, 
-  3.997956007815613*^9},
- CellLabel->"Out[27]=",ExpressionUUID->"45ff27b2-f202-ea41-bb2e-c8e7766ef490"]
-}, Open  ]],
+    "True", ",", "True"}], "}"}]], "Output", CellLabel->"Out[27]="]
+}, Open]]
+}, Open]],
 
 Cell[CellGroupData[{
+Cell["Weight four", "Subsection"],
 
+Cell["Entries 14 and 16 return False. The test uses TrueQ, so an equality that Mathematica cannot simplify to True also returns False. We need to inspect the two residuals.", "Text"],
+
+Cell[CellGroupData[{
 Cell[BoxData[
  RowBox[{"singleValuedQ", "/@", 
   RowBox[{
    RowBox[{"SVHPLBasis", "[", "4", "]"}], "[", 
-   RowBox[{"\[Chi]", ",", "\[Chi]b"}], "]"}]}]], "Input",
- CellChangeTimes->{{3.997876504205*^9, 3.997876506540447*^9}},
- CellLabel->"In[28]:=",ExpressionUUID->"fa846304-5550-9c4e-bfe4-26be77eef80a"],
+   RowBox[{"\[Chi]", ",", "\[Chi]b"}], "]"}]}]], "Input"],
 
 Cell[BoxData[
  RowBox[{"{", 
   RowBox[{
   "True", ",", "True", ",", "True", ",", "True", ",", "True", ",", "True", ",",
     "True", ",", "True", ",", "True", ",", "True", ",", "True", ",", "True", ",",
-    "True", ",", "False", ",", "True", ",", "False"}], "}"}]], "Output",
- CellChangeTimes->{3.9978765156042824`*^9, 3.997877213784256*^9, 
-  3.9978782341230145`*^9, 3.99790337492692*^9, 3.9979491586761093`*^9, 
-  3.997956011758938*^9},
- CellLabel->"Out[28]=",ExpressionUUID->"b683d468-f792-8946-a5c4-dd4371d2a4ce"]
-}, Open  ]],
-
-Cell["\<\
-Two False outputs are not correct- we need to use the following identity to \
-see that it goes to zero. \
-\>", "Text",
- CellChangeTimes->{{3.9979596881662807`*^9, 3.997959698669899*^9}, {
-  3.9979597438061466`*^9, 
-  3.997959828248844*^9}},ExpressionUUID->"04b4c8f2-55bb-064d-878d-\
-5c0593f9d62f"],
-
-Cell[BoxData[
- RowBox[{
-  RowBox[{
-   RowBox[{
-    SubscriptBox["Li", "2"], "[", 
-    RowBox[{"1", "-", "z"}], "]"}], "+", 
-   RowBox[{
-    SubscriptBox["Li", "2"], "[", "z", "]"}], "+", 
-   RowBox[{
-    RowBox[{"Log", "[", "z", "]"}], 
-    RowBox[{"Log", "[", 
-     RowBox[{"1", "-", "z"}], "]"}]}]}], "=", 
-  RowBox[{"\[Zeta]", "[", "2", "]"}]}]], "DisplayFormula",
- CellChangeTimes->{{3.9979598463149986`*^9, 
-  3.9979598908618507`*^9}},ExpressionUUID->"b64cbb87-2d49-fa4e-967e-\
-ecec93d62b88"],
+    "True", ",", "False", ",", "True", ",", "False"}], "}"}]], "Output", CellLabel->"Out[28]="]
+}, Open]]
+}, Open]]
+}, Open]],
 
 Cell[CellGroupData[{
+Cell["Resolving the two apparent failures", "Section"],
 
+Cell["The unresolved entries are B[4,1] and B[4,3]. I undo the branch labels in their residuals around one to expose pairs of dilogarithms with arguments z and 1 \:2212 z.", "Text"],
+
+Cell[CellGroupData[{
 Cell[BoxData[{
  RowBox[{
   RowBox[{
@@ -1823,11 +1752,7 @@ Cell[BoxData[{
      RowBox[{"B", "[", 
       RowBox[{"4", ",", "3"}], "]"}], "[", 
      RowBox[{"\[Chi]", ",", "\[Chi]b"}], "]"}], "]"}], "//", "unbranchForm"}],
-   "//", "Simplify"}], "\[IndentingNewLine]"}], "Input",
- CellChangeTimes->{{3.997957794344021*^9, 3.997957845221426*^9}, {
-  3.9979593353675003`*^9, 3.9979593521986485`*^9}, {3.997959392998129*^9, 
-  3.9979593984886074`*^9}, {3.9979594328917522`*^9, 3.9979594417085857`*^9}},
- CellLabel->"In[53]:=",ExpressionUUID->"bd7365b7-b574-2149-b606-7810b1c222dc"],
+   "//", "Simplify"}], "\[IndentingNewLine]"}], "Input"],
 
 Cell[BoxData[
  RowBox[{
@@ -1860,11 +1785,7 @@ Cell[BoxData[
        RowBox[{"1", "-", "\[Chi]b"}]}], "]"}]}], "+", 
     RowBox[{"3", " ", 
      RowBox[{"PolyLog", "[", 
-      RowBox[{"2", ",", "\[Chi]b"}], "]"}]}]}], ")"}]}]], "Output",
- CellChangeTimes->{{3.9979578412701244`*^9, 3.997957845774395*^9}, {
-   3.997959339022045*^9, 3.9979593529676647`*^9}, 3.9979593988868446`*^9, 
-   3.997959442201332*^9},
- CellLabel->"Out[54]=",ExpressionUUID->"8f4a396e-5d21-974f-bc4c-63db097d6ee9"],
+      RowBox[{"2", ",", "\[Chi]b"}], "]"}]}]}], ")"}]}]], "Output", CellLabel->"Out[54]="],
 
 Cell[BoxData[
  RowBox[{
@@ -2005,15 +1926,15 @@ Cell[BoxData[
     RowBox[{"3", " ", 
      RowBox[{"Log", "[", "\[Chi]b", "]"}], " ", 
      RowBox[{"PolyLog", "[", 
-      RowBox[{"2", ",", "\[Chi]b"}], "]"}]}]}], ")"}]}]], "Output",
- CellChangeTimes->{{3.9979578412701244`*^9, 3.997957845774395*^9}, {
-   3.997959339022045*^9, 3.9979593529676647`*^9}, 3.9979593988868446`*^9, 
-   3.997959442392153*^9},
- CellLabel->"Out[55]=",ExpressionUUID->"4f96be9d-496f-1444-838d-7e16a3e3e868"]
-}, Open  ]],
+      RowBox[{"2", ",", "\[Chi]b"}], "]"}]}]}], ")"}]}]], "Output", CellLabel->"Out[55]="]
+}, Closed]],
 
 Cell[CellGroupData[{
+Cell["Apply Euler\:2019s reflection identity", "Subsection"],
 
+Cell["On the chosen branches, Li\:2082(z) + Li\:2082(1 \:2212 z) + log(z) log(1 \:2212 z) equals \:03c0\:00b2/6. Applying this identity to each cross-ratio reduces both residuals to zero. This resolves the single-valuedness check. Whether these functions suffice for a particular loop calculation is a separate question.", "Text"],
+
+Cell[CellGroupData[{
 Cell[BoxData[{
  RowBox[{
   RowBox[{
@@ -2064,87 +1985,15 @@ Cell[BoxData[{
       RowBox[{"B", "[", 
        RowBox[{"4", ",", "3"}], "]"}], "[", 
       RowBox[{"\[Chi]", ",", "\[Chi]b"}], "]"}], "]"}], "]"}], "]"}], 
-  "]"}]}], "Input",
- CellChangeTimes->{{3.9979578934567184`*^9, 3.9979579185444317`*^9}, {
-  3.9979579866443615`*^9, 3.997957990874901*^9}, {3.997958700085537*^9, 
-  3.997958723571417*^9}, {3.9979594570696564`*^9, 3.997959470291502*^9}, {
-  3.9979595398036213`*^9, 3.997959587947357*^9}, {3.997959989222803*^9, 
-  3.9979600015241203`*^9}},
- CellLabel->"In[63]:=",ExpressionUUID->"239582db-6a6c-e24f-bccd-05ef5de9c724"],
+  "]"}]}], "Input"],
 
-Cell[BoxData["0"], "Output",
- CellChangeTimes->{3.997959518528984*^9, 3.9979595887105637`*^9, 
-  3.9979600022376537`*^9},
- CellLabel->"Out[64]=",ExpressionUUID->"c4d8d29b-5ab7-e240-817b-78984d11cf31"],
+Cell[BoxData["0"], "Output", CellLabel->"Out[64]="],
 
-Cell[BoxData["0"], "Output",
- CellChangeTimes->{3.997959518528984*^9, 3.9979595887105637`*^9, 
-  3.997960002317255*^9},
- CellLabel->"Out[65]=",ExpressionUUID->"70239f1b-e4b7-dd4e-81ec-7a5fc48c60ca"]
-}, Open  ]]
-}, Open  ]]
+Cell[BoxData["0"], "Output", CellLabel->"Out[65]="]
+}, Open]]
+}, Open]]
+}, Open]]
 },
-WindowSize->{960, 532},
-WindowMargins->{{-5.5, Automatic}, {Automatic, -5.5}},
-WindowTitle->"DDP SVHPLs through weight 4",
-Magnification:>0.9 Inherited,
-FrontEndVersion->"14.3 for Microsoft Windows (64-bit) (July 8, 2025)",
-StyleDefinitions->"Default.nb",
-ExpressionUUID->"6452d354-df75-3746-9f24-b354c2c92470"
+StyleDefinitions -> "Default.nb"
 ]
 (* End of Notebook Content *)
-
-(* Internal cache information *)
-(*CellTagsOutline
-CellTagsIndex->{}
-*)
-(*CellTagsIndex
-CellTagsIndex->{}
-*)
-(*NotebookFileOutline
-Notebook[{
-Cell[CellGroupData[{
-Cell[617, 23, 239, 3, 59, "Section",ExpressionUUID->"712fbd7d-b61f-914b-87c7-688d9a62e18f"],
-Cell[859, 28, 25848, 766, 932, "Input",ExpressionUUID->"818ae9ce-d41c-d843-a5ea-a65a799370c5"],
-Cell[CellGroupData[{
-Cell[26732, 798, 579, 14, 42, "Input",ExpressionUUID->"2edbc3fc-11c0-fd4c-912d-116a9fc574ee"],
-Cell[27314, 814, 299, 5, 28, "Output",ExpressionUUID->"b5c1c9ef-f43a-0840-9a72-38a066340d34"],
-Cell[27616, 821, 226, 3, 28, "Output",ExpressionUUID->"64250eb9-9c9c-d04d-8bce-594818b3cd7f"]
-}, Open  ]]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[27891, 830, 224, 4, 59, "Section",ExpressionUUID->"95f3fa1f-1463-2442-adf4-79866f7d6a70"],
-Cell[28118, 836, 41113, 819, 840, "Input",ExpressionUUID->"4c325825-26d3-d84e-adc1-d3311b8dbeca"],
-Cell[CellGroupData[{
-Cell[69256, 1659, 358, 7, 25, "Input",ExpressionUUID->"c895e0d5-7ce9-5344-bf78-64b9d4f6b490"],
-Cell[69617, 1668, 424, 7, 28, "Output",ExpressionUUID->"15c19483-1794-d847-8a76-07498566faae"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[70078, 1680, 312, 6, 25, "Input",ExpressionUUID->"af746616-02a2-fd4f-973d-28ed10d6f27e"],
-Cell[70393, 1688, 352, 6, 28, "Output",ExpressionUUID->"6450d125-b174-cc45-b162-75dccb806d0a"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[70782, 1699, 309, 6, 25, "Input",ExpressionUUID->"ed2ef30e-643a-e84d-a547-99a029d40196"],
-Cell[71094, 1707, 402, 8, 28, "Output",ExpressionUUID->"45ff27b2-f202-ea41-bb2e-c8e7766ef490"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[71533, 1720, 305, 6, 25, "Input",ExpressionUUID->"fa846304-5550-9c4e-bfe4-26be77eef80a"],
-Cell[71841, 1728, 516, 9, 28, "Output",ExpressionUUID->"b683d468-f792-8946-a5c4-dd4371d2a4ce"]
-}, Open  ]],
-Cell[72372, 1740, 307, 7, 30, "Text",ExpressionUUID->"04b4c8f2-55bb-064d-878d-5c0593f9d62f"],
-Cell[72682, 1749, 497, 15, 21, "DisplayFormula",ExpressionUUID->"b64cbb87-2d49-fa4e-967e-ecec93d62b88"],
-Cell[CellGroupData[{
-Cell[73204, 1768, 2404, 61, 128, "Input",ExpressionUUID->"bd7365b7-b574-2149-b606-7810b1c222dc"],
-Cell[75611, 1831, 1310, 35, 63, "Output",ExpressionUUID->"8f4a396e-5d21-974f-bc4c-63db097d6ee9"],
-Cell[76924, 1868, 5336, 143, 161, "Output",ExpressionUUID->"4f96be9d-496f-1444-838d-7e16a3e3e868"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[82297, 2016, 2207, 56, 76, "Input",ExpressionUUID->"239582db-6a6c-e24f-bccd-05ef5de9c724"],
-Cell[84507, 2074, 200, 3, 28, "Output",ExpressionUUID->"c4d8d29b-5ab7-e240-817b-78984d11cf31"],
-Cell[84710, 2079, 198, 3, 28, "Output",ExpressionUUID->"70239f1b-e4b7-dd4e-81ec-7a5fc48c60ca"]
-}, Open  ]]
-}, Open  ]]
-}
-]
-*)
-

@@ -1,23 +1,22 @@
 (* Content-type: application/vnd.wolfram.mathematica *)
 
 (*** Wolfram Notebook File ***)
-(* http://www.wolfram.com/nb *)
-
-(* CreatedBy='Wolfram 14.3' *)
-
-(*CacheID: 234*)
-(* Internal cache information:
-NotebookFileLineBreakTest
-NotebookFileLineBreakTest
-NotebookDataPosition[       154,          7]
-NotebookDataLength[    515951,      13955]
-NotebookOptionsPosition[    510659,      13860]
-NotebookOutlinePosition[    511090,      13877]
-CellTagsIndexPosition[    511047,      13874]
-WindowFrame->Normal*)
 
 (* Beginning of Notebook Content *)
 Notebook[{
+Cell["Selecting tree-level correlators by their short-distance behaviour", "Title"],
+
+Cell["Sarthak Talukdar", "Author"],
+
+Cell["Department of Mathematics, King\:2019s College London", "Affiliation"],
+
+Cell["Crossing and braiding permit a family of reduced four-point functions on the Wilson surface. I impose regularity, the operator product expansion (OPE) and an integrated constraint to find the first nonzero solution. I then increase the allowed pole order to see which coefficients these conditions leave free.", "Text"],
+
+Cell[CellGroupData[{
+Cell["A crossing-symmetric ansatz", "Section"],
+
+Cell["Work in a fresh kernel with x and y unassigned. The cross-ratios are U = xy and V = (1 \:2212 x)(1 \:2212 y). The three elementary symmetric polynomials E1, E2 and E3 in the variables 1, U and V organise the possible numerators. The integers k and q specify the trial denominator (x \:2212 y)^k (UV)^q.", "Text"],
+
 Cell[BoxData[{
  RowBox[{
   RowBox[{
@@ -80,13 +79,12 @@ Cell[BoxData[{
   RowBox[{
    RowBox[{"eps", "[", "k_", "]"}], ":=", 
    RowBox[{"Mod", "[", 
-    RowBox[{"k", ",", "2"}], "]"}]}], ";"}]}], "Input",
- CellChangeTimes->{{4.0017643060421047`*^9, 4.0017643060421047`*^9}, 
-   4.0017643582393723`*^9, {4.0017643887333527`*^9, 4.0017643890995903`*^9}, 
-   4.001764527441984*^9, {4.0017727041413536`*^9, 4.0017727295548134`*^9}, {
-   4.0017734090882206`*^9, 4.0017734368925304`*^9}, {4.0017742638250656`*^9, 
-   4.0017742703402348`*^9}, 4.0017811196829185`*^9},
- CellLabel->"In[1]:=",ExpressionUUID->"1d70578f-eb5f-a449-9b51-31c39922d002"],
+    RowBox[{"k", ",", "2"}], "]"}]}], ";"}]}], "Input"],
+
+Cell[CellGroupData[{
+Cell["Polynomial numerators", "Subsection"],
+
+Cell["At fixed k and q, the degree rule n = k + 3q \:2212 1 restricts the allowed monomials. The parity of k determines which numerator needs a factor of x \:2212 y. The two logarithmic prefactors share the same polynomial sums S1 and S2, so their coefficients cannot be chosen independently.", "Text"],
 
 Cell[BoxData[{
  RowBox[{
@@ -356,10 +354,13 @@ Cell[BoxData[{
           RowBox[{"n", "[", 
            RowBox[{"k", ",", "q"}], "]"}], "-", "2", "-", 
           RowBox[{"eps", "[", "k", "]"}]}], ",", "x", ",", "y"}], "]"}]}]}], 
-     ")"}]}]}], ";"}]}], "Input",
- CellChangeTimes->{{4.001774239226534*^9, 4.001774239226534*^9}, 
-   4.001777717364689*^9, {4.002012443392193*^9, 4.0020124553847904`*^9}},
- CellLabel->"In[11]:=",ExpressionUUID->"8ba327f5-7553-b34a-8e17-fccd9dd15225"],
+     ")"}]}]}], ";"}]}], "Input"]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Logarithms and dilogarithms", "Subsection"],
+
+Cell["The basis contains a constant, two combinations of logarithms and an antisymmetric dilogarithm combination. Multiplying each by the corresponding rational prefactor gives the trial function ftree.", "Text"],
 
 Cell[BoxData[{
  RowBox[{
@@ -414,9 +415,7 @@ Cell[BoxData[{
        RowBox[{"(", 
         RowBox[{"1", "-", "x"}], ")"}], "/", 
        RowBox[{"(", 
-        RowBox[{"1", "-", "y"}], ")"}]}], "]"}]}]}]}], ";"}]}], "Input",
- CellChangeTimes->{{4.0017745040233517`*^9, 4.001774513376444*^9}},
- CellLabel->"In[17]:=",ExpressionUUID->"2e5504bb-b783-e14a-9d0e-dc9dc2df9bf1"],
+        RowBox[{"1", "-", "y"}], ")"}]}], "]"}]}]}]}], ";"}]}], "Input"],
 
 Cell[BoxData[{
  RowBox[{
@@ -521,9 +520,16 @@ Cell[BoxData[{
      RowBox[{
       RowBox[{"B", "[", 
        RowBox[{"1", ",", "2"}], "]"}], "[", 
-      RowBox[{"x", ",", "y"}], "]"}]}]}]}], ";"}]}], "Input",
- CellChangeTimes->{{4.00177434175416*^9, 4.001774367210348*^9}},
- CellLabel->"In[21]:=",ExpressionUUID->"49575cc5-f3e9-cc48-ae43-e155a305cf1a"],
+      RowBox[{"x", ",", "y"}], "]"}]}]}]}], ";"}]}], "Input"]
+}, Open]]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["Regularity and the OPE", "Section"],
+
+Cell["The apparent pole at x = y must cancel in the full correlator. The function reg clears the denominator and expands at x = z + d/2 and y = z \:2212 d/2. The first k powers of d, starting at d\:2070, must vanish. The function ope then takes x and y to zero together, and ope2 through ope6 remove selected low-order logarithmic terms.", "Text"],
+
+Cell["The function rules solves these homogeneous conditions. The separate function integral encodes the integrated constraint as a local test. It sets the coefficient of xy in the part without log(xy) to \:22121.", "Text"],
 
 Cell[BoxData[{
  RowBox[{
@@ -792,25 +798,14 @@ Cell[BoxData[{
              RowBox[{"x", ",", "0", ",", "1"}], "}"}]}], "]"}], ",", 
           RowBox[{"{", 
            RowBox[{"y", ",", "0", ",", "1"}], "}"}]}], "]"}], "+", "1"}], 
-       "]"}]}]}], "]"}]}], ";"}]}], "Input",
- CellChangeTimes->{{4.0017745213468*^9, 4.0017745313295517`*^9}, {
-   4.001774685995081*^9, 4.0017748403592243`*^9}, {4.0017748767338104`*^9, 
-   4.0017748800049095`*^9}, {4.001774926659609*^9, 4.0017750028322067`*^9}, {
-   4.001775137253868*^9, 4.001775175309408*^9}, {4.0017756177563705`*^9, 
-   4.0017756619917736`*^9}, {4.001775720769163*^9, 4.0017757502829247`*^9}, {
-   4.001775825639143*^9, 4.0017759968842945`*^9}, {4.00177614762912*^9, 
-   4.001776156632862*^9}, {4.001776460887848*^9, 4.0017765170935593`*^9}, {
-   4.001776567539919*^9, 4.0017765902529335`*^9}, {4.0017775001899567`*^9, 
-   4.0017775439726734`*^9}, {4.0017778665223427`*^9, 4.001777869548208*^9}, 
-   4.0017779655858555`*^9, {4.0017792949137974`*^9, 4.001779295234722*^9}, {
-   4.0017795438549976`*^9, 4.001779544263731*^9}, 4.0017795800052395`*^9, {
-   4.001779648219328*^9, 4.001779652946415*^9}, {4.0017797989877434`*^9, 
-   4.001779799320017*^9}, {4.0017799646791115`*^9, 4.001779966011423*^9}, {
-   4.002020592217842*^9, 4.002020622984913*^9}},
- CellLabel->"In[79]:=",ExpressionUUID->"8a191cf9-a4f8-f146-88b5-54585944d28c"],
+       "]"}]}]}], "]"}]}], ";"}]}], "Input"],
 
 Cell[CellGroupData[{
+Cell["The first nonzero solution at q = 0", "Subsection"],
 
+Cell["For k = 0 through 6, the saved scan gives seven zeros even before imposing the normalisation. The next step combines the homogeneous equations and the integrated constraint in treecorrelator. Keep x and y as the literal arguments in this definition.", "Text"],
+
+Cell[CellGroupData[{
 Cell[BoxData[
  RowBox[{"Table", "[", 
   RowBox[{
@@ -821,21 +816,13 @@ Cell[BoxData[
      RowBox[{"rules", "[", 
       RowBox[{"i", ",", "0"}], "]"}]}], "//", "Simplify"}], ",", 
    RowBox[{"{", 
-    RowBox[{"i", ",", "0", ",", "6"}], "}"}]}], "]"}]], "Input",
- CellChangeTimes->{{4.0017795945374546`*^9, 4.0017796097539673`*^9}},
- CellLabel->
-  "In[102]:=",ExpressionUUID->"81b033db-41fd-154e-8ba3-3689eedb1c5a"],
+    RowBox[{"i", ",", "0", ",", "6"}], "}"}]}], "]"}]], "Input"],
 
 Cell[BoxData[
  RowBox[{"{", 
   RowBox[{"0", ",", "0", ",", "0", ",", "0", ",", "0", ",", "0", ",", "0"}], 
-  "}"}]], "Output",
- CellChangeTimes->{4.0017796164859333`*^9, 4.0017926894965*^9, 
-  4.0017929696025944`*^9, 4.002012511154381*^9, 4.0020206462735558`*^9, 
-  4.0020275455379257`*^9},
- CellLabel->
-  "Out[102]=",ExpressionUUID->"040cb94a-de5e-f24b-a5a2-70870004bf52"]
-}, Open  ]],
+  "}"}]], "Output"]
+}, Open]],
 
 Cell[BoxData[
  RowBox[{
@@ -858,29 +845,16 @@ Cell[BoxData[
            RowBox[{"x", ",", "y", ",", "k", ",", "q"}], "]"}], "/.", 
           RowBox[{"rules", "[", 
            RowBox[{"k", ",", "q"}], "]"}]}]}], "]"}], "==", "0"}], "]"}], 
-     "]"}]}], "//", "Simplify"}]}]], "Input",
- CellChangeTimes->{{4.0017770302082176`*^9, 4.0017770436205635`*^9}, {
-  4.001780094687441*^9, 4.0017801665977936`*^9}, {4.00202760481476*^9, 
-  4.00202762814069*^9}},
- CellLabel->
-  "In[106]:=",ExpressionUUID->"ba986118-ec01-7643-a322-ab432c759f4d"],
+     "]"}]}], "//", "Simplify"}]}]], "Input"],
+
+Cell["At k = 7 the constraints admit a nonzero answer. The displayed denominator still contains (x \:2212 y)\:2077. Its numerator cancels the apparent singularity at coincident cross-ratios.", "Text"],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{
   RowBox[{"treecorrelator", "[", 
    RowBox[{"x", ",", "y", ",", "7", ",", "0"}], "]"}], "//", 
-  "Simplify"}]], "Input",
- CellChangeTimes->{{4.001776522278473*^9, 4.0017765567592087`*^9}, {
-  4.001776595565199*^9, 4.0017766170787945`*^9}, {4.0017766494739876`*^9, 
-  4.0017766496640415`*^9}, {4.0017780580030766`*^9, 4.001778074718809*^9}, {
-  4.00177811050399*^9, 4.0017781108966217`*^9}, {4.001779733134468*^9, 
-  4.0017797601508217`*^9}, {4.0017798034979095`*^9, 4.001779803638088*^9}, {
-  4.001780178414057*^9, 4.001780185941517*^9}, {4.002015089795841*^9, 
-  4.0020150908437824`*^9}},
- CellLabel->
-  "In[107]:=",ExpressionUUID->"465c6d42-8a1a-564b-81ad-186ff4ae0b49"],
+  "Simplify"}]], "Input"],
 
 Cell[BoxData[
  RowBox[{
@@ -1071,37 +1045,17 @@ Cell[BoxData[
         RowBox[{"PolyLog", "[", 
          RowBox[{"2", ",", "x"}], "]"}], "-", 
         RowBox[{"PolyLog", "[", 
-         RowBox[{"2", ",", "y"}], "]"}]}], ")"}]}]}], ")"}]}]}]], "Output",
- CellChangeTimes->{{4.001776543249197*^9, 4.0017765589895687`*^9}, {
-   4.0017766004251556`*^9, 4.0017766518118286`*^9}, 4.0017779972852573`*^9, 
-   4.0017780809360256`*^9, 4.0017781195618553`*^9, 4.0017796663362427`*^9, {
-   4.0017797425872974`*^9, 4.001779761047058*^9}, 4.0017798046131325`*^9, 
-   4.001780191346777*^9, 4.001793012925316*^9, 4.00201256671797*^9, 
-   4.002015132165678*^9, 4.0020206587006054`*^9, {4.0020276175200806`*^9, 
-   4.0020276403042297`*^9}},
- CellLabel->
-  "Out[107]=",ExpressionUUID->"9485f098-c928-a249-aa41-f4d7820c4622"]
-}, Open  ]],
+         RowBox[{"2", ",", "y"}], "]"}]}], ")"}]}]}], ")"}]}]}]], "Output"]
+}, Closed]]
+}, Open]]
+}, Open]],
 
 Cell[CellGroupData[{
+Cell["Reading operator data from the k = 7 solution", "Section"],
 
-Cell[BoxData[
- RowBox[{
-  RowBox[{"treecorrelator", "[", 
-   RowBox[{"x", ",", "y", ",", "7", ",", "2"}], "]"}], "//", 
-  "Simplify"}]], "Input",
- CellChangeTimes->{{4.002027208987623*^9, 4.0020272177428474`*^9}},
- CellLabel->
-  "In[101]:=",ExpressionUUID->"a9eaab85-ba8f-c343-8a8b-b008f258c6ef"],
-
-Cell[BoxData["$Aborted"], "Output",
- CellChangeTimes->{4.002027532150543*^9},
- CellLabel->
-  "Out[101]=",ExpressionUUID->"8d28cb0d-ee82-6347-9eb2-13755b25fd0d"]
-}, Open  ]],
+Cell["I expand the correlator through cubic order in each variable and compare it with the low-lying exchanges in fTreeOPE. In the difference below, the coefficient of xy is \:22121 \:2212 lambda[1, D2, D2]/9. Setting it to zero gives the tree-level correction \:22129.", "Text"],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[{
  RowBox[{
   RowBox[{"fTreeOPE", "=", 
@@ -1184,11 +1138,7 @@ Cell[BoxData[{
       RowBox[{"x", ",", "0", ",", "3"}], "}"}], ",", 
      RowBox[{"{", 
       RowBox[{"y", ",", "0", ",", "3"}], "}"}]}], "]"}], "//", 
-   "Normal"}]}]}], "Input",
- CellChangeTimes->{{4.0020126212021465`*^9, 4.002012657315344*^9}, {
-  4.0020127651889133`*^9, 4.0020127662359657`*^9}, {4.002012873666939*^9, 
-  4.002012876308132*^9}},
- CellLabel->"In[45]:=",ExpressionUUID->"08e2b160-8e87-0449-8b92-cc922e1d7211"],
+   "Normal"}]}]}], "Input"],
 
 Cell[BoxData[
  RowBox[{
@@ -1249,24 +1199,16 @@ Cell[BoxData[
         RowBox[{"-", "13"}], "-", 
         RowBox[{"30", " ", 
          RowBox[{"Log", "[", 
-          RowBox[{"x", " ", "y"}], "]"}]}]}], ")"}]}]}], ")"}]}]}]], "Output",
- CellChangeTimes->{4.0020126639894714`*^9, 4.002012786850075*^9, 
-  4.002012879280504*^9},
- CellLabel->"Out[46]=",ExpressionUUID->"6fe53d0c-c60f-2d4b-a084-f277a3c6ec52"]
-}, Open  ]],
+          RowBox[{"x", " ", "y"}], "]"}]}]}], ")"}]}]}], ")"}]}]}]], "Output"]
+}, Open]],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{"Collect", "[", 
   RowBox[{
    RowBox[{"ftreeexp", "-", "fTreeOPE"}], ",", 
    RowBox[{"{", 
-    RowBox[{"x", ",", "y"}], "}"}]}], "]"}]], "Input",
- CellChangeTimes->{{4.0020127254923496`*^9, 4.0020127803852787`*^9}, {
-  4.0020128119728565`*^9, 4.0020128133752995`*^9}, {4.002012858453537*^9, 
-  4.0020129300635204`*^9}, {4.0020129834863415`*^9, 4.002013050436205*^9}},
- CellLabel->"In[55]:=",ExpressionUUID->"6b649c78-1aa1-4a46-a66d-b9c220f855de"],
+    RowBox[{"x", ",", "y"}], "}"}]}], "]"}]], "Input"],
 
 Cell[BoxData[
  RowBox[{
@@ -1419,12 +1361,10 @@ Cell[BoxData[
         RowBox[{"-", "23"}], "-", 
         RowBox[{"30", " ", 
          RowBox[{"Log", "[", 
-          RowBox[{"x", " ", "y"}], "]"}]}]}], ")"}]}]}], ")"}]}]}]], "Output",
- CellChangeTimes->{{4.0020128062735977`*^9, 4.0020128141824055`*^9}, 
-   4.0020128618332233`*^9, {4.0020128967820683`*^9, 4.002012931320921*^9}, {
-   4.0020129990145264`*^9, 4.0020130521518764`*^9}},
- CellLabel->"Out[55]=",ExpressionUUID->"a41b9919-b592-c94c-bee3-ef492b297764"]
-}, Open  ]],
+          RowBox[{"x", " ", "y"}], "]"}]}]}], ")"}]}]}], ")"}]}]}]], "Output"]
+}, Closed]],
+
+Cell["These assignments record the low-order data in the conventions of fTreeOPE. They include gamma[1, 2] = \:22126/5. The notebook AnomalousTree.nb extends the matching to more operators and labels gamma by the two chiral weights.", "Text"],
 
 Cell[BoxData[{
  RowBox[{
@@ -1466,22 +1406,22 @@ Cell[BoxData[{
    RowBox[{"gamma", "[", 
     RowBox[{"1", ",", "2"}], "]"}], " ", "=", 
    RowBox[{
-    RowBox[{"-", "6"}], "/", "5"}]}], ";"}]}], "Input",
- CellChangeTimes->{{4.0020133924775734`*^9, 4.002013467746559*^9}, {
-  4.002013596227873*^9, 4.0020136218559666`*^9}, {4.0020136598715057`*^9, 
-  4.002013682683634*^9}},
- CellLabel->"In[56]:=",ExpressionUUID->"b91528ed-a6c6-1a46-81ec-376a757450b8"],
+    RowBox[{"-", "6"}], "/", "5"}]}], ";"}]}], "Input"]
+}, Open]],
 
 Cell[CellGroupData[{
+Cell["Increasing the allowed pole order", "Section"],
 
+Cell["The next six cells compare k = 8 through 13 at q = 0. Check which undetermined coefficients appear in each result. The large expressions can be skipped when reading the low-order example.", "Text"],
+
+Cell["The saved outputs come from different stages of the calculation. In the k = 9 and 10 cells below the coefficient a[0, 1, 2] is already absent. The later anomaly checks retain it as an unknown. Re-evaluate both stages in the same fresh kernel before comparing them.", "Text"],
+
+Cell[CellGroupData[{
 Cell[BoxData[
  RowBox[{
   RowBox[{"treecorrelator", "[", 
    RowBox[{"x", ",", "y", ",", "8", ",", "0"}], "]"}], "//", 
-  "Simplify"}]], "Input",
- CellChangeTimes->{{4.001780204571495*^9, 4.001780210017105*^9}, {
-  4.0020150817113304`*^9, 4.0020150827186985`*^9}},
- CellLabel->"In[93]:=",ExpressionUUID->"5f10f434-10a4-2a45-95de-17122f49a52c"],
+  "Simplify"}]], "Input"],
 
 Cell[BoxData[
  RowBox[{"-", 
@@ -2147,22 +2087,15 @@ Cell[BoxData[
             RowBox[{"6", " ", 
              SuperscriptBox["y", "2"]}]}], ")"}]}]}], ")"}], " ", 
        RowBox[{"PolyLog", "[", 
-        RowBox[{"2", ",", "y"}], "]"}]}]}], ")"}]}]}]}]], "Output",
- CellChangeTimes->{
-  4.001780225073614*^9, 4.002014035405199*^9, {4.0020151481077137`*^9, 
-   4.002015156368641*^9}, 4.002015196064024*^9, 4.002020681029217*^9},
- CellLabel->"Out[93]=",ExpressionUUID->"07106290-c014-be4e-a52a-6a32f170f563"]
-}, Open  ]],
+        RowBox[{"2", ",", "y"}], "]"}]}]}], ")"}]}]}]}]], "Output"]
+}, Closed]],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{
   RowBox[{"treecorrelator", "[", 
    RowBox[{"x", ",", "y", ",", "9", ",", "0"}], "]"}], "//", 
-  "Simplify"}]], "Input",
- CellChangeTimes->{{4.002020664340122*^9, 4.002020664942751*^9}},
- CellLabel->"In[94]:=",ExpressionUUID->"6c2462b4-9f30-4a48-92e1-6a30ba397cd4"],
+  "Simplify"}]], "Input"],
 
 Cell[BoxData[
  RowBox[{"-", 
@@ -2828,20 +2761,15 @@ Cell[BoxData[
             RowBox[{"6", " ", 
              SuperscriptBox["y", "2"]}]}], ")"}]}]}], ")"}], " ", 
        RowBox[{"PolyLog", "[", 
-        RowBox[{"2", ",", "y"}], "]"}]}]}], ")"}]}]}]}]], "Output",
- CellChangeTimes->{4.002020719439022*^9},
- CellLabel->"Out[94]=",ExpressionUUID->"1a5a51c6-4dd6-974a-a695-d20d11449d84"]
-}, Open  ]],
+        RowBox[{"2", ",", "y"}], "]"}]}]}], ")"}]}]}]}]], "Output"]
+}, Closed]],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{
   RowBox[{"treecorrelator", "[", 
    RowBox[{"x", ",", "y", ",", "10", ",", "0"}], "]"}], "//", 
-  "Simplify"}]], "Input",
- CellChangeTimes->{{4.00202074596122*^9, 4.002020746242153*^9}},
- CellLabel->"In[95]:=",ExpressionUUID->"2c11b662-a278-864c-bc38-0c76561e63fb"],
+  "Simplify"}]], "Input"],
 
 Cell[BoxData[
  RowBox[{"-", 
@@ -3507,20 +3435,20 @@ Cell[BoxData[
             RowBox[{"6", " ", 
              SuperscriptBox["y", "2"]}]}], ")"}]}]}], ")"}], " ", 
        RowBox[{"PolyLog", "[", 
-        RowBox[{"2", ",", "y"}], "]"}]}]}], ")"}]}]}]}]], "Output",
- CellChangeTimes->{4.0020208603941593`*^9},
- CellLabel->"Out[95]=",ExpressionUUID->"0a8e6d5a-fd54-eb45-a92c-77ece8803354"]
-}, Open  ]],
+        RowBox[{"2", ",", "y"}], "]"}]}]}], ")"}]}]}]}]], "Output"]
+}, Closed]],
 
 Cell[CellGroupData[{
+Cell["Free coefficients at higher order", "Subsection"],
 
+Cell["The k = 11 and 12 outputs contain a[0, 2, 2]. The k = 13 expression displays three free coefficients before the logarithmic test. The presence of a free coefficient is a reason to look for an additional observable.", "Text"],
+
+Cell[CellGroupData[{
 Cell[BoxData[
  RowBox[{
   RowBox[{"treecorrelator", "[", 
    RowBox[{"x", ",", "y", ",", "11", ",", "0"}], "]"}], "//", 
-  "Simplify"}]], "Input",
- CellChangeTimes->{{4.0020208750468235`*^9, 4.002020875400177*^9}},
- CellLabel->"In[96]:=",ExpressionUUID->"55d1e3bf-2e7c-b446-bd4e-67a1d9f04cb2"],
+  "Simplify"}]], "Input"],
 
 Cell[BoxData[
  RowBox[{
@@ -4763,20 +4691,15 @@ Cell[BoxData[
         RowBox[{"PolyLog", "[", 
          RowBox[{"2", ",", "x"}], "]"}], "-", 
         RowBox[{"PolyLog", "[", 
-         RowBox[{"2", ",", "y"}], "]"}]}], ")"}]}]}], ")"}]}]}]], "Output",
- CellChangeTimes->{4.0020210962464314`*^9},
- CellLabel->"Out[96]=",ExpressionUUID->"a14e231e-682c-4a43-9479-f6f3549b6367"]
-}, Open  ]],
+         RowBox[{"2", ",", "y"}], "]"}]}], ")"}]}]}], ")"}]}]}]], "Output"]
+}, Closed]],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{
   RowBox[{"treecorrelator", "[", 
    RowBox[{"x", ",", "y", ",", "12", ",", "0"}], "]"}], "//", 
-  "Simplify"}]], "Input",
- CellChangeTimes->{{4.002021090964964*^9, 4.0020210914185658`*^9}},
- CellLabel->"In[97]:=",ExpressionUUID->"5e66c2e3-9999-394a-87a6-8cd795301ea3"],
+  "Simplify"}]], "Input"],
 
 Cell[BoxData[
  RowBox[{
@@ -6019,20 +5942,15 @@ Cell[BoxData[
         RowBox[{"PolyLog", "[", 
          RowBox[{"2", ",", "x"}], "]"}], "-", 
         RowBox[{"PolyLog", "[", 
-         RowBox[{"2", ",", "y"}], "]"}]}], ")"}]}]}], ")"}]}]}]], "Output",
- CellChangeTimes->{4.002021727547655*^9},
- CellLabel->"Out[97]=",ExpressionUUID->"e6d78bfd-99fc-8e4f-ae62-03163ddb2c0c"]
-}, Open  ]],
+         RowBox[{"2", ",", "y"}], "]"}]}], ")"}]}]}], ")"}]}]}]], "Output"]
+}, Closed]],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{
   RowBox[{"treecorrelator", "[", 
    RowBox[{"x", ",", "y", ",", "13", ",", "0"}], "]"}], "//", 
-  "Simplify"}]], "Input",
- CellChangeTimes->{{4.002021095868763*^9, 4.002021096505062*^9}},
- CellLabel->"In[98]:=",ExpressionUUID->"7c95eca4-cdda-2046-bdac-0c7f20eaa8c4"],
+  "Simplify"}]], "Input"],
 
 Cell[BoxData[
  RowBox[{
@@ -8891,10 +8809,15 @@ Cell[BoxData[
         RowBox[{"PolyLog", "[", 
          RowBox[{"2", ",", "x"}], "]"}], "-", 
         RowBox[{"PolyLog", "[", 
-         RowBox[{"2", ",", "y"}], "]"}]}], ")"}]}]}], ")"}]}]}]], "Output",
- CellChangeTimes->{4.002022789271492*^9},
- CellLabel->"Out[98]=",ExpressionUUID->"66fdc5e3-95f3-664c-9e76-5a6d764bbbd0"]
-}, Open  ]],
+         RowBox[{"2", ",", "y"}], "]"}]}], ")"}]}]}], ")"}]}]}]], "Output"]
+}, Closed]]
+}, Open]]
+}, Open]],
+
+Cell[CellGroupData[{
+Cell["An independent logarithmic constraint", "Section"],
+
+Cell["The function anomaly910 extracts the coefficient of x\:00b2y\:00b2 log(xy) and adds 3/5. Setting the result to zero enforces the value \:22123/5. This probes a different term in the short-distance expansion from the one used for normalisation.", "Text"],
 
 Cell[BoxData[
  RowBox[{
@@ -8924,21 +8847,21 @@ Cell[BoxData[
              RowBox[{"x", ",", "0", ",", "2"}], "}"}]}], "]"}], ",", 
           RowBox[{"{", 
            RowBox[{"y", ",", "0", ",", "2"}], "}"}]}], "]"}], "+", 
-        RowBox[{"3", "/", "5"}]}], "]"}]}]}], "]"}]}], ";"}]], "Input",
- CellChangeTimes->{{4.0017926240289326`*^9, 4.0017926240289326`*^9}},
- CellLabel->"In[65]:=",ExpressionUUID->"4f5f721b-dd58-9248-9f10-f540968d447f"],
+        RowBox[{"3", "/", "5"}]}], "]"}]}]}], "]"}]}], ";"}]], "Input"],
 
 Cell[CellGroupData[{
+Cell["Fixing one parameter at k = 9 and 10", "Subsection"],
 
+Cell["Both saved solutions give a[0, 1, 2] = 2880. In each case, substituting this value gives a concrete expression to compare with the k = 7 result.", "Text"],
+
+Cell[CellGroupData[{
 Cell[BoxData[
  RowBox[{"Solve", "[", 
   RowBox[{
    RowBox[{"anomaly910", "[", 
     RowBox[{"treecorrelator", "[", 
      RowBox[{"x", ",", "y", ",", "9", ",", "0"}], "]"}], "]"}], "==", "0"}], 
-  "]"}]], "Input",
- CellChangeTimes->{{4.0017930237440376`*^9, 4.0017930689530067`*^9}},
- CellLabel->"In[66]:=",ExpressionUUID->"65f6b839-74b6-e946-929f-38d5e15f0f58"],
+  "]"}]], "Input"],
 
 Cell[BoxData[
  RowBox[{"{", 
@@ -8946,13 +8869,10 @@ Cell[BoxData[
    RowBox[{
     RowBox[{"a", "[", 
      RowBox[{"0", ",", "1", ",", "2"}], "]"}], "\[Rule]", "2880"}], "}"}], 
-  "}"}]], "Output",
- CellChangeTimes->{4.001793207810421*^9, 4.002014768951294*^9},
- CellLabel->"Out[66]=",ExpressionUUID->"f37d1034-00c0-ea41-abd3-b2a7cbcc6ef4"]
-}, Open  ]],
+  "}"}]], "Output"]
+}, Open]],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{
   RowBox[{
@@ -8962,9 +8882,7 @@ Cell[BoxData[
     RowBox[{
      RowBox[{"a", "[", 
       RowBox[{"0", ",", "1", ",", "2"}], "]"}], "\[Rule]", "2880"}], "}"}]}], 
-  "//", "Simplify"}]], "Input",
- CellChangeTimes->{{4.001793340648365*^9, 4.0017933515978775`*^9}},
- CellLabel->"In[67]:=",ExpressionUUID->"4de77c2e-cea3-db46-912e-26926b85448a"],
+  "//", "Simplify"}]], "Input"],
 
 Cell[BoxData[
  FractionBox[
@@ -9146,22 +9064,17 @@ Cell[BoxData[
           RowBox[{"2", ",", "y"}], "]"}]}]}], ")"}]}]}], ")"}]}], 
   SuperscriptBox[
    RowBox[{"(", 
-    RowBox[{"x", "-", "y"}], ")"}], "7"]]], "Output",
- CellChangeTimes->{4.0017934101049385`*^9, 4.0020148013897934`*^9},
- CellLabel->"Out[67]=",ExpressionUUID->"bedecdd7-ba92-5541-92ca-ff293575f5b6"]
-}, Open  ]],
+    RowBox[{"x", "-", "y"}], ")"}], "7"]]], "Output"]
+}, Closed]],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{"Solve", "[", 
   RowBox[{
    RowBox[{"anomaly910", "[", 
     RowBox[{"treecorrelator", "[", 
      RowBox[{"x", ",", "y", ",", "10", ",", "0"}], "]"}], "]"}], "==", "0"}], 
-  "]"}]], "Input",
- CellChangeTimes->{{4.002014737767473*^9, 4.002014738423601*^9}},
- CellLabel->"In[68]:=",ExpressionUUID->"eb9f3f30-b2d3-7a4b-a295-07ad95b0fea9"],
+  "]"}]], "Input"],
 
 Cell[BoxData[
  RowBox[{"{", 
@@ -9169,13 +9082,10 @@ Cell[BoxData[
    RowBox[{
     RowBox[{"a", "[", 
      RowBox[{"0", ",", "1", ",", "2"}], "]"}], "\[Rule]", "2880"}], "}"}], 
-  "}"}]], "Output",
- CellChangeTimes->{4.0020148854067287`*^9},
- CellLabel->"Out[68]=",ExpressionUUID->"7f9ac495-11cd-4140-8d23-94f66b68ba2d"]
-}, Open  ]],
+  "}"}]], "Output"]
+}, Open]],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{
   RowBox[{
@@ -9185,17 +9095,7 @@ Cell[BoxData[
     RowBox[{
      RowBox[{"a", "[", 
       RowBox[{"0", ",", "1", ",", "2"}], "]"}], "\[Rule]", "2880"}], "}"}]}], 
-  "//", "Simplify"}]], "Input",
- CellChangeTimes->{{4.001776522278473*^9, 4.0017765567592087`*^9}, {
-  4.001776595565199*^9, 4.0017766170787945`*^9}, {4.0017766494739876`*^9, 
-  4.0017766496640415`*^9}, {4.0017780580030766`*^9, 4.001778074718809*^9}, {
-  4.00177811050399*^9, 4.0017781108966217`*^9}, {4.001779733134468*^9, 
-  4.0017797601508217`*^9}, {4.0017798034979095`*^9, 4.001779803638088*^9}, {
-  4.001780178414057*^9, 4.001780185941517*^9}, {4.0017805997072086`*^9, 
-  4.0017806002043457`*^9}, {4.0020148297354183`*^9, 4.0020148319355545`*^9}, {
-  4.002014980118517*^9, 4.00201498101515*^9}, {4.002015065627962*^9, 
-  4.0020150668154755`*^9}},
- CellLabel->"In[70]:=",ExpressionUUID->"d77edc19-1332-4448-888c-50520deac162"],
+  "//", "Simplify"}]], "Input"],
 
 Cell[BoxData[
  FractionBox[
@@ -9377,14 +9277,16 @@ Cell[BoxData[
           RowBox[{"2", ",", "y"}], "]"}]}]}], ")"}]}]}], ")"}]}], 
   SuperscriptBox[
    RowBox[{"(", 
-    RowBox[{"x", "-", "y"}], ")"}], "7"]]], "Output",
- CellChangeTimes->{4.0017806138247986`*^9, 4.0017807064228935`*^9, 
-  4.002015045888033*^9, 4.002015123882681*^9},
- CellLabel->"Out[70]=",ExpressionUUID->"aaed6230-4acd-3f4f-aebf-0c3bb3aa158b"]
-}, Open  ]],
+    RowBox[{"x", "-", "y"}], ")"}], "7"]]], "Output"]
+}, Closed]]
+}, Open]],
 
 Cell[CellGroupData[{
+Cell["What remains free at k = 11 and 12", "Subsection"],
 
+Cell["The same test leaves a[0, 2, 2] undetermined in both saved expressions. The two constraints therefore do not select a unique correlator at these orders. The separate k = 13 calculation above stops before this test.", "Text"],
+
+Cell[CellGroupData[{
 Cell[BoxData[
  RowBox[{
   RowBox[{"treecorrelator", "[", 
@@ -9395,9 +9297,7 @@ Cell[BoxData[
      RowBox[{"anomaly910", "[", 
       RowBox[{"treecorrelator", "[", 
        RowBox[{"x", ",", "y", ",", "11", ",", "0"}], "]"}], "]"}], "==", 
-     "0"}], "]"}], "]"}]}]], "Input",
- CellChangeTimes->{{4.0020152481745033`*^9, 4.0020152742550526`*^9}},
- CellLabel->"In[76]:=",ExpressionUUID->"59ed5820-1f2b-c844-b51a-a218d462ef44"],
+     "0"}], "]"}], "]"}]}]], "Input"],
 
 Cell[BoxData[
  RowBox[{
@@ -11283,13 +11183,10 @@ Cell[BoxData[
         RowBox[{"PolyLog", "[", 
          RowBox[{"2", ",", "x"}], "]"}], "-", 
         RowBox[{"PolyLog", "[", 
-         RowBox[{"2", ",", "y"}], "]"}]}], ")"}]}]}], ")"}]}]}]], "Output",
- CellChangeTimes->{4.0020155404759636`*^9},
- CellLabel->"Out[76]=",ExpressionUUID->"38922b83-9adc-1342-ba64-8c90a7d85fa3"]
-}, Open  ]],
+         RowBox[{"2", ",", "y"}], "]"}]}], ")"}]}]}], ")"}]}]}]], "Output"]
+}, Closed]],
 
 Cell[CellGroupData[{
-
 Cell[BoxData[
  RowBox[{
   RowBox[{"treecorrelator", "[", 
@@ -11300,15 +11197,7 @@ Cell[BoxData[
      RowBox[{"anomaly910", "[", 
       RowBox[{"treecorrelator", "[", 
        RowBox[{"x", ",", "y", ",", "12", ",", "0"}], "]"}], "]"}], "==", 
-     "0"}], "]"}], "]"}]}]], "Input",
- CellChangeTimes->{{4.001776522278473*^9, 4.0017765567592087`*^9}, {
-  4.001776595565199*^9, 4.0017766170787945`*^9}, {4.0017766494739876`*^9, 
-  4.0017766496640415`*^9}, {4.0017780580030766`*^9, 4.001778074718809*^9}, {
-  4.00177811050399*^9, 4.0017781108966217`*^9}, {4.001779733134468*^9, 
-  4.0017797601508217`*^9}, {4.0017798034979095`*^9, 4.001779803638088*^9}, {
-  4.001780178414057*^9, 4.001780185941517*^9}, {4.0017806252697124`*^9, 
-  4.001780625722023*^9}, {4.002015605970724*^9, 4.0020156121593*^9}},
- CellLabel->"In[77]:=",ExpressionUUID->"643f5ef8-6f36-ea4e-b32c-523d89aaf1ca"],
+     "0"}], "]"}], "]"}]}]], "Input"],
 
 Cell[BoxData[
  RowBox[{
@@ -13811,153 +13700,11 @@ Cell[BoxData[
         RowBox[{"PolyLog", "[", 
          RowBox[{"2", ",", "x"}], "]"}], "-", 
         RowBox[{"PolyLog", "[", 
-         RowBox[{"2", ",", "y"}], "]"}]}], ")"}]}]}], ")"}]}]}]], "Output",
- CellChangeTimes->{4.0017816823631916`*^9, 4.0020167670641937`*^9},
- CellLabel->"Out[77]=",ExpressionUUID->"c30596a1-0926-4141-8cfb-9de9942a36d9"]
-}, Open  ]],
-
-Cell[CellGroupData[{
-
-Cell[BoxData[
- RowBox[{
-  RowBox[{"treecorrelator", "[", 
-   RowBox[{"x", ",", "y", ",", "13", ",", "0"}], "]"}], "/.", 
-  RowBox[{"Flatten", "[", 
-   RowBox[{"Solve", "[", 
-    RowBox[{
-     RowBox[{"anomaly910", "[", 
-      RowBox[{"treecorrelator", "[", 
-       RowBox[{"x", ",", "y", ",", "13", ",", "0"}], "]"}], "]"}], "==", 
-     "0"}], "]"}], "]"}]}]], "Input",
- CellChangeTimes->{{4.001776522278473*^9, 4.0017765567592087`*^9}, {
-  4.001776595565199*^9, 4.0017766170787945`*^9}, {4.0017766494739876`*^9, 
-  4.0017766496640415`*^9}, {4.0017780580030766`*^9, 4.001778074718809*^9}, {
-  4.00177811050399*^9, 4.0017781108966217`*^9}, {4.001779733134468*^9, 
-  4.0017797601508217`*^9}, {4.0017798034979095`*^9, 4.001779803638088*^9}, {
-  4.001780178414057*^9, 4.001780185941517*^9}, {4.001780628987196*^9, 
-  4.001780629436825*^9}, {4.002015650134569*^9, 4.002015655211685*^9}},
- CellLabel->"In[78]:=",ExpressionUUID->"8d253156-cce5-bd40-89f5-f669763a0124"],
-
-Cell[BoxData["$Aborted"], "Output",
- CellChangeTimes->{4.001785110338209*^9, 4.0020182817314777`*^9},
- CellLabel->"Out[78]=",ExpressionUUID->"6c8fda32-f802-f64b-bb29-e12f5ee055c5"]
-}, Open  ]],
-
-Cell[BoxData[
- RowBox[{
-  RowBox[{"treecorrelator", "[", 
-   RowBox[{"x", ",", "y", ",", "14", ",", "0"}], "]"}], "/.", 
-  RowBox[{"Flatten", "[", 
-   RowBox[{"Solve", "[", 
-    RowBox[{
-     RowBox[{"anomaly910", "[", 
-      RowBox[{"treecorrelator", "[", 
-       RowBox[{"x", ",", "y", ",", "14", ",", "0"}], "]"}], "]"}], "==", 
-     "0"}], "]"}], "]"}]}]], "Input",
- CellChangeTimes->{{4.002015664023588*^9, 
-  4.0020156666166344`*^9}},ExpressionUUID->"7c414b6d-f56c-5f4c-92a0-\
-40cbf156e5f8"]
+         RowBox[{"2", ",", "y"}], "]"}]}], ")"}]}]}], ")"}]}]}]], "Output"]
+}, Closed]]
+}, Open]]
+}, Open]]
 },
-WindowSize->{960, 532},
-WindowMargins->{{-5.5, Automatic}, {Automatic, -5.5}},
-Magnification:>0.7 Inherited,
-FrontEndVersion->"14.3 for Microsoft Windows (64-bit) (July 8, 2025)",
-StyleDefinitions->"Default.nb",
-ExpressionUUID->"8e8bf916-a0c3-a94b-940b-6d984c34565c"
+StyleDefinitions -> "Default.nb"
 ]
 (* End of Notebook Content *)
-
-(* Internal cache information *)
-(*CellTagsOutline
-CellTagsIndex->{}
-*)
-(*CellTagsIndex
-CellTagsIndex->{}
-*)
-(*NotebookFileOutline
-Notebook[{
-Cell[554, 20, 2177, 68, 112, "Input",ExpressionUUID->"1d70578f-eb5f-a449-9b51-31c39922d002"],
-Cell[2734, 90, 9264, 271, 139, "Input",ExpressionUUID->"8ba327f5-7553-b34a-8e17-fccd9dd15225"],
-Cell[12001, 363, 1676, 55, 59, "Input",ExpressionUUID->"2e5504bb-b783-e14a-9d0e-dc9dc2df9bf1"],
-Cell[13680, 420, 3531, 105, 86, "Input",ExpressionUUID->"49575cc5-f3e9-cc48-ae43-e155a305cf1a"],
-Cell[17214, 527, 10657, 282, 356, "Input",ExpressionUUID->"8a191cf9-a4f8-f146-88b5-54585944d28c"],
-Cell[CellGroupData[{
-Cell[27896, 813, 495, 13, 21, "Input",ExpressionUUID->"81b033db-41fd-154e-8ba3-3689eedb1c5a"],
-Cell[28394, 828, 373, 8, 33, "Output",ExpressionUUID->"040cb94a-de5e-f24b-a5a2-70870004bf52"]
-}, Open  ]],
-Cell[28782, 839, 993, 26, 21, "Input",ExpressionUUID->"ba986118-ec01-7643-a322-ab432c759f4d"],
-Cell[CellGroupData[{
-Cell[29800, 869, 697, 13, 21, "Input",ExpressionUUID->"465c6d42-8a1a-564b-81ad-186ff4ae0b49"],
-Cell[30500, 884, 6722, 198, 121, "Output",ExpressionUUID->"9485f098-c928-a249-aa41-f4d7820c4622"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[37259, 1087, 296, 7, 21, "Input",ExpressionUUID->"a9eaab85-ba8f-c343-8a8b-b008f258c6ef"],
-Cell[37558, 1096, 160, 3, 33, "Output",ExpressionUUID->"8d28cb0d-ee82-6347-9eb2-13755b25fd0d"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[37755, 1104, 3032, 86, 59, "Input",ExpressionUUID->"08e2b160-8e87-0449-8b92-cc922e1d7211"],
-Cell[40790, 1192, 1875, 62, 38, "Output",ExpressionUUID->"6fe53d0c-c60f-2d4b-a084-f277a3c6ec52"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[42702, 1259, 471, 9, 21, "Input",ExpressionUUID->"6b649c78-1aa1-4a46-a66d-b9c220f855de"],
-Cell[43176, 1270, 5143, 155, 96, "Output",ExpressionUUID->"a41b9919-b592-c94c-bee3-ef492b297764"]
-}, Open  ]],
-Cell[48334, 1428, 1527, 44, 112, "Input",ExpressionUUID->"b91528ed-a6c6-1a46-81ec-376a757450b8"],
-Cell[CellGroupData[{
-Cell[49886, 1476, 343, 7, 21, "Input",ExpressionUUID->"5f10f434-10a4-2a45-95de-17122f49a52c"],
-Cell[50232, 1485, 22474, 668, 268, "Output",ExpressionUUID->"07106290-c014-be4e-a52a-6a32f170f563"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[72743, 2158, 290, 6, 21, "Input",ExpressionUUID->"6c2462b4-9f30-4a48-92e1-6a30ba397cd4"],
-Cell[73036, 2166, 22353, 666, 268, "Output",ExpressionUUID->"1a5a51c6-4dd6-974a-a695-d20d11449d84"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[95426, 2837, 290, 6, 21, "Input",ExpressionUUID->"2c11b662-a278-864c-bc38-0c76561e63fb"],
-Cell[95719, 2845, 22355, 666, 268, "Output",ExpressionUUID->"0a8e6d5a-fd54-eb45-a92c-77ece8803354"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[118111, 3516, 293, 6, 21, "Input",ExpressionUUID->"55d1e3bf-2e7c-b446-bd4e-67a1d9f04cb2"],
-Cell[118407, 3524, 47137, 1243, 582, "Output",ExpressionUUID->"a14e231e-682c-4a43-9479-f6f3549b6367"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[165581, 4772, 293, 6, 21, "Input",ExpressionUUID->"5e66c2e3-9999-394a-87a6-8cd795301ea3"],
-Cell[165877, 4780, 47135, 1243, 582, "Output",ExpressionUUID->"e6d78bfd-99fc-8e4f-ae62-03163ddb2c0c"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[213049, 6028, 291, 6, 21, "Input",ExpressionUUID->"7c95eca4-cdda-2046-bdac-0c7f20eaa8c4"],
-Cell[213343, 6036, 110425, 2859, 1175, "Output",ExpressionUUID->"66fdc5e3-95f3-664c-9e76-5a6d764bbbd0"]
-}, Open  ]],
-Cell[323783, 8898, 1145, 30, 33, "Input",ExpressionUUID->"4f5f721b-dd58-9248-9f10-f540968d447f"],
-Cell[CellGroupData[{
-Cell[324953, 8932, 361, 8, 21, "Input",ExpressionUUID->"65f6b839-74b6-e946-929f-38d5e15f0f58"],
-Cell[325317, 8942, 318, 8, 23, "Output",ExpressionUUID->"f37d1034-00c0-ea41-abd3-b2a7cbcc6ef4"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[325672, 8955, 444, 11, 21, "Input",ExpressionUUID->"4de77c2e-cea3-db46-912e-26926b85448a"],
-Cell[326119, 8968, 5977, 182, 112, "Output",ExpressionUUID->"bedecdd7-ba92-5541-92ca-ff293575f5b6"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[332133, 9155, 358, 8, 21, "Input",ExpressionUUID->"eb9f3f30-b2d3-7a4b-a295-07ad95b0fea9"],
-Cell[332494, 9165, 298, 8, 23, "Output",ExpressionUUID->"7f9ac495-11cd-4140-8d23-94f66b68ba2d"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[332829, 9178, 997, 19, 21, "Input",ExpressionUUID->"d77edc19-1332-4448-888c-50520deac162"],
-Cell[333829, 9199, 6024, 183, 112, "Output",ExpressionUUID->"aaed6230-4acd-3f4f-aebf-0c3bb3aa158b"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[339890, 9387, 518, 12, 21, "Input",ExpressionUUID->"59ed5820-1f2b-c844-b51a-a218d462ef44"],
-Cell[340411, 9401, 71762, 1886, 1322, "Output",ExpressionUUID->"38922b83-9adc-1342-ba64-8c90a7d85fa3"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[412210, 11292, 961, 18, 21, "Input",ExpressionUUID->"643f5ef8-6f36-ea4e-b32c-523d89aaf1ca"],
-Cell[413174, 11312, 95788, 2503, 1806, "Output",ExpressionUUID->"c30596a1-0926-4141-8cfb-9de9942a36d9"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[508999, 13820, 961, 18, 21, "Input",ExpressionUUID->"8d253156-cce5-bd40-89f5-f669763a0124"],
-Cell[509963, 13840, 180, 2, 23, "Output",ExpressionUUID->"6c8fda32-f802-f64b-bb29-e12f5ee055c5"]
-}, Open  ]],
-Cell[510158, 13845, 497, 13, 21, "Input",ExpressionUUID->"7c414b6d-f56c-5f4c-92a0-40cbf156e5f8"]
-}
-]
-*)
-
