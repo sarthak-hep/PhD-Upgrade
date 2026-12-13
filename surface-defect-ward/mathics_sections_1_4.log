@@ -1,0 +1,25 @@
+W1a commutators [Kt-,G^{a+}]=G^{a-}, [L-1,G_1/2]=-G_-1/2, [L1,G_-1/2]=G_1/2: PASS
+W1b e^{y Kt-} G^{a+} e^{-y Kt-} = G^{a+} + y G^{a-}  (eq. 3.3): PASS
+W1c {Q'(c), G^{-m,-}_{-1/2}} = eps^{m,-m}(L_{-1} + c gamma Kt_-), symbolic gamma  (eq. 3.2): PASS
+W1d {Q'(c), Q'(c)} = 2c(gamma-1) T^{mm}, a transverse rotation  (eq. 3.2): PASS
+W1e {G^{--}_{1/2}, G^{++}_{-1/2}} = L0 - (1-gamma) J3 - gamma Kt3, so the norm on a j=0 highest weight is h - gamma jt: PASS
+real	0m5.760s
+W2a d_xi + gamma d_yi annihilates every prefactor factor (y_ij/x_ij^gamma) at y = x  (eq. 4.3): PASS
+W2b chain rule: Dop[i] g(chi, zeta) = (d_i chi)(d_chi + gamma d_zeta) g at zeta = chi, i = 1..4: PASS
+W2c general solution (5.1) obeys (4.4) and has twisted value B, n = 1..4: PASS
+W2d at gamma = 1 the operator is the total derivative of the twisted correlator: PASS
+W2e tilt: G = D_z D_zb B solves both chiral identities and B is its doubly twisted value  (eq. 5.3): PASS
+W2f GFF obeys both identities at gamma = 2 and equals D_z D_zb B_GFF: PASS
+W2g GFF violates the identity with coefficient 1 or 3: PASS
+W2h DGTZ functions (5.4): C, E, A, B_D from B: PASS
+real	1m21.028s
+   blocks for E1, A[0,0], A[0,2], A[0,4], L(h0;0;0), L(h0;0;1), L(h0;0;2): {1, 0, 0, 0, 1, 0, 0}
+W3 selection rule: one block for E1 and L(h0;0;0), none for A[0,0], A[0,2], A[0,4], L(h0;0;1), L(h0;0;2): PASS
+W3 control: a block with -1/4 in place of -1/5 violates (4.4): PASS
+W3 closed-form blocks (6.2)-(6.3) obey (4.4), symbolic h0, through order z^8: PASS
+real	1m56.612s
+W4a Res_{h0=1} G_L(h0) = -1/2 G_E1  (eq. 6.4): PASS
+W4 explicit series of f3: PASS
+W4b/W4d f2, f3 decompose into E1 and L(n) blocks with c_E = 1/2, c_n = (-1)^n (n^2-1) Gamma(n)Gamma(n+1)/(2 Gamma(2n))  (eq. 6.8), to z^11: PASS
+W4c Bose rule (6.6): d_n = pi_n c_n with pi_n = (-1)^h eps = (-1)^(n+1), so a_MN = c_M c_N (1 + pi_M pi_N): PASS
+real	0m6.635s

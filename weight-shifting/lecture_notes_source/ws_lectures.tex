@@ -1,0 +1,700 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,tabularx,longtable}
+\usepackage{ytableau}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathmorphing,arrows.meta}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+\numberwithin{equation}{section}
+\setlength{\parskip}{0.35em}
+
+% ---------------------------------------------------------------- macros
+\newcommand{\str}{\operatorname{str}}
+\newcommand{\sdet}{\operatorname{sdet}}
+\newcommand{\sdim}{\operatorname{sdim}}
+\newcommand{\st}{\mathrm{st}}
+\newcommand{\fD}{\mathfrak D}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\shat}{\hat s}
+\newcommand{\osp}[2]{\mathfrak{osp}(#1|#2)}
+\newcommand{\br}[2]{\langle #1\,#2\rangle}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{remark}[definition]{Remark}
+
+\newtcolorbox{exercise}[1][]{colback=blue!3,colframe=blue!35!black,fonttitle=\bfseries,title=Exercise #1,breakable}
+\newtcolorbox{keypoint}{colback=gray!6,colframe=gray!50,boxrule=0.4pt,breakable}
+
+\title{\textbf{Weight-shifting operators and orthosymplectic superconformal blocks}\\[0.4em]
+\large Lecture notes: from $SL(2,\mathbb R)$ to $\osp{4m^*}{2n}$, with applications to the half-BPS Wilson line and the 6d $(2,0)$ surface defect}
+\author{Sarthak Talukdar\\[0.2em]\small Department of Mathematics, King's College London}
+\date{11 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Weight-shifting operators are covariant differential operators, labelled by finite-dimensional representations of the conformal group, that change the weights of a field. They reduce spinning conformal blocks to scalar ones. These notes introduce them from scratch and then construct them for the orthosymplectic superconformal algebras $\osp{4m^*}{2n}$, which act on the half-BPS Wilson line of $\mathcal N=4$ SYM ($m=1$, $n=2$) and on the half-BPS surface defect of the 6d $(2,0)$ theory ($m=n=1$ in each chiral half). A fully worked $SL(2,\mathbb R)$ example shows the whole mechanism: there, the invariant pair of derivative operators maps a 1d block with external weights $(\Delta_1,\Delta_2)$ to $(\Delta_1+\Delta_2-\Delta)(\Delta_1+\Delta_2+\Delta-1)$ times the block with weights $(\Delta_1+\tfrac12,\Delta_2+\tfrac12)$. After reviewing the general construction of Karateev, Kravchuk and Simmons-Duffin and the $SU(m,m|2n)$ construction of Hansen, Heslop and Puerta Ramisa, we show that on the isotropic super-Grassmannian there are two families of fundamental operators. The derivative adds a box to the $GL(2m|n)$ Young diagram with coefficient $2/(2\gamma+1+C_1+C_2)$, where $C_{1,2}$ are the contents of the vertical two-box strip it creates. It maps half-BPS multiplets to the semishort $A_2[\tfrac{\gamma-1}{2}]^{\gamma}_0$ on the surface defect and to the quarter-BPS $B_1[1,\gamma-1]^{\gamma}_0$ on the Wilson line. All statements are checked by exact computer algebra.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Four-point functions of half-BPS operators on a superconformal defect are fixed by superconformal Ward identities up to a few functions of cross-ratios, and their superconformal blocks are known. On the half-BPS Wilson line in $\mathcal N=4$ SYM the preserved algebra is $\osp{4^*}{4}$ \cite{LM16,LMM18,FM23}. On the half-BPS surface defect of the 6d $(2,0)$ theory it is $\osp{4^*}{2}\oplus\osp{4^*}{2}$ \cite{report}. As soon as one wants correlators of other multiplets, for instance semishort or quarter-BPS ones, or a mixed system for the numerical bootstrap, new superblocks are needed. Solving the superconformal Casimir equation for each of them is laborious.
+
+Weight-shifting operators offer a shortcut. Recall how angular momentum works: tensoring a spin-$j$ state with spin $\tfrac12$ gives spins $j\pm\tfrac12$, and the Clebsch--Gordan coefficients tell us how to build one from the other. Karateev, Kravchuk and Simmons-Duffin (KKSD) \cite{KKSD} showed that the same idea applies to the infinite-dimensional representations of the conformal group. Tensoring a primary with a \emph{finite-dimensional} representation $W$ of the conformal group, and extracting the primaries of the product, defines differential operators that shift $(\Delta,\rho)$ by the weights of $W$. Invariant pairs of such operators at two points map scalar conformal blocks to spinning ones.
+
+Hansen, Heslop and Puerta Ramisa (HHPR) \cite{HHPR} carried this over to $SU(m,m|2n)$ acting on analytic superspace. There, half-BPS multiplets play the role of scalars and all other multiplets the role of spinning fields. The orthosymplectic family, called $\theta=2$ in the classification of Aprile and Heslop \cite{AH21}, is not treated in \cite{HHPR}. It is precisely the family relevant for line and surface defects, and for the 6d $(2,0)$ theory itself.
+
+These notes do three things. Section~\ref{sec:1d} works out weight-shifting operators completely for $SL(2,\mathbb R)$, where everything fits on one page and can be checked by hand. Sections~\ref{sec:kksd} and~\ref{sec:hhpr} review \cite{KKSD} and \cite{HHPR}, emphasising the ingredients that generalise. Sections~\ref{sec:ospsetup}--\ref{sec:superblocks} construct the fundamental weight-shifting operators of $\osp{4m^*}{2n}$. The main result is the derivative operator that adds a box $\square_i$ to the Young diagram $\lambda$ of a field of charge $\gamma$:
+\begin{equation}
+\cD_i\, O^{\gamma}_{\lambda} = \Pi^{\lambda+\square_i}\Big[\,\shat\, k_1^{-1}\otimes O^{\gamma}_{\lambda} \;+\; s(X)\,\frac{2}{2\gamma+\Omega}\,\big(\fD O^{\gamma}_{\lambda}\big)\,k_1^{-1}\Big], \qquad \Omega\big|_\mu = C_1(\mu)+C_2(\mu)+1 .
+\label{eq:main}
+\end{equation}
+Here $s(X)=(1;X)$ is the superspace frame, $\shat=(0;1)$ its complement, $\fD$ the matrix derivative on superspace, and $\mu/\lambda$ is the vertical two-box strip created by $\fD$, with contents $C_1,C_2$. All symbols are defined in sections~\ref{sec:ospsetup} and~\ref{sec:ospops}. On half-BPS fields the coefficient is $1/\gamma$, as in \cite{HHPR}.
+
+Three features are new compared with \cite{HHPR}. Both boxes created by the derivative land in the same Young diagram, which shifts the coefficient to $1/(\gamma+\frac12+\frac12(C_1+C_2))$. The bubble coefficient is the graded partial trace $(\sdim U+C)H(\lambda)/H(\lambda')$ with $\sdim U=2m-n$, so it vanishes on half-BPS fields of the Wilson line. The invariant pair of two derivatives maps the half-BPS two-point function to the one-index one with coefficient $(2\gamma+1-\sdim U)/(2\gamma)$, which is exactly $1$ on the surface defect. The explicit cross-ratio form of the shifted superblocks is left open.
+
+\paragraph{How to read these notes.} We assume familiarity with conformal primaries, conformal blocks and the basics of superspace. Sections~\ref{sec:1d}--\ref{sec:hhpr} can be read on their own as an introduction to weight-shifting operators. Readers interested only in the orthosymplectic results can start at section~\ref{sec:ospsetup} and use section~\ref{sec:1d} as a reference for the mechanism. Exercises are scattered through the text; short solutions are in appendix~\ref{app:solutions}. Section~\ref{sec:checks} lists every computer check, and appendix~\ref{app:code} describes the code.\footnote{The computations in these notes were carried out and checked with computer algebra (Python with SymPy/SymEngine, and a Mathematica-compatible file run in Mathics3), and the text was prepared with AI assistance.}
+
+% =====================================================================
+\section{A one-dimensional warm-up}
+\label{sec:1d}
+
+In one dimension the conformal group is $SL(2,\mathbb R)$, and all weight-shifting operators for its spinor representation can be written down and tested by hand. This section does so. Every formula here has a counterpart in the orthosymplectic construction of section~\ref{sec:ospops}, whose bosonic part for $m=1$ is $\mathfrak{sl}(2,\mathbb R)\oplus\mathfrak{su}(2)$.
+
+\subsection{Primaries and the spinor embedding}
+
+$SL(2,\mathbb R)$ acts on the line by $x\mapsto x'=(ax+b)/(cx+d)$ with $ad-bc=1$. A primary of dimension $\Delta$ transforms as $O'(x')=(cx+d)^{2\Delta}O(x)$. The transformation is linear on a two-component real spinor $\chi^\alpha$, and the line is recovered projectively:
+\begin{equation}
+\chi^\alpha=(x,1), \qquad \br{i}{j}\equiv\epsilon_{\alpha\beta}\,\chi_i^\alpha\chi_j^\beta = x_i-x_j,\qquad \epsilon_{12}=+1 .
+\label{eq:1d-bracket}
+\end{equation}
+A primary lifts to a function on spinors that is homogeneous of degree $-2\Delta$,
+\begin{equation}
+O(\lambda\chi)=\lambda^{-2\Delta}\,O(\chi),\qquad O(-\chi)=s\,O(\chi),
+\label{eq:1d-homog}
+\end{equation}
+where $s=\pm$ is the $\mathbb Z_2$ spin: $s=+$ for ordinary scalars and $s=-$ for fermions \cite[\S2.5.2]{KKSD}. Correlators are built from brackets. The two- and three-point functions are
+\begin{equation}
+\langle O_\Delta O_\Delta\rangle = \br12^{-2\Delta},\qquad
+\langle O_1O_2O_3\rangle = \br12^{-\Delta_{12,3}}\,\br13^{-\Delta_{13,2}}\,\br23^{-\Delta_{23,1}},
+\label{eq:1d-23pt}
+\end{equation}
+with $\Delta_{ij,k}=\Delta_i+\Delta_j-\Delta_k$.
+Homogeneity of degree $-2\Delta_i$ in each $\chi_i$ is manifest.
+
+\subsection{The two weight-shifting operators}
+
+Take $W$ to be the spinor (two-dimensional) representation. The weights of $W$ are $\pm\tfrac12$ under dilatations, so Theorem~2.1 of \cite{KKSD} (section~\ref{sec:kksd} below) predicts two operators. They are
+\begin{equation}
+\cX^\alpha = \chi^\alpha : [\Delta,s]\to[\Delta-\tfrac12,-s],\qquad
+\cP_\alpha = \frac{\partial}{\partial\chi^\alpha} : [\Delta,s]\to[\Delta+\tfrac12,-s].
+\label{eq:1d-ops}
+\end{equation}
+Both are covariant because $SL(2,\mathbb R)$ acts linearly on $\chi$, and both preserve homogeneity, raising or lowering its degree by one. They carry a spinor index, which is the finite-dimensional index $A$ of a general weight-shifting operator. In the spinor embedding nothing needs correcting, because the embedding has no constraint. In local coordinates a weight-dependent coefficient does appear (section~\ref{sec:1d-local}). In higher dimensions, and on the superspaces of later sections, the embedding space is constrained, and that coefficient has to be found by imposing covariance.
+
+\subsection{Invariant pairs and their normalisations}
+
+Contracting the spinor indices of operators at two points gives invariant differential operators acting on correlators. For the multiplications, $(\cX_1\cdot\cX_2)=\br12$. For the derivatives we define
+\begin{equation}
+(\cP_1\cdot\cP_2) \equiv \frac{\partial}{\partial\chi_1^1}\frac{\partial}{\partial\chi_2^2}-\frac{\partial}{\partial\chi_1^2}\frac{\partial}{\partial\chi_2^1},
+\label{eq:1d-pair}
+\end{equation}
+the dual of the bracket~\eqref{eq:1d-bracket}. Let us act on the two-point function. A first derivative gives $\partial_{\chi_2^\beta}\br12^{-2\Delta}=-2\Delta\,\br12^{-2\Delta-1}\epsilon_{\alpha\beta}\chi_1^\alpha$. The second derivative either hits the power, giving $2\Delta(2\Delta+1)\br12^{-2\Delta-1}$ after contraction, or hits $\chi_1^\alpha$, giving $-2\cdot2\Delta\,\br12^{-2\Delta-1}$. Hence
+\begin{equation}
+(\cP_1\cdot\cP_2)\,\br12^{-2\Delta} = 2\Delta(2\Delta-1)\,\br12^{-2\Delta-1}.
+\label{eq:1d-c2}
+\end{equation}
+So the pair maps the two-point function of $O_\Delta$ to that of $O_{\Delta+1/2}$, with a coefficient that vanishes at $\Delta=0$ and at $\Delta=\tfrac12$. The same computation on the three-point function~\eqref{eq:1d-23pt} gives
+\begin{equation}
+(\cP_1\cdot\cP_2)\,\langle O_{\Delta_1}O_{\Delta_2}O_{\Delta_3}\rangle = (\Delta_1+\Delta_2-\Delta_3)(\Delta_1+\Delta_2+\Delta_3-1)\,\langle O_{\Delta_1+\frac12}O_{\Delta_2+\frac12}O_{\Delta_3}\rangle ,
+\label{eq:1d-c3}
+\end{equation}
+which reduces to~\eqref{eq:1d-c2} at $\Delta_3=0$, $\Delta_1=\Delta_2=\Delta$. Both formulas are checked in \texttt{oned\_example.py}.
+
+\begin{exercise}[2.1]
+The operator $\cX$ carries an upper spinor index and $\cP$ a lower one, so their invariant pairing is the plain contraction $(\cX_1\cdot\cP_2)=\chi_1^\alpha\,\partial/\partial\chi_2^\alpha$. Show that $(\cX_1\cdot\cP_2)\br12^{-2\Delta}=0$, and explain the result using the dimensions of the operators that this pair produces at points 1 and 2.
+\end{exercise}
+
+\subsection{Shifting the external weights of a conformal block}
+
+The 1d conformal block for exchange of $O_\Delta$ in $\langle O_1O_2O_3O_4\rangle$ is
+\begin{equation}
+W^{\Delta_1\Delta_2\Delta_3\Delta_4}_{\Delta} = \frac{\big(\br24/\br14\big)^{\Delta_{12}}\big(\br14/\br13\big)^{\Delta_{34}}}{\br12^{\Delta_1+\Delta_2}\br34^{\Delta_3+\Delta_4}}\;\chi^\Delta\,{}_2F_1\big(\Delta-\Delta_{12},\Delta+\Delta_{34};2\Delta;\chi\big),
+\label{eq:1d-block}
+\end{equation}
+with $\chi=\br12\br34/(\br13\br24)$ and $\Delta_{ij}=\Delta_i-\Delta_j$. The pair $(\cP_1\cdot\cP_2)$ commutes with the Casimir of points 1 and 2, because it is built from an invariant contraction. It therefore maps a block to a block with the same exchanged operator. Its normalisation follows from the three-point coefficient~\eqref{eq:1d-c3} with $\Delta_3\to\Delta$:
+\begin{equation}
+(\cP_1\cdot\cP_2)\,W^{\Delta_1\Delta_2\Delta_3\Delta_4}_{\Delta} = (\Delta_1+\Delta_2-\Delta)(\Delta_1+\Delta_2+\Delta-1)\,W^{\Delta_1+\frac12,\Delta_2+\frac12,\Delta_3\Delta_4}_{\Delta}.
+\label{eq:1d-shift}
+\end{equation}
+We checked~\eqref{eq:1d-shift} numerically to 30 significant digits at two sets of weights (\texttt{oned\_block.py}). Note that $\Delta_{12}$ is unchanged, so the hypergeometric parameters are the same on both sides; only the prefactor and the overall coefficient change. This is the simplest instance of the external-shift formula~\eqref{eq:kksd-shift}.
+
+\subsection{The bubble}
+
+Applying $\cP$ and then $\cX$ at the same point, and contracting the spinor indices, gives the Euler operator:
+\begin{equation}
+\chi^\alpha\frac{\partial}{\partial\chi^\alpha}\,O_\Delta = -2\Delta\,O_\Delta .
+\label{eq:1d-bubble}
+\end{equation}
+This is a multiple of the identity, as Schur's lemma requires. Its coefficient is the 1d \emph{bubble}, a special 6j symbol of the conformal group.
+
+\subsection{Local form of the derivative operator}
+\label{sec:1d-local}
+
+The spinor embedding hides a coefficient that will be central later. Write $f(x)=O(x,1)$, so that $O(\chi)=(\chi^2)^{-2\Delta}f(\chi^1/\chi^2)$ by~\eqref{eq:1d-homog}. Differentiating and setting $\chi=(x,1)$ gives
+\begin{equation}
+\frac{\partial O}{\partial\chi^\alpha}\bigg|_{\chi=(x,1)} = -2\Delta\Big[\,\shat_\alpha\,f(x) - \frac{1}{2\Delta}\,s_\alpha(x)\,f'(x)\Big],
+\label{eq:1d-local}
+\end{equation}
+where $\shat=(0,1)$ and $s_\alpha(x)=\epsilon_{\alpha\beta}\chi^\beta=(1,-x)$. The frame $s_\alpha(x)$ transforms covariantly up to the scale factor $(cx+d)^{-1}$, just as $s(X)$ does in~\eqref{eq:action}, while the constant spinor $\shat$ does not. The relative coefficient $1/(2\Delta)$ is exactly what makes the combination covariant. Representation theory gives the same number. With $[L_m,L_n]=(m-n)L_{m+n}$, $L_1|\Delta\rangle=0$ and $L_0|\Delta\rangle=\Delta|\Delta\rangle$, the spinor has $L_1w_+=-w_-$, and the primary of weight $\Delta+\frac12$ in $W\otimes V_\Delta$ is
+\begin{equation}
+w_+\otimes|\Delta\rangle+\frac{1}{2\Delta}\,w_-\otimes L_{-1}|\Delta\rangle ,
+\label{eq:1d-primary}
+\end{equation}
+since $L_1L_{-1}|\Delta\rangle=2\Delta|\Delta\rangle$. Equation~\eqref{eq:1d-local} has the same shape as the main result~\eqref{eq:main} on half-BPS fields: a non-covariant constant part plus the frame times a derivative, with a coefficient inversely proportional to the weight. On superspace there is no unconstrained embedding to hide the coefficient, so section~\ref{sec:derivation} fixes it by imposing covariance directly. Both statements are checked in \texttt{oned\_example.py} and \texttt{oned\_primary.py}.
+
+\begin{keypoint}
+\textbf{What carries over.} (i) Weight-shifting operators are equivariant maps between representations tensored with a finite-dimensional $W$. (ii) In local coordinates, the derivative operator is a non-covariant constant piece plus the frame times a derivative, with a weight-dependent coefficient fixed by covariance, here $1/(2\Delta)$. (iii) Invariant pairs at two points normalise themselves on three-point structures, and then act on blocks without changing the exchanged operator. (iv) Bubbles are Schur multiples of the identity.
+\end{keypoint}
+
+% =====================================================================
+\section[General theory: the construction of Karateev, Kravchuk and Simmons-Duffin]{General theory: the construction of Karateev, Kravchuk and\\ Simmons-Duffin}
+\label{sec:kksd}
+
+This section reviews \cite{KKSD}: the existence theorem, the operators for the vector representation in $d$ dimensions, crossing and 6j symbols, and the reduction of spinning blocks to scalar ones.
+
+\subsection{Definition and existence}
+
+A primary $O$ of dimension $\Delta$ in the $SO(d)$ representation $\rho$ spans a generalised Verma module $V_{\Delta,\rho}$, induced from the parabolic subgroup generated by dilatations, rotations and special conformal transformations. Let $W$ be a finite-dimensional representation of the conformal group $SO(d+1,1)$. Tensoring and extracting the primary in the product defines an operator with a $W$-index \cite[eq.~(2.18)--(2.23)]{KKSD}:
+\begin{equation}
+O'_c(x)=e^A\otimes(\cD_A)_c{}^b\,O_b(x),\qquad \cD_A:[\Delta,\rho]\to[\Delta',\lambda].
+\label{eq:kksd-def}
+\end{equation}
+The operator depends explicitly on $x$, because translations act on $W$. It is therefore covariant rather than invariant: it maps a primary to a primary up to the finite-dimensional matrix of $g$ acting on the index $A$.
+
+\begin{proposition}[{\cite[Theorem 2.1]{KKSD}}]
+For generic $\Delta$, the covariant differential operators associated with $W$ are in one-to-one correspondence with the irreducible components of $W^*\otimes V_{\Delta,\rho}$. When the Dynkin labels of $\rho$ are large, Brauer's (Klimyk's) rule gives
+\begin{equation}
+W^*\otimes V_{\Delta,\rho} = \bigoplus_{(\delta,\pi)\in\Pi(W^*)} V_{\Delta+\delta,\;\rho+\pi},
+\label{eq:kksd-brauer}
+\end{equation}
+where $\Pi(W^*)$ is the set of weights of $W^*$ with multiplicity.
+\end{proposition}
+
+So there are $\dim W$ operators, one per weight, each shifting $(\Delta,\rho)$ by its weight; this explains the name. If $W$ is graded by its dilatation eigenvalue, $W=\bigoplus_{i=-j}^{j}W_i$, the operator built from the grade $-j+k$ component is a differential operator of order $k$ \cite[eq.~(2.19)]{KKSD}. The one of order zero is multiplication by the polynomial $w_A(x)$ that represents $W$ on functions. For the spinor of $SL(2,\mathbb R)$, the grades are $\pm\frac12$ and the two operators~\eqref{eq:1d-ops} have orders 0 and 1.
+
+\subsection{The vector representation in embedding space}
+
+In embedding space $X\in\mathbb R^{d+1,1}$ with $X^2=0$ and $O(\lambda X)=\lambda^{-\Delta}O(X)$, spin-$\ell$ operators are encoded with a polarisation $Z$ ($Z\cdot X=0$, $Z^2=0$, $Z\sim Z+\alpha X$). A differential operator is well defined if it maps the ring of functions invariant under $Z\to Z+\alpha X$ to itself and preserves the ideal generated by $X^2$, $X\cdot Z$ and $Z^2$. For the vector of $SO(d+1,1)$ there are four operators \cite[eq.~(2.43)--(2.45)]{KKSD}:
+\begin{equation}
+\begin{aligned}
+\cD^{-0}_m &= X_m &&: [\Delta,\ell]\to[\Delta-1,\ell],\\
+\cD^{0+}_m &= (\ell+\Delta)Z_m + X_m\,Z\cdot\partial_X &&: [\Delta,\ell]\to[\Delta,\ell+1],\\
+\cD^{0-}_m &= \big[(\Delta-d+2-\ell)\,\delta_m^{\,n}+X_m\,\partial_{X_n}\big]\big[(d-4+2\ell)\,\partial_{Z^n}-Z_n\,\partial_Z^2\big] &&: [\Delta,\ell]\to[\Delta,\ell-1],\\
+\cD^{+0}_m &= c_1\,\partial_{X^m}+c_2\,X_m\,\partial_X^2+\dots+c_7(\dots) &&: [\Delta,\ell]\to[\Delta+1,\ell],
+\end{aligned}
+\label{eq:kksd-vector}
+\end{equation}
+with $c_1/c_2=-2(\tfrac d2-1-\Delta)$. On scalars the last operator is proportional to the Todorov (Thomas) operator $(\tfrac d2+X\cdot\partial_X)\partial_{X^m}-\tfrac12X_m\partial_X^2$ \cite[eq.~(2.46)]{KKSD}; acting on a function of degree $-\Delta$ it reproduces the ratio $c_1/c_2$. The naive derivative $\partial_{X^m}$ does not preserve the ideal of $X^2=0$, and the correction terms, with $\Delta$-dependent coefficients, restore it. The same mechanism produces the coefficients in~\eqref{eq:main}.
+
+\subsection{Three-point structures, crossing and 6j symbols}
+
+Invariant contractions of operators at different points, such as $\cD_1^A\cD_{2A}$, map invariant three-point structures to invariant three-point structures. Acting on scalar structures they generate a basis of spinning structures, the \emph{differential basis}:
+\begin{equation}
+\langle O_1O_2O_3\rangle^{(a)} = \cD^{(a)}_{12}\,\langle O_1'O_2'O_3\rangle .
+\label{eq:kksd-diffbasis}
+\end{equation}
+Moving an operator from one leg of a three-point structure to another is a finite linear map, whose coefficients are degenerate 6j (Racah) symbols \cite[eq.~(3.22)--(3.23)]{KKSD}:
+\begin{equation}
+\cD^{(b)A}_{x_3}\langle O_1O_2O_3'\rangle^{(a)} = \sum_{O_1',m,n}\begin{Bmatrix}O_1&O_2&O_1'\\ O_3&W&O_3'\end{Bmatrix}^{ab}_{mn}\cD^{(n)A}_{x_1}\langle O_1'O_2O_3\rangle^{(m)} .
+\label{eq:kksd-6j}
+\end{equation}
+The bubble is the composite of two operators at the same point with their $W$-indices contracted. By Schur's lemma it is a multiple of the identity, and its coefficient is a special 6j symbol; \eqref{eq:1d-bubble} is the 1d example. Figure~\ref{fig:diagrams} shows the diagrammatic language of \cite{KKSD}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.95,every node/.style={font=\small}]
+% left: weight-shifting operator acting on leg 1 of a three-point vertex
+\draw[thick] (0,0) -- (-1.2,-1) node[below left]{$O_1$};
+\draw[thick] (0,0) -- (-1.2,1) node[above left]{$O_2$};
+\draw[thick] (0,0) -- (1.3,0) node[right]{$O_3$};
+\fill (0,0) circle (1.6pt);
+\draw[decorate,decoration={snake,amplitude=1pt,segment length=5pt},blue!60!black,thick] (-0.6,-0.5) -- (-0.1,-1.4) node[below]{$W$};
+\node at (0.1,-0.35) {$a$};
+\node at (2.6,0) {$=\displaystyle\sum$};
+% right: operator moved to leg 3
+\begin{scope}[xshift=4.6cm]
+\draw[thick] (0,0) -- (-1.2,-1) node[below left]{$O_1$};
+\draw[thick] (0,0) -- (-1.2,1) node[above left]{$O_2$};
+\draw[thick] (0,0) -- (1.3,0) node[right]{$O_3$};
+\fill (0,0) circle (1.6pt);
+\draw[decorate,decoration={snake,amplitude=1pt,segment length=5pt},blue!60!black,thick] (0.7,0) -- (1.0,-1.1) node[below]{$W$};
+\node at (0.1,0.3) {$m$};
+\end{scope}
+\node at (8.0,0) {$\times\;\{6j\}$};
+\end{tikzpicture}
+\caption{Crossing for weight-shifting operators, eq.~\eqref{eq:kksd-6j}: a $W$-line (wavy) attached to one leg of a three-point structure can be moved to another leg, at the cost of a finite sum weighted by 6j symbols.}
+\label{fig:diagrams}
+\end{figure}
+
+\subsection{Spinning blocks from scalar blocks}
+
+A conformal block is the gluing of two three-point structures,
+\begin{equation}
+W^{(ab)}=\langle O_1O_2O\rangle^{(a)}\bowtie\langle O^\dagger O_3O_4\rangle^{(b)} .
+\label{eq:kksd-glue}
+\end{equation}
+Here $\bowtie$ is the shadow integral, normalised so that it acts as the identity on a two-point function \cite[eq.~(4.1)--(4.7)]{KKSD}. Only bilinearity, invariance and this normalisation are used. The pair $\cD_{12}$ commutes with the Casimir $(L_1+L_2)^2$, so an \emph{external shift} leaves the exchanged operator unchanged:
+\begin{equation}
+\langle O_1O_2O\rangle^{(a)}\bowtie\langle O^\dagger O_3O_4\rangle^{(b)} = \cD^{(a)}_{12}\,\cD^{(b)}_{34}\Big(\langle O_1'O_2'O\rangle\bowtie\langle O^\dagger O_3'O_4'\rangle\Big).
+\label{eq:kksd-shift}
+\end{equation}
+Equation~\eqref{eq:1d-shift} is the 1d example, with the differential basis normalised by~\eqref{eq:1d-c3}. If the exchanged operator must be shifted too (an \emph{internal shift}), crossing~\eqref{eq:kksd-6j} moves an operator across the gluing and produces 6j symbols. In this way every block reduces to scalar blocks; \cite{KKSD} does this explicitly for the 3d and 4d seed blocks.
+
+% =====================================================================
+\section[Superspace and the construction of Hansen, Heslop and Puerta Ramisa]{Superspace and the construction of Hansen, Heslop and\\ Puerta Ramisa}
+\label{sec:hhpr}
+
+On analytic superspace, half-BPS multiplets are functions of a single supermatrix coordinate with no indices. All other multiplets are superfields carrying superindices. This makes half-BPS multiplets the ``scalars'' of the superconformal theory, and the KKSD logic applies with superindices in place of Lorentz indices \cite{HHPR}.
+
+\subsection{A superspace primer}
+
+A supermatrix $M$ acting on $\mathbb C^{p|q}$ has rows and columns of parity $0$ (the first $p$) or $1$ (the last $q$). An \emph{even} supermatrix has Grassmann-even entries in the diagonal blocks and Grassmann-odd entries in the off-diagonal blocks. Products of supermatrices are ordinary matrix products of their Grassmann-valued entries. We use
+\begin{equation}
+\begin{pmatrix}A&B\\ C&D\end{pmatrix}^{\st}=\begin{pmatrix}A^T&C^T\\ -B^T&D^T\end{pmatrix},\qquad \str M=\operatorname{tr}A-\operatorname{tr}D,\qquad \sdet M=\frac{\det(A-BD^{-1}C)}{\det D}.
+\label{eq:superalg}
+\end{equation}
+For even supermatrices these conventions give $(MN)^{\st}=N^{\st}M^{\st}$, $\str(MN)=\str(NM)$ and $\sdet(MN)=\sdet M\,\sdet N$. The superdimension is $\sdim\mathbb C^{p|q}=p-q$. Derivatives with respect to odd variables are \emph{left} derivatives.
+
+Irreducible tensor representations of $GL(p|q)$ are labelled by Young diagrams that fit in the $(p,q)$ hook: at most $p$ rows of arbitrary length, plus columns beyond them of length at most $q$. The \emph{content} of a box in row $r$ and column $c$ is $C=c-r$. The Jucys--Murphy element $J_k=\sum_{i<k}(i\,k)$, a sum of graded transpositions, acts on a Young-projected tensor by the content of the box occupied by the $k$-th index \cite{OV96}. This is the combinatorial input behind every coefficient below. Figure~\ref{fig:contents} shows contents and the vertical two-box strips that appear in section~\ref{sec:ospops}.
+
+\begin{figure}[t]
+\centering
+\ytableausetup{boxsize=1.6em}
+\begin{tabular}{ccccc}
+\begin{ytableau} 0 & 1 & 2 \\ -1 & 0 \\ -2 \end{ytableau}
+&\qquad&
+\begin{ytableau} 0 & *(blue!18) 1 \\ *(blue!18) -1 \end{ytableau}
+&\qquad&
+\begin{ytableau} 0 \\ *(blue!18) -1 \\ *(blue!18) -2 \end{ytableau}
+\\[0.6em]
+\small contents of $(3,2,1)$ && \small $[1]\to[2,1]$: $C_1+C_2=0$ && \small $[1]\to[1,1,1]$: $C_1+C_2=-3$
+\end{tabular}
+\caption{Left: contents $C=c-r$ of the diagram $(3,2,1)$. Middle and right: the two vertical two-box strips (shaded) that the osp derivative can add to a one-box diagram, with the sum of the contents of the added boxes. They determine the coefficients $2/(2\gamma+1+C_1+C_2)=2/(2\gamma+1)$ and $1/(\gamma-1)$ in~\eqref{eq:osp-coef}.}
+\label{fig:contents}
+\end{figure}
+
+\subsection{Analytic superspace as a Grassmannian}
+
+For $SU(m,m|2n)$, a point of analytic superspace is an $(m|n)$-plane in $\mathbb C^{2m|2n}$. It is described by a frame $X^a{}_A$, an $(m|n)\times(2m|2n)$ supermatrix of maximal rank, modulo left $GL(m|n)$ \cite[eq.~(2.1)--(2.7)]{HHPR}. The dual plane $\bar X_A{}^{\dot a}$ satisfies $X\bar X=0$. In the coordinate frame $X=(\delta,x)$ and $\bar X=(-x,\delta)^T$, with $x^{a\dot a}$ an $(m|n)\times(m|n)$ supermatrix containing spacetime, odd and internal coordinates. A field $O^{\gamma}_{\lambda_L,\lambda_R}$ carries a charge $\gamma$ and two $GL(m|n)$ Young diagrams, with lower indices for unitary representations. It is fixed by its homogeneity \cite[eq.~(2.24)]{HHPR}:
+\begin{equation}
+(X\partial_X)^c{}_b\,O^{\gamma}_{\underline a,\underline{\dot a}} = -\gamma_L\,\delta^c_b\,O^{\gamma}_{\underline a,\underline{\dot a}}-\sum_i\delta^c_{a_i}O^{\gamma}_{a_1\dots b\dots,\underline{\dot a}},
+\label{eq:hhpr-homog}
+\end{equation}
+with $\gamma=\gamma_L+\gamma_R$ and similarly for $\bar X\partial_{\bar X}$. Invariants are built from $X_{ij}=X_i\bar X_j\sim x_i-x_j$, its inverse $\hat X_{ji}$, and $g_{ij}=\sdet\hat X_{ij}$. Four-point functions are a prefactor times functions of the cross-ratio supermatrix $Z=X_{12}\hat X_{24}X_{43}\hat X_{31}$, whose eigenvalues are the cross-ratios.
+
+\subsection{Fundamental weight-shifting operators}
+
+For $W=\Phi$, the fundamental of $SL(2m|2n)$, there are two families \cite[eq.~(3.37)--(3.40)]{HHPR}. Multiplication by the frame removes a box from $\lambda_L$; a corrected derivative adds a box to $\lambda_R$:
+\begin{equation}
+(\cD_A)^{\lambda_L'}_{\lambda_L}=X^b{}_A\,\Pi^{\lambda_L}_{i,1},\qquad
+\bar\cD_{\dot bA}=(\partial_{\bar X})_{\dot bA}+X^a{}_A\!\sum_{\lambda_L'\in\lambda_L\otimes\square}\! c_{\lambda_L'(j),\lambda_R'(i)}\,\Pi^{\lambda_L'}_j\,(\partial_{\bar X}\partial_X)_{\dot ba},
+\label{eq:hhpr-ops}
+\end{equation}
+\begin{equation}
+c_{\lambda_L'(j),\lambda_R'(i)}=\frac{1}{\gamma+C_{\lambda_L'(j)}+C_{\lambda_R'(i)}} .
+\label{eq:hhpr-coef}
+\end{equation}
+Here $\Pi$ are (Hermitian) Young projectors and transition operators \cite{KS13}. The antifundamental gives the mirror pair, multiplication by $\bar X$ and a derivative adding a box to $\lambda_L$. For generic diagrams this gives $2(m+n)$ operators per $W$, matching $\dim W$.
+
+The derivation uses three ingredients. First, the naive derivative does not preserve the ideal $X\bar X=0$; one demands that $\bar\cD$ annihilate $X\bar X\,T\,O$ on the ideal, using
+\begin{equation}
+[(\partial_{\bar X}\partial_X)_{\dot bb},(X\bar X)_{c\dot c}] = 2(m-n)\,\delta^c_b\delta^{\dot c}_{\dot b}+(m_L)^c{}_b\,\delta^{\dot c}_{\dot b}+(m_R)^{\dot c}{}_{\dot b}\,\delta^c_b .
+\label{eq:hhpr-comm}
+\end{equation}
+Second, the Levi generators $m_L$ act on a Young-projected field through the Jucys--Murphy eigenvalue, $\Pi_i\,(m_L)\cdot O=-(\gamma_L+C)\,\Pi_i\,\delta\cdot O$. Third, the projectors onto the ways of adding a box sum to the identity. In the coset (local-coordinate) form the operator reads $(m-n)\bar W+X\sum c\,\Pi\,(\bar W\partial_X)$, where $p=\bar W\partial_X$ is the superspace translation \cite[eq.~(3.17)]{HHPR}; it is first order in superspace coordinates. On a half-BPS field the coefficient is $1/\gamma$ \cite[eq.~(3.24)]{HHPR}.
+
+\subsection{Superblocks}
+
+Superblocks use the same gluing as~\eqref{eq:kksd-shift}. External shifts act on the half-BPS seed $P\,F^{\gamma,\lambda}(Z)$ of \cite{DH15}. For $\langle O_aO_{\dot a}OO\rangle$ the two structures are the algebraic one, $\hat X_{21}\,PF$, and the derivative one, $\partial_{\bar X_2}\partial_{X_1}(PF)$; the latter becomes an explicit matrix differential operator in $Z$, written through $t_k=\str(Z^k)/k$ \cite[eq.~(5.17)--(5.27)]{HHPR}. Applications include 4d $\mathcal N=2$ chiral and current multiplets and $\mathcal N=4$ quarter-BPS operators. Internal shifts give seeds for non-symmetric exchanges. The conclusion of \cite{HHPR} names other values of the deformation parameter $\theta$ as future work.
+
+% =====================================================================
+\section{Orthosymplectic analytic superspace}
+\label{sec:ospsetup}
+
+The $\osp{4m^*}{2n}$ analytic superspace is the super-Grassmannian of maximal isotropic $(2m|n)$-planes in $\mathbb C^{4m|2n}$. Table~\ref{tab:cases} lists the cases of interest. We use the conventions of the upgrade report \cite{report}, which coincide with those of Ferrero and Meneghelli \cite{FM23} for $n=2$.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+$(m,n)$ & algebra & physical system\\ \midrule
+$(1,0)$ & $\mathfrak{so}^*(4)\simeq\mathfrak{sl}(2,\mathbb R)\oplus\mathfrak{su}(2)$ & 1d conformal with transverse $SU(2)$ (bosonic)\\
+$(1,1)$ & $\osp{4^*}{2}$ & surface defect of 6d $(2,0)$, one chiral half \cite{report}\\
+$(1,2)$ & $\osp{4^*}{4}$ & half-BPS Wilson line in $\mathcal N=4$ SYM \cite{LM16,LMM18,FM23}\\
+$(2,1)$ & $\osp{8^*}{2}$ & 6d $\mathcal N=(1,0)$\\
+$(2,2)$ & $\osp{8^*}{4}$ & 6d $\mathcal N=(2,0)$ \cite{Heslop04}\\ \bottomrule
+\end{tabular}
+\caption{The $\theta=2$ family $\osp{4m^*}{2n}$ and where it appears.}
+\label{tab:cases}
+\end{table}
+
+\subsection{Defining representation, frames and the group action}
+
+Write $W=\mathbb C^{4m|2n}=U\oplus U'$ with $U=\mathbb C^{2m|n}$. The orthosymplectic form pairs $U$ with $U'$:
+\begin{equation}
+K=\begin{pmatrix}0&k_1\\ 1&0\end{pmatrix},\qquad k_1=\operatorname{diag}(1_{2m}\,|\,-1_n)=-\Sigma,\qquad g^{\st}Kg=K .
+\label{eq:K}
+\end{equation}
+A point is the frame $s(X)=(1;X)\in\operatorname{Hom}(U,W)$. Isotropy, $s^{\st}Ks=k_1X+X^{\st}=0$, is the condition $\Sigma X=X^{\st}$ of \cite{report,FM23}:
+\begin{equation}
+X=\begin{pmatrix}x&\theta\\ -\theta^T&y\end{pmatrix},\qquad x=-x^T\ (2m\times2m;\ x=t\,\epsilon\text{ for }m=1),\quad y=y^T\ (n\times n),\quad \theta\ \text{odd},\ 2m\times n .
+\label{eq:X}
+\end{equation}
+So $x$ is antisymmetric because the form is symmetric on the even part, and $y$ is symmetric because it is antisymmetric on the odd part. For $m=1$ the spacetime coordinate is a single $t$, the line or the surface direction in a chiral half. The group acts by fractional linear maps, and the frame is covariant up to the Levi cocycle $h$:
+\begin{equation}
+X\mapsto X'=(C+DX)(A+BX)^{-1},\qquad s(X')=g\,s(X)\,h^{-1},\qquad h(g,X)=A+BX\in GL(2m|n).
+\label{eq:action}
+\end{equation}
+The complementary frame $\shat=(0;1)$ is not covariant: $g\shat=s(X')B+\shat\,(D-X'B)$, with $D-X'B=k_1^{-1}h^{-\st}k_1$.
+
+\begin{exercise}[5.1]
+Show from~\eqref{eq:action} that $X_{12}=X_1-X_2$ transforms as $X_{12}'=(D-X_1'B)\,X_{12}\,h(g,X_2)^{-1}$. Deduce that $\sdet(X_{12})^{-\gamma}$ is a covariant two-point function for fields transforming with $\sdet(h)^{\gamma}$.
+\end{exercise}
+
+The Lie superalgebra elements $h=\begin{psmallmatrix}a&b\\ c&d\end{psmallmatrix}$ satisfy
+\begin{equation}
+c^{\st}=\Sigma c,\qquad d=-k_1a^{\st}k_1,\qquad b=b^{\st}\Sigma,\qquad \delta X=c+dX-Xa-XbX .
+\label{eq:liealg}
+\end{equation}
+So $c$ has the symmetry of $X$ (translations $P$, $Q$, $R_+$), $a$ is an arbitrary element of the Levi algebra $\mathfrak{gl}(2m|n)$ (dilatation, rotations, $R_0$, and half of the $Q$ and $S$), and $b$ holds $K$, $S$ and $R_-$. Note that $b$ has the opposite sign pattern to $X$ in its odd blocks: its upper-right block is the transpose of its lower-left block. The $b$-matrix displayed in (B.11) of \cite{report} has the pattern of $X$ instead. The generators (4.21) of \cite{report} are nevertheless correct (check C5), so only the displayed matrix is affected.
+
+\subsection{Fields and generators}
+
+A field $O^{\gamma}_{\lambda}$ carries a charge $\gamma$ and upper $U$-indices symmetrised by a $GL(2m|n)$ super Young diagram $\lambda$. These upper indices correspond to the lower (unitary) indices of \cite{HHPR}. The field transforms as
+\begin{equation}
+O'(X')=\sdet(h)^{\gamma}\,\rho_\lambda(h)\,O(X),\qquad \pi(h)\,O=\gamma\,\str(a+bX)\,O+\rho_{\lambda*}(a+bX)\,O-\delta X\cdot\partial\,O ,
+\label{eq:fields}
+\end{equation}
+where $\pi$ is the infinitesimal action. The generators (4.21) of \cite{report} are $J_h=-\pi(h)$ with $\gamma=k$, and both annihilate the two-point invariant $(12)^k=\sdet(X_{12})^{-k}$. The corresponding finite transformation is $\sdet(A+BX)^{+k}D_k$; the exponent $-k$ printed in (4.17) of \cite{report} would flip the relative sign of the weight term in (B.3). For $m=1$, the scalar $O^\gamma$ is the half-BPS multiplet: $B_1[\gamma/2]$ of $\osp{4^*}{2}$ and $B_1[0,\gamma]$ of $\osp{4^*}{4}$, both with $\Delta=\gamma$.
+
+The matrix derivative $\fD$ is defined by $dF=\str(dX\cdot\fD F)$, with the dual symmetry $\fD^{\st}=\fD\Sigma$:
+\begin{equation}
+\fD=\begin{pmatrix}-\tfrac12\partial_x&\tfrac12\partial_\theta\\ \tfrac12\partial_\theta^T&\tilde\partial_y\end{pmatrix},\qquad
+(\partial_x)_{ij}=-(\partial_x)_{ji}=\frac{\partial}{\partial x_{ij}}\ (i<j),\quad (\tilde\partial_y)_{ii}=-\frac{\partial}{\partial y_{ii}},\quad (\tilde\partial_y)_{ij}=-\frac12\frac{\partial}{\partial y_{ij}} .
+\label{eq:frakD}
+\end{equation}
+For $m=1$ the even block is $-\tfrac12\epsilon\,\partial_t$. With these conventions $\pi$ is a Lie superalgebra homomorphism for generic $h$, including odd parameters (checks C1, C2).
+
+% =====================================================================
+\section{Fundamental weight-shifting operators of \texorpdfstring{$\osp{4m^*}{2n}$}{osp(4m*|2n)}}
+\label{sec:ospops}
+
+For osp the defining representation $W$ is self-dual through $K$, and the Levi subgroup has a single $GL(2m|n)$. So the four families of \cite{HHPR} collapse to two: multiplication by the frame, which removes a box from $\lambda$, and a corrected derivative, which adds one. For a generic diagram there are $2m+n$ removable and $2m+n$ addable boxes, so the count is $4m+2n=\dim W$, as~\eqref{eq:kksd-brauer} requires. Neither operator changes $\gamma$.
+
+\subsection{Multiplication}
+
+\begin{equation}
+(\cX O)^A=s(X)^A{}_b\,\Pi^\lambda_{i,1}\,O^{\gamma\,\dots b}\;:\;O^{\gamma}_{\lambda}\to O^{\gamma}_{\lambda-\square}\otimes W .
+\label{eq:osp-mult}
+\end{equation}
+The transition operator $\Pi$ brings the box to be removed into the last position, as in \cite[eq.~(3.9)]{HHPR}. Covariance follows from $s(X')=g\,s(X)h^{-1}$ alone. This is the analogue of $\cX^\alpha=\chi^\alpha$ in~\eqref{eq:1d-ops}.
+
+\subsection{Derivative}
+
+Write a $W$-valued field as $G=s(X)\,U+\shat\,V$. Under~\eqref{eq:action}, $V$ transforms covariantly, while $U$ picks up the inhomogeneous term $BV$. The operator that adds a box $b$ to $\lambda$, in the position labelled $i$, is
+\begin{equation}
+(\cD_iO)^{A;\,b\,\underline a}=\Pi^{\lambda'}_i\Big[\shat^A{}_c\,(k_1^{-1})^{cb}\,O^{\gamma\,\underline a}+s(X)^A{}_c\,\frac{2}{2\gamma+\Omega}\,\big(\fD O^{\gamma\,\underline a}\big)^c{}_d\,(k_1^{-1})^{db}\Big],\qquad \lambda'=\lambda+\square_i ,
+\label{eq:osp-der}
+\end{equation}
+where $\Omega=\sum_k[(c\,a_k)+(b\,a_k)]$ is the sum of graded transpositions of the two derivative indices with the old indices $a_k$. The tensor $U_0=(\fD O)k_1^{-1}$ is graded-antisymmetric in $(c,b)$, so it decomposes into components $\mu\in\lambda\otimes[1,1]$, where $\mu/\lambda$ is a vertical strip of two boxes. On these components $\Omega$ is diagonal with eigenvalue $C_1+C_2+1$:
+\begin{equation}
+\frac{2}{2\gamma+\Omega}\,U_0=\sum_{\mu\in\lambda\otimes[1,1]}\frac{2}{2\gamma+1+C_1(\mu)+C_2(\mu)}\,P_\mu U_0 .
+\label{eq:osp-coef}
+\end{equation}
+Only components $\mu$ that contain the target $\lambda'$ survive the projector $\Pi^{\lambda'}$. On a half-BPS field ($\lambda=\bullet$) there is a single component $\mu=[1,1]$, with contents $0$ and $-1$:
+\begin{equation}
+\cD\,O^\gamma=\shat\,k_1^{-1}O^\gamma+\frac1\gamma\,s(X)\,(\fD O^\gamma)\,k_1^{-1} .
+\label{eq:osp-scalar}
+\end{equation}
+This has the same $1/\gamma$ as the scalar operator of \cite[eq.~(3.24)]{HHPR}, and plays the role of $\cP_\alpha$ in~\eqref{eq:1d-ops}.
+
+\begin{table}[h]
+\centering\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{6.0cm}>{\raggedright\arraybackslash}p{3.6cm}@{}}
+\toprule
+input $\lambda$ & target $\lambda'$ & components $\mu$ (coefficient) & verified for $(m,n)$\\ \midrule
+$\bullet$ & $[1]$ & $[1,1]$ ($1/\gamma$) & $(1,0)$, $(1,1)$, $(1,2)$, $(2,0)$, $(2,1)$\\
+$[1]$ & $[2]$ & $[2,1]$ ($2/(2\gamma+1)$) & $(1,0)$, $(1,1)$, $(1,2)$, $(2,0)$, $(2,1)$\\
+$[1]$ & $[1,1]$ & $[2,1]$ ($2/(2\gamma+1)$); $[1,1,1]$ ($1/(\gamma-1)$) & $(1,1)$, $(1,2)$, $(2,0)$, $(2,1)$\\
+$[2]$ & $[3]$, $[2,1]$ & $[3,1]$ ($1/(\gamma+1)$); $[2,1,1]$ ($1/(\gamma-1)$) & $(1,1)$, $(1,2)$\\
+$[1,1]$ & $[2,1]$, $[1,1,1]$ & $[2,2]$ ($1/(\gamma+1)$); $[2,1,1]$ ($1/\gamma$); $[1^4]$ ($1/(\gamma-2)$) & $(1,1)$, $(1,2)$\\ \bottomrule
+\end{tabular}
+\caption{Coefficients of the derivative operator. The last two rows were predicted from~\eqref{eq:osp-coef} before they were computed; a deliberately perturbed coefficient fails the same test (checks C8, C9). For $(1,0)$ the diagram $[1,1,1]$ does not fit in the hook.}
+\label{tab:coef}
+\end{table}
+
+\subsection{Comparison with \texorpdfstring{$SU(m,m|2n)$}{SU(m,m|2n)}}
+
+In \cite{HHPR} the derivative creates one box in the left diagram and one in the right, with coefficient~\eqref{eq:hhpr-coef}. For osp both boxes land in the same diagram, as a vertical strip because $\fD k_1^{-1}$ is graded-antisymmetric, and the coefficient is
+\begin{equation}
+c_\mu=\frac{1}{\gamma+\frac12+\frac12(C_1+C_2)} .
+\label{eq:osp-vs-hhpr}
+\end{equation}
+The two formulas agree on scalars, where both give $1/\gamma$. No explicit dependence on $(m,n)$ remains; $m$ and $n$ enter only through which diagrams fit the $GL(2m|n)$ hook. Lower-index (non-unitary) fields have a mirrored pair of operators, the analogue of \cite[eq.~(3.34)--(3.36)]{HHPR}; they are not constructed here.
+
+\begin{exercise}[6.1]
+Use~\eqref{eq:osp-coef} to predict the coefficients for $\lambda=[2,1]$ and identify which components $\mu$ contribute to the target $[2,2]$.
+\end{exercise}
+
+% =====================================================================
+\section{Derivation}
+\label{sec:derivation}
+
+Covariance of~\eqref{eq:osp-der} reduces to a single condition at the origin, on the special conformal part $b$ of the algebra. That condition fixes the coefficient. We give the scalar case in full and the general case with one step delegated to the computer.
+
+\subsection{Reduction to the origin}
+
+The operator commutes with translations. A translation is $g=\begin{psmallmatrix}1&0\\ c&1\end{psmallmatrix}$ with $h=1$: it sends $s(X)\to g\,s(X)$, leaves $\shat$ and $\fD$ invariant, and rotates the $W$-index by $g$. Under the Levi subgroup, $\fD$ transforms tensorially, $dX\to k_1^{-1}h^{-\st}k_1\,dX\,h^{-1}$, and Young projectors commute with $GL(2m|n)$. An operator that is translation-covariant and covariant under the stabiliser of $X=0$ is covariant everywhere. So it suffices to impose the $b$-part of the algebra at $X=0$.
+
+\subsection{The scalar case step by step}
+
+Acting on $G=sU+\shat V$, the infinitesimal generator splits as
+\begin{equation}
+Hs=s\,(a+bX)+\shat\,\delta X,\qquad H\shat=s\,b+\shat\,(d-Xb),\qquad \delta X\cdot\partial\,s=\shat\,\delta X .
+\label{eq:split}
+\end{equation}
+Take $O=F$ a scalar of charge $\gamma$, $V=k_1^{-1}F$ and $U=c\,(\fD F)\,k_1^{-1}$ with $c$ to be fixed.
+\begin{enumerate}[leftmargin=1.5em]
+\item The $\shat$ component is satisfied exactly. Using $d=-k_1a^{\st}k_1$, $b^{\st}=-bk_1$ and $X^{\st}=-k_1X$, one finds $(d-Xb)k_1^{-1}+k_1^{-1}(a+bX)^{\st}=0$.
+\item In the $s$ component at $X=0$, two terms are proportional to $b$. The complement gives $H\shat\supset s\,b$, i.e.\ $+\,b\,k_1^{-1}F$. The weight term gives $\fD$ acting on $\gamma\str(bX)F$; since $\fD\str(bX)=b$, it contributes $-c\,\gamma\,b\,k_1^{-1}F$.
+\item All other terms vanish at $X=0$: $\delta X=-XbX$ is quadratic in $X$.
+\end{enumerate}
+So covariance requires $(1-c\gamma)\,b\,k_1^{-1}F=0$, i.e.\ $c=1/\gamma$, which is~\eqref{eq:osp-scalar}. Compare with the 1d case~\eqref{eq:1d-local}: there the same structure appears with coefficient $1/(2\Delta)$, and the step that fixes it is the same.
+
+\subsection{General \texorpdfstring{$\lambda$}{lambda}}
+
+For a field with indices a third source appears: $\fD$ acts on $(bX)$ applied to each index of $O$. It gives $-c\cdot\frac12\Omega\,(b\,k_1^{-1}\otimes O)$. The factor $\frac12$ is the off-diagonal $\frac12$ of $\fD$ in~\eqref{eq:frakD}, and the two transpositions in $\Omega$ come from the two ways the derivative index can land. We confirmed this tensor identity by machine (section~\ref{sec:checks}) but do not reproduce it by hand. The condition becomes
+\begin{equation}
+\Big(1-c\,\big(\gamma+\tfrac12\Omega\big)\Big)\big(b\,k_1^{-1}\otimes O\big)=0\quad\Longrightarrow\quad c=\frac{2}{2\gamma+\Omega} .
+\label{eq:condition}
+\end{equation}
+Let $J_c$ and $J_b$ be the Jucys--Murphy elements of the two new indices. Then $J_c+J_b=\Omega+(c\,b)$. On $U_0$ the transposition $(c\,b)$ acts as $-1$ by graded antisymmetry, while on the $\mu$ component $J_c+J_b$ has eigenvalue $C_1(\mu)+C_2(\mu)$ \cite{OV96}, \cite[eq.~(2.19)--(2.20)]{HHPR}. Hence
+\begin{equation}
+\Omega\big|_\mu=C_1(\mu)+C_2(\mu)+1,\qquad \mu/\lambda=\text{vertical two-box strip},
+\label{eq:Omega}
+\end{equation}
+which turns~\eqref{eq:condition} into~\eqref{eq:osp-coef}. The two ingredients mirror the $\mathfrak{sl}$ case: the constant $2(m-n)$ and the $m_L+m_R$ terms of~\eqref{eq:hhpr-comm} are replaced by the weight term and $\frac12\Omega$.
+
+\paragraph{Status.} Covariance at all orders in $X$ is checked by machine for every case in table~\ref{tab:coef}. The closed form~\eqref{eq:osp-coef} was identified from the one-box case and then predicted, not fitted, for the two-box cases. It is derived above for all $\lambda$, up to the machine-checked tensor identity behind the third source.
+
+% =====================================================================
+\section{Which multiplets the operators connect}
+\label{sec:multiplets}
+
+Acting once with $\cD$ on the half-BPS field $O^\gamma$ gives $O^\gamma_\square$. This is the semishort $A_2[\tfrac{\gamma-1}{2}]^\gamma_0$ of $\osp{4^*}{2}$ on the surface defect and the quarter-BPS $B_1[1,\gamma-1]^\gamma_0$ of $\osp{4^*}{4}$ on the Wilson line. The second is the line-defect analogue of the $\mathcal N=4$ quarter-BPS application of \cite[eq.~(3.48)]{HHPR}.
+
+The identification uses the Levi action at $X=0$, $\rho_*(a)=\gamma\str(a)+a$ on the index, with the generators $J=-\pi$ of \cite{report}. An even upper index raises $\Delta$ by $\tfrac12$ and carries spin $\tfrac12$ of $\mathfrak{su}(2)_\perp$. An odd upper index leaves $\Delta$ unchanged and lowers one R-weight by $1$, in units where the scalar $O^\gamma$ has weights $(\gamma,\dots,\gamma)$. The superprimary is the lowest-$\Delta$ component, the one with the odd index; the even-index components, with $\Delta=\gamma+\tfrac12$ and spin $\tfrac12$, are its $Q$-descendants.
+
+\begin{table}[h]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}llll@{}}
+\toprule
+field & superprimary $(\Delta,j,\text{R-weights})$ & surface defect & Wilson line\\ \midrule
+$O^\gamma$ ($\lambda=\bullet$) & $(\gamma,0,(\gamma,\dots,\gamma))$ & $B_1[\gamma/2]^\gamma_0$ & $B_1[0,\gamma]^\gamma_0$\\
+$O^\gamma_\square$ ($\lambda=[1]$) & $(\gamma,0,(\gamma-1,\gamma,\dots))$ & $A_2[\tfrac{\gamma-1}{2}]^\gamma_0$ & $B_1[1,\gamma-1]^\gamma_0$\\ \bottomrule
+\end{tabular}
+\caption{Multiplets reached by one application of the derivative operator, for $\osp{4^*}{2}$ (surface defect, one chiral half) and $\osp{4^*}{4}$ (Wilson line). The semishort $A_2[r]^\Delta_0$ has $\Delta=2r+1$ and the quarter-BPS $B_1[a,b]^\Delta_0$ has $\Delta=a+b$, both consistent with $\Delta=\gamma$.}
+\label{tab:multiplets}
+\end{table}
+
+For $n=2$, the $\mathfrak{usp}(4)$ weights $(\gamma,\gamma-1)$ are $\gamma e_1+(\gamma-1)e_2=\omega_1+(\gamma-1)\omega_2$, i.e.\ Dynkin label $[1,\gamma-1]$. Two special cases are worth naming. On the surface defect at $\gamma=1$, $O^1_\square$ is $A_2[0]^1_0$, the multiplet the long $L[0]^\Delta_0$ hits at its unitarity bound in the recombination rule (4.10) of \cite{report}. On the Wilson line at $\gamma=2$, $O^2_\square$ is $B_1[1,1]^2_0$, which appears in the branching (4.14) of \cite{report}.
+
+The surface-defect algebra is $\osp{4^*}{2}\oplus\osp{4^*}{2}$, and the displacement multiplet is $B_1[\tfrac12]\boxtimes B_1[\tfrac12]$, i.e.\ $O^1$ in each chiral half. Weight-shifting operators of one half act as the identity on the other, so every statement here applies factor by factor, and the blocks factorise as in (4.59) of \cite{report}.
+
+\paragraph{Status.} These identifications are read off from the weights of the analytic superfield at the origin, assuming the superfield is irreducible, as in \cite[App.~D]{HHPR}. Matching the full component content of the multiplets was not done here.
+
+% =====================================================================
+\section{Bubble, invariant pairs and superblocks}
+\label{sec:superblocks}
+
+The operators act on the known half-BPS superblocks of the surface defect and the Wilson line through invariant pairs, exactly as in~\eqref{eq:kksd-shift}. The pair of two derivative operators maps the half-BPS two-point function to the one-index two-point structure with coefficient $(2\gamma+1-\sdim U)/(2\gamma)$. External shifts therefore produce new superblocks with the same exchanged multiplet and the same Casimir eigenvalue.
+
+\subsection{Bubble}
+
+Removing with $\cX$ the box just added by $\cD$, and contracting the two $W$-indices with $K$, gives a multiple of the identity. Only the $\shat$ part of~\eqref{eq:osp-der} contributes, because $s^{\st}Ks=0$ and $s^{\st}K\shat=k_1$. So the coefficient is the graded partial trace of the Young projector:
+\begin{equation}
+\cX\cdot\cD_i\,O^\gamma_\lambda=\big(\sdim U+C_{\square_i}\big)\,\frac{H(\lambda)}{H(\lambda')}\,O^\gamma_\lambda,\qquad \sdim U=2m-n ,
+\label{eq:bubble}
+\end{equation}
+where $H$ is the product of hook lengths. Explicitly: $2m-n$ on a scalar, $(2m-n+1)/2$ for $[1]\to[2]$, and $(2m-n-1)/2$ for $[1]\to[1,1]$. In this normalisation the bubble does not depend on $\gamma$, unlike the 1d bubble~\eqref{eq:1d-bubble} and the Grassmannian normalisation of \cite[eq.~(4.9)]{HHPR}; the two normalisations differ by a $\gamma$-dependent factor in $\cD$.
+
+For the Wilson line ($m=1$, $n=2$), $\sdim U=0$, so $\cX\cdot\cD$ vanishes identically on half-BPS fields. Crossing relations that divide by this bubble must start from a one-index field instead, where the bubble is $\pm\frac12$. The same degeneracy occurs for $SU(m,m|2n)$ at $m=n$ (4d $\mathcal N=4$), where the coset coefficient $(m-n)$ of \cite[eq.~(3.17)]{HHPR} vanishes.
+
+\subsection{Invariant pairs}
+
+Fields at two points are paired by contracting their $W$-indices with $K$. In local coordinates the four frame contractions are
+\begin{equation}
+s_i^{\st}K\,s_j=-k_1X_{ij},\qquad s_i^{\st}K\,\shat=k_1,\qquad \shat^{\st}K\,s_j=1,\qquad \shat^{\st}K\,\shat=0,\qquad X_{ij}=X_i-X_j .
+\label{eq:contractions}
+\end{equation}
+The pair of two scalar derivative operators~\eqref{eq:osp-scalar} is therefore a bi-differential operator of order $(1,1)$. Its terms are $\fD_2/\gamma_2$, $\fD_1^{\st}/\gamma_1$ and $-\fD_1^{\st}k_1X_{12}\fD_2/(\gamma_1\gamma_2)$, each dressed with $k_1$. Only one one-index two-point structure is covariant, so the pair acting on the half-BPS two-point function is fixed up to a constant:
+\begin{equation}
+(\cD_1\cdot\cD_2)\,\sdet(X_{12})^{-\gamma}=\frac{2\gamma+1-\sdim U}{2\gamma}\,\big(X_{12}^{-1}k_1\big)^{b_1b_2}\,\sdet(X_{12})^{-\gamma} .
+\label{eq:pair2pt}
+\end{equation}
+For the surface defect ($\sdim U=1$) the coefficient is exactly $1$, checked on every component and $\theta$-monomial. For the Wilson line ($\sdim U=0$) it is $(2\gamma+1)/(2\gamma)$. The formula was fitted on $(m,n)=(1,1)$ and $(1,2)$ and confirmed blind on $(1,0)$ and $(2,0)$ (check C11). Compare~\eqref{eq:1d-c2}, the 1d analogue.
+
+\subsection{External shifts of surface-defect and Wilson-line superblocks}
+
+Let $P\,F(Z)$ be a half-BPS superblock with external charges $\gamma_i$ and exchanged multiplet $O$. For the surface defect this is the $K\times g(\hat\chi,\hat\zeta)$ of \cite{report} in each chiral half; for the Wilson line it is the $B_k$ superblock of \cite[App.~E]{FM23} or \cite{LMM18}. A superblock for two one-index external fields at points 1 and 2 then comes in two structures, both with the same exchange $O$:
+\begin{equation}
+\mathcal G^{[1]}=\big(X_{12}^{-1}k_1\big)\,P\,F(Z),\qquad \mathcal G^{[2]}=(\cD_1\cdot\cD_2)\big[P\,F(Z)\big] .
+\label{eq:Gshift}
+\end{equation}
+Both are eigenfunctions of the Casimir of points $(1,2)$, with the eigenvalue of the seed, because the pair commutes with the diagonal action at those points. By~\eqref{eq:pair2pt}, the identity contributions of the two structures are proportional, with the ratio given there. On the surface defect the external multiplets are $A_2[\tfrac{\gamma-1}{2}]^\gamma_0$ in one chiral half (or both), for example correlators of $A_2[0]^1\boxtimes B_1[\tfrac12]$ with the displacement multiplet. On the Wilson line they are the quarter-BPS $B_1[1,\gamma-1]^\gamma_0$.
+
+Two cautions for the seeds. First, $\cD$ differentiates in $\theta$, so the seed must be the full superspace function $F(Z)$, with nilpotent parts in the eigenvalues, not its $\theta=0$ restriction. Second, a SymPy check made while preparing these notes found that the $B_2$ block (2.17) of \cite{LMM18} matches the printed $B[2,0]=1-1/\zeta_1-1/\zeta_2$, while their long block (2.18) and the Casimir of \cite{FM23} need the opposite sign, $-1+1/\zeta_1+1/\zeta_2$, which is also the convention of \cite{FM23}. Seeds taken from \cite{LMM18} should be brought to one convention first.
+
+Not done here: the explicit form of $\mathcal G^{[2]}$ as a matrix differential operator in $Z$ (the osp analogue of \cite[eq.~(5.21)--(5.27)]{HHPR}), internal shifts, and the osp 6j symbols.
+
+% =====================================================================
+\section{Checks}
+\label{sec:checks}
+
+Every claim in sections~\ref{sec:1d} and~\ref{sec:ospsetup}--\ref{sec:superblocks} maps to a named check. All checks are exact unless stated: rational arithmetic, generic Lie-algebra elements including odd parameters, and random polynomial test superfields of definite Grassmann parity. Where SymEngine cannot simplify powers, expressions are evaluated at random rational points, with integer $\gamma$ where needed.
+
+{\small
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.1cm}>{\raggedright\arraybackslash}p{6.6cm}>{\raggedright\arraybackslash}p{7.2cm}@{}}
+\toprule
+check & what it tests & outcome\\ \midrule
+\endhead
+C0 & 1d formulas~\eqref{eq:1d-c2}, \eqref{eq:1d-c3}, \eqref{eq:1d-shift}, \eqref{eq:1d-bubble}, \eqref{eq:1d-local}, \eqref{eq:1d-primary}, exercise 2.1 & exact for the coefficients, the bubble, the local form and the primary; the block identity agrees to 30 digits at two sets of weights\\
+C1 & $\pi$ in~\eqref{eq:fields} is a Lie superalgebra homomorphism & pass, symbolic $\gamma$, $(m,n)=(1,1),(1,2)$\\
+C2 & $\pi_1+\pi_2$ annihilate $\sdet(X_{12})^{-\gamma}$ for generic $h$ & pass, $n=1$, $\gamma=2,3,5$\\
+C3 & scalar derivative operator~\eqref{eq:osp-scalar} is covariant & pass, $(m,n)=(1,0),(1,1),(1,2),(2,0),(2,1)$\\
+C4 & multiplication operator~\eqref{eq:osp-mult} on a one-index field is covariant & pass, symbolic $\gamma$, $n=1,2$\\
+C5 & all 14 generators (4.21) of \cite{report} annihilate $(12)^k$ & pass, $n=1$, $k=2,3,5$\\
+C6 & number of covariant first-order operators from $[1]$ into $W\otimes U\otimes U$ (12-structure ansatz) & exactly 2, one per target, $n=1$\\
+C7 & coefficients on $[1]$: $2/(2\gamma+1)$ and $1/(\gamma-1)$, fitted at $\gamma=3,5,\tfrac92$ & identical for $n=0,1,2$; also $(m,n)=(2,0),(2,1)$\\
+C8 & blind prediction~\eqref{eq:osp-coef} on $[2]$ and $[1,1]$, all four targets & pass, $n=1,2$, $\gamma=\tfrac73,5$\\
+C9 & negative control: one eigencomponent coefficient perturbed & fails exactly for targets containing that component\\
+C10 & bubble~\eqref{eq:bubble} & pass, $n=0,1,2$ (scalar), $n=1,2$ ($[1]$)\\
+C11 & pair~\eqref{eq:pair2pt} and its coefficient & $(1,1)$: all components and $\theta$-monomials, $\gamma=2,3,4$; $(1,2)$: $\theta=0$ components, $\gamma=2,3$; blind: $(1,0)$ at $\gamma=2,3,4$, $(1,1)$ at $\gamma=4$, $(2,0)$ at $\gamma=2,3$\\
+C12 & quantum numbers of $O^\gamma_\square$ at the origin (section~\ref{sec:multiplets}) & $(\gamma+\tfrac12$, spin $\tfrac12)$ for an even index; $(\gamma$, R-weight $\gamma-1)$ for an odd index\\
+C13 & Mathematica file reproduces C1, C3 (with negative control) and C10 & all pass in Mathics3 10.0.1, $n=1$ (C1 at $\gamma=\tfrac73$); not run in Mathematica\\
+\bottomrule
+\end{longtable}
+}
+
+% =====================================================================
+\section{Summary and outlook}
+\label{sec:outlook}
+
+On the $\osp{4m^*}{2n}$ analytic superspace, the fundamental weight-shifting operators are multiplication by the frame~\eqref{eq:osp-mult} and the corrected derivative~\eqref{eq:osp-der}. The derivative's coefficients $2/(2\gamma+1+C_1+C_2)$ depend only on the contents of the vertical two-box strip it adds. On half-BPS fields it reduces to~\eqref{eq:osp-scalar}, and its invariant pair maps the half-BPS two-point function to the one-index one with coefficient $(2\gamma+1-\sdim U)/(2\gamma)$. This is enough to generate superblocks with $A_2$ externals on the surface defect, and with quarter-BPS $B_1[1,\gamma-1]$ externals on the Wilson line, from the known half-BPS superblocks.
+
+The operators and their coefficients are fixed for every $\lambda$, with machine checks for $|\lambda|\le2$, as are the bubble~\eqref{eq:bubble} and the two-point normalisation~\eqref{eq:pair2pt}. Not fixed here are the explicit cross-ratio form of $\mathcal G^{[2]}$, the lower-index operators and the osp 6j symbols. One caveat is structural: on the Wilson line $\sdim U=0$, so the half-BPS bubble vanishes and any crossing argument must route through one-index fields.
+
+It would be interesting to:
+\begin{enumerate}[leftmargin=1.5em]
+\item write $\mathcal G^{[2]}$ in~\eqref{eq:Gshift} as a matrix differential operator on $Z$, the analogue of \cite[eq.~(5.21)--(5.27)]{HHPR}. For $m=1$ the eigenvalues are $(x,x|y_1\dots y_n)$, so only the matrices $1$ and $Z$ (and $Z^2$ for $n=2$) appear, and the result can be checked against the $BC$-type Casimir of \cite{AH21} at $\theta=2$;
+\item construct the lower-index operators and the osp 6j symbols, which give internal shifts and seeds for exchanged diagrams beyond those of half-BPS $\times$ half-BPS;
+\item give the Grassmannian (single-frame) form with the isotropy ideal $X\cdot X=0$. There, the derivative and the constraint generate the Howe dual of $\osp{4m}{2n}$, an orthosymplectic algebra with the roles of $m$ and $n$ exchanged, suggestive of the $\theta\leftrightarrow1/\theta$ duality of \cite{AH21};
+\item add the parity-odd invariants of $SO(4m)$ rather than $O(4m)$, such as the Pfaffian of the even block, which on the surface defect would feed the parity-odd tilt and displacement structures;
+\item apply the same operators to the 6d bulk algebra $\osp{8^*}{4}$ ($m=n=2$); the $m=2$ checks with $n=0,1$ already pass.
+\end{enumerate}
+
+% =====================================================================
+\appendix
+
+\section{Conventions}
+\label{app:conventions}
+
+\begin{itemize}[leftmargin=1.5em]
+\item Supertranspose, supertrace and superdeterminant as in~\eqref{eq:superalg}; odd derivatives are left derivatives; products of supermatrices are ordinary matrix products of Grassmann-valued entries.
+\item $\Sigma=\operatorname{diag}(-1_{2m}|1_n)=-k_1$, $K=\begin{psmallmatrix}0&k_1\\1&0\end{psmallmatrix}$, $\Sigma X=X^{\st}$.
+\item $\epsilon_{12}=+1$, $\epsilon^{12}=-1$, $\theta^2=\epsilon_{\alpha\beta}\theta^\alpha\theta^\beta$, as in eq.~(3.8) of \cite{report}. In section~\ref{sec:1d} the pair~\eqref{eq:1d-pair} is written out explicitly to avoid index-raising conventions.
+\item Fields transform as $O'(X')=\sdet(A+BX)^{+\gamma}\rho(A+BX)\,O(X)$; the generators of \cite{report} are $J=-\pi$.
+\item Upper $U$-indices here correspond to the lower (unitary) indices of \cite{HHPR}.
+\end{itemize}
+
+\section{Code}
+\label{app:code}
+
+Every check in section~\ref{sec:checks} ran in Python; the Mathematica file mirrors the scalar checks and was run in Mathics3, since no Mathematica kernel was available. The files are distributed with these notes.
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{7.4cm}>{\raggedright\arraybackslash}p{2.0cm}@{}}
+\toprule
+file & contents & checks\\ \midrule
+\endhead
+\texttt{oned\_example.py}, \texttt{oned\_block.py}, \texttt{oned\_primary.py} & 1d coefficients, local form, primary in $W\otimes V_\Delta$ and the block identity of section~\ref{sec:1d} & C0\\
+\texttt{grassmann.py}, \texttt{bk.py} & Grassmann algebra with left derivatives, supermatrices, $\st$ and $\str$; SymEngine backend & all\\
+\texttt{osp\_local.py} & superspace~\eqref{eq:X} for general $(m,n)$, Lie algebra~\eqref{eq:liealg}, $\delta X$, action~\eqref{eq:fields}, matrix derivative~\eqref{eq:frakD} & C1\\
+\texttt{tensors.py}, \texttt{ws\_local.py} & super-tensor fields with graded slot permutations; operators~\eqref{eq:osp-mult}, \eqref{eq:osp-scalar}; nullspace solver & C3--C9\\
+\texttt{superlinalg.py}, \texttt{numzero.py} & superdeterminant, super-inverse, exact zero test at random rational points & C2, C5, C11\\
+\texttt{check\_algebra.py}, \texttt{check\_twopoint\_pi.py}, \texttt{check\_report\_generators.py} & homomorphism, two-point invariance, generators of \cite{report} & C1, C2, C5\\
+\texttt{check\_ws.py}, \texttt{check\_ws\_box.py}, \texttt{fit\_box.py}, \texttt{fit\_box2.py} & scalar and one-index operators, structure count, coefficient fits & C3, C4, C6, C7\\
+\texttt{check\_ws\_general.py}, \texttt{negctrl.py}, \texttt{check\_m2.py} & blind two-index test of~\eqref{eq:osp-coef}, negative control, $m=2$ runs & C8, C9\\
+\texttt{bubble.py}, \texttt{pair\_twopoint.py}, \texttt{pair2pt*.py}, \texttt{dictionary.py} & bubble~\eqref{eq:bubble}, pair~\eqref{eq:pair2pt}, quantum numbers & C10--C12\\
+\texttt{OspWeightShifting.wl} & Mathematica mirror with a check/report harness; list-based Grassmann algebra, so it also runs in Mathics3 & C13\\
+\bottomrule
+\end{longtable}
+}
+
+\section{Solutions to the exercises}
+\label{app:solutions}
+
+\paragraph{Exercise 2.1.} $\partial_{\chi_2^\beta}\br12^{-2\Delta}=-2\Delta\br12^{-2\Delta-1}\epsilon_{\alpha\beta}\chi_1^\alpha$. Contracting with $\chi_1^\beta$ gives $\epsilon_{\alpha\beta}\chi_1^\alpha\chi_1^\beta=0$ (checked in \texttt{oned\_example.py}). The pair produces operators of dimensions $\Delta-\tfrac12$ at point 1 and $\Delta+\tfrac12$ at point 2, and a two-point function of primaries with different dimensions vanishes.
+
+\paragraph{Exercise 5.1.} Write $C+DX_i=X_i'h_i$ and $BX_i=h_i-A$. Then
+\[
+(D-X_1'B)(X_1-X_2)=(X_1'h_1-C)-(X_2'h_2-C)-X_1'(h_1-A)+X_1'(h_2-A)=(X_1'-X_2')\,h_2 ,
+\]
+so $X_{12}'=(D-X_1'B)\,X_{12}\,h_2^{-1}$. With $D-X_1'B=k_1^{-1}h_1^{-\st}k_1$ and $\sdet(k_1^{-1}h^{-\st}k_1)=\sdet(h)^{-1}$, one gets $\sdet(X_{12}')^{-\gamma}=\sdet(h_1)^{\gamma}\sdet(h_2)^{\gamma}\sdet(X_{12})^{-\gamma}$.
+
+\paragraph{Exercise 6.1.} For $\lambda=[2,1]$ the vertical two-box strips give four components:
+\[
+\begin{array}{lcccc}
+\mu & [3,2] & [3,1,1] & [2,2,1] & [2,1,1,1]\\
+(C_1,C_2) & (2,0) & (2,-2) & (0,-2) & (-2,-3)\\
+c_\mu & 1/(\gamma+\frac32) & 1/(\gamma+\frac12) & 1/(\gamma-\frac12) & 1/(\gamma-2)
+\end{array}
+\] The target $[2,2]$ is contained in $[3,2]$ and $[2,2,1]$ only. (This case was not machine-checked.)
+
+% =====================================================================
+\begin{thebibliography}{99}
+\bibitem{KKSD} D.~Karateev, P.~Kravchuk and D.~Simmons-Duffin, \emph{Weight shifting operators and conformal blocks}, JHEP \textbf{02} (2018) 081, \href{https://arxiv.org/abs/1706.07813}{arXiv:1706.07813}.
+\bibitem{HHPR} T.~Hansen, P.~Heslop and H.~Puerta Ramisa, \emph{Superconformal weight shifting operators}, \href{https://arxiv.org/abs/2506.08682}{arXiv:2506.08682}.
+\bibitem{FM23} G.~Ferrero and C.~Meneghelli, \emph{Unmixing the Wilson line defect CFT. Part I: spectrum and kinematics}, \href{https://arxiv.org/abs/2312.12550}{arXiv:2312.12550}.
+\bibitem{LMM18} P.~Liendo, C.~Meneghelli and V.~Mitev, \emph{Bootstrapping the half-BPS line defect CFT in $\mathcal N=4$ supersymmetric Yang--Mills theory at strong coupling}, \href{https://arxiv.org/abs/1806.01862}{arXiv:1806.01862}.
+\bibitem{LM16} P.~Liendo and C.~Meneghelli, \emph{Bootstrap equations for $\mathcal N=4$ SYM with defects}, JHEP \textbf{01} (2017) 122, \href{https://arxiv.org/abs/1608.05126}{arXiv:1608.05126}.
+\bibitem{AH21} F.~Aprile and P.~Heslop, \emph{Superconformal blocks in diverse dimensions and BC symmetric functions}, \href{https://arxiv.org/abs/2112.12169}{arXiv:2112.12169}.
+\bibitem{Heslop04} P.~Heslop, \emph{Aspects of superconformal field theories in six dimensions}, \href{https://arxiv.org/abs/hep-th/0405245}{arXiv:hep-th/0405245}.
+\bibitem{DH15} R.~Doobary and P.~Heslop, \emph{Superconformal partial waves in Grassmannian field theories}, \href{https://arxiv.org/abs/1508.03611}{arXiv:1508.03611}.
+\bibitem{OV96} A.~Okounkov and A.~Vershik, \emph{A new approach to representation theory of symmetric groups}, Selecta Math.\ \textbf{2} (1996) 581, \href{https://arxiv.org/abs/math/0503040}{arXiv:math/0503040}.
+\bibitem{KS13} S.~Keppeler and M.~Sj\"odahl, \emph{Hermitian Young operators}, J.\ Math.\ Phys.\ \textbf{55} (2014) 021702, \href{https://arxiv.org/abs/1307.6147}{arXiv:1307.6147}.
+\bibitem{report} S.~Talukdar, PhD upgrade report on the 6d $(2,0)$ surface defect (revised), King's College London; equation numbers as cited in the text.
+\end{thebibliography}
+
+\end{document}

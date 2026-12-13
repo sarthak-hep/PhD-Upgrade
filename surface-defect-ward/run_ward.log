@@ -1,0 +1,121 @@
+==================== W1_algebra.py ====================
+W1a commutators [Jt-,G^{a+}]=G^{a-}, [L-1,G_1/2]=-G_-1/2, [L1,G_-1/2]=G_1/2: PASS
+W1b e^{y Jt-} G^{a+} e^{-y Jt-} = G^{a+} + y G^{a-}: PASS
+   m=+1: {Q',X} = {'Lm1': 1, 'Km': c*gamma};  {Q',Q'} = {'Jp': -2*c*gamma + 2*c}
+   m=-1: {Q',X} = {'Lm1': -1, 'Km': -c*gamma};  {Q',Q'} = {'Jm': 2*c*gamma - 2*c}
+W1c {Q'(c), G^{-m,-}_{-1/2}} = eps^{m,-m}(L_{-1} + c gamma Jt_-): PASS
+W1d {Q'(c), Q'(c)} = 2c(gamma-1) T^{mm} (transverse rotation): PASS
+   jt=1/2: <v|v> = (h - 1)*(y*ybar + 1)**2;  at h=2jt: 0
+   jt=1: <v|v> = (h - 2)*(y*ybar + 1)**3;  at h=2jt: 0
+   jt=3/2: <v|v> = (h - 3)*(y*ybar + 1)**4;  at h=2jt: 0
+W1e rotated annihilator kills the extra-short superprimary iff h = gamma*jt (gamma=2; jt=1/2,1,3/2): PASS
+[W1_algebra.py: 0 s]
+==================== W2_ward.py ====================
+W2a D_i = d_xi + gamma d_yi annihilates every prefactor prod (y_ij/x_ij^gamma)^a_ij at y = x: PASS
+W2b D_i [g(chi,zeta)] at the twist = (d_i chi) (d_chi + gamma d_zeta) g |_(zeta=chi), i = 1..4: PASS
+W2c general solution g = zeta^-n [chi^n B + (zeta-chi) chi^(n-1)(nB - chi B'/(gamma-1)) + sum_k>=2 p_k (zeta-chi)^k] obeys WI, g|tw = B (n=1..4): PASS
+   n=1: unknown series coefficients 16, independent constraints 8
+   n=2: unknown series coefficients 24, independent constraints 9
+   n=3: unknown series coefficients 32, independent constraints 10
+W2c' the WI removes one function of chi (one ODE) from the n+1 bosonic functions: PASS
+W2d at gamma=1 the WI operator is the total derivative d/dchi g(chi,chi): topological restriction: PASS
+W2e tilt: G = D_z D_zb B solves both chiral WIs and B is the doubly twisted correlator: PASS
+   B_GFF(z,zb) = (z*zb - z + 1)*(z*zb - zb + 1)/((z - 1)*(zb - 1))
+W2f GFF tilt correlator obeys both WIs (gamma=2) and is reconstructed as D_z D_zb B_GFF: PASS
+W2g GFF tilt correlator violates the WI with coefficient 1 or 3 (the coefficient gamma=2 is forced by h = 2 jt): PASS
+W2h DGTZ functions from B: C = -(z^2 d(1-zb db) + zb^2 db(1-z d))B/2, E = (z^2 d(1-zb db) - zb^2 db(1-z d))B/2, A = (1-z d)(1-zb db)B - C, B_D = z^2 zb^2 d db B - C: PASS
+[W2_ward.py: 2 s]
+==================== W3_superblocks.py ====================
+multiplet (kind; j0; jt0; h0) : j'=0 components (level, jt') -> WI solutions
+  id     j0=0 jt0=0 h0=0: comps [(0, 0)] -> 1 solution(s)
+        coefficients: [1]
+  extra  j0=0 jt0=1/2: no components exchangeable in E1/2 x E1/2
+  extra  j0=0 jt0=1 h0=2: comps [(0, 1), (1, 0)] -> 1 solution(s)
+        coefficients: [1, -1/5]
+  extra  j0=0 jt0=3/2: no components exchangeable in E1/2 x E1/2
+  short  j0=0 jt0=0 h0=1: comps [(0, 0)] -> 0 solution(s)
+  short  j0=0 jt0=1/2: no components exchangeable in E1/2 x E1/2
+  short  j0=0 jt0=1 h0=3: comps [(0, 1), (1, 1), (1, 0)] -> 0 solution(s)
+  short  j0=0 jt0=3/2: no components exchangeable in E1/2 x E1/2
+  short  j0=0 jt0=2 h0=5: comps [(1, 1)] -> 0 solution(s)
+  short  j0=1/2 jt0=1/2 h0=5/2: comps [(1/2, 0)] -> 0 solution(s)
+  short  j0=1/2 jt0=3/2 h0=9/2: comps [(1/2, 1)] -> 0 solution(s)
+  long   j0=0 jt0=0 h0=h0: comps [(0, 0), (1, 1), (2, 0)] -> 1 solution(s)
+        coefficients: [1, -h0/(2*(h0 - 1)), h0*(h0 + 1)*(h0 + 2)/(4*(h0 - 1)*(2*h0 + 1)*(2*h0 + 3))]
+  long   j0=0 jt0=1/2: no components exchangeable in E1/2 x E1/2
+  long   j0=0 jt0=1 h0=h0: comps [(0, 1), (1, 0), (2, 1), (1, 1)] -> 0 solution(s)
+  long   j0=0 jt0=3/2: no components exchangeable in E1/2 x E1/2
+  long   j0=0 jt0=2 h0=h0: comps [(1, 1)] -> 0 solution(s)
+  long   j0=1/2 jt0=1/2: symbolic h0 too slow here; tested at numeric h0 in W3b_remaining.py
+  long   j0=1/2 jt0=3/2: symbolic h0 too slow here; tested at numeric h0 in W3b_remaining.py
+  long   j0=1 jt0=0: symbolic h0 too slow here; tested at numeric h0 in W3b_remaining.py
+  long   j0=1 jt0=1: symbolic h0 too slow here; tested at numeric h0 in W3b_remaining.py
+[W3_superblocks.py: 80 s]
+==================== W3b_remaining.py ====================
+  long j0=1/2 jt0=1/2: comps [(1/2, 1), (1/2, 0), (3/2, 1), (3/2, 0)] -> solutions at h0 = [37/7, 53/9, 71/11]: [0, 0, 0]
+  long j0=1/2 jt0=3/2: comps [(1/2, 1), (3/2, 1)] -> solutions at h0 = [37/7, 53/9, 71/11]: [0, 0, 0]
+  long j0=1 jt0=0: comps [(1, 0)] -> solutions at h0 = [37/7, 53/9, 71/11]: [0, 0, 0]
+  long j0=1 jt0=1: comps [(1, 1)] -> solutions at h0 = [37/7, 53/9, 71/11]: [0, 0, 0]
+  recheck N=16 long j0=0 jt0=0: 1 solution(s): [1, -h0/(2*(h0 - 1)), h0*(h0 + 1)*(h0 + 2)/(4*(h0 - 1)*(2*h0 + 1)*(2*h0 + 3))]
+  recheck N=16 extra j0=0 jt0=1: 1 solution(s): [1, -1/5]
+[W3b_remaining.py: 70 s]
+==================== W4_gff_decomposition.py ====================
+W4a (h0-1) Long(h0;0;0) -> (0, -1/2, 1/10) = -1/2 x E_1 block as h0 -> 1: PASS
+   f2 coefficients: [{cE: 1/2, cL10: 9/16796, cL11: -5/29393, cL2: 1/2, cL3: -2/5, cL4: 3/14, cL5: -2/21, cL6: 5/132, cL7: -2/143, cL8: 7/1430, cL9: -4/2431}]
+   f3 coefficients: [{cE: 1/2, cL10: -9/16796, cL11: -5/29393, cL2: -1/2, cL3: -2/5, cL4: -3/14, cL5: -2/21, cL6: -5/132, cL7: -2/143, cL8: -7/1430, cL9: -4/2431}]
+W4b chiral GFF factors f2, f3 decompose into E_1 + Long(n;0;0) blocks (over-determined system closes): PASS
+   2d coefficients a_MN (first entries): [('E1', 'E1', 1/2), ('E1', 'L2', 0), ('E1', 'L3', -2/5), ('L2', 'E1', 0), ('L2', 'L2', 1/2), ('L2', 'L3', 0), ('L3', 'E1', -2/5), ('L3', 'L2', 0), ('L3', 'L3', 8/25)]
+W4c 2d GFF tilt correlator obeys the Bose selection rule a_MN = c_M c_N (1 + pi_M pi_N), pi_M = (-1)^h_M eps_M, up to h0 = 9: PASS
+W4d c_E = d_E = 1/2, c_Ln = (-1)^n (n^2-1) Gamma(n)Gamma(n+1)/(2 Gamma(2n)), d_Ln = -|c_Ln| (n = 2..11): PASS
+[W4_gff_decomposition.py: 5 s]
+==================== W5_dgtz_tree.py ====================
+   T1 max |WI| on G_tree: 1.8509e-37 ; NG-only and WZ-only (min over points): 0.05783 0.05783
+W5a (T1) our WI (d_chi + 2 d_zeta) at zeta=chi holds on the DGTZ tree correlator G1+G2 (|WI| < 1e-30): PASS
+W5b (T1) the NG and WZ parts violate it separately (the WI fixes the WZ/NG ratio): PASS
+   T2 max relative error of G = D_chi D_chib B: 2.6187e-36
+W5c (T2) the full tree and GFF correlators equal D_chi D_chib B(chi,chib), B = doubly twisted correlator: PASS
+   T3 max |B_tree/(-(48N/pi^4)U^2 V Dbar2422) - 1|: 1.4223e-38
+W5d (T3) B_tree = -(48 N/pi^4) U^2 V Dbar_2422: PASS
+[W5_dgtz_tree.py: 0 s]
+==================== W6_tree_superblocks.py ====================
+   Taylor coefficients of the log(chi) part B1 (N=1, units 1/pi^4 removed):
+     ['-3.766217e-47', '1.5808123e-46', '-4.4993865e-32', '-1.8640316e-31', '-4.3353695e-31']
+     ['2.0067614e-46', '-6.3420387e-45', '-4.191975e-32', '-1.7490654e-31', '-4.0956078e-31']
+     ['-8.6247679e-27', '-8.035498e-27', '-9.6', '-9.6', '-8.2285714']
+     ['-3.5731181e-26', '-3.3527423e-26', '-9.6', '-15.085714', '-16.457143']
+     ['-8.3103675e-26', '-7.8507739e-26', '-8.2285714', '-16.457143', '-21.028571']
+   max |coefficient| with m<=1 or n<=1: 8.5314e-28 ; log z vs log zb coefficient symmetry: 0.0
+W6a no log terms at chi^0,1 or chibar^0,1: E1 x X operators are unrenormalised at tree level: PASS
+   c22 = -9.6 /pi^4 * N;  gamma_{L2 x L2} = -2.4 / N  (= -12/5 /N)
+[W6_tree_superblocks.py: 29 s]
+==================== W6c_twisted_unmixing.py ====================
+   X_MN * pi^4 (log-chi coefficients of twisted superblock products, N = 1):
+     E1 ['4.542684444e-36', '-8.153431203e-35', '-2.162706187e-33', '1.139743847e-31', '-2.827131508e-30']
+     L2 ['1.468438138e-31', '-9.6', '-2.891634622e-31', '5.380506261e-30', '-1.267856974e-28']
+     L3 ['9.542080819e-31', '-1.214027517e-30', '-21.94285714', '-2.630110786e-28', '1.144225008e-27']
+     L4 ['2.615851518e-30', '1.277581983e-29', '-4.264836249e-28', '-14.69387755', '-6.085618697e-27']
+     L5 ['-1.966358243e-29', '-5.484620332e-28', '-4.545411739e-27', '-5.227895461e-26', '-5.541125541']
+W6c-a tree level: X_MN = 0 for pi_M != pi_N (Bose) and X_(E1,N) = 0 (protected): PASS
+   superconformal anomalous dimensions gamma_MN = 2 X_MN / a_MN (Delta shift, units 1/N):
+     L2 x L2: -2.4  ~ -12/5
+     L2 x L4: 3.13862865224e-30  ~ 0
+     L3 x L3: -8.57142857143  ~ -60/7
+     L3 x L5: 1.87724415395e-27  ~ 0
+     L4 x L4: -20.0  ~ -20
+     L5 x L5: -38.1818181818  ~ -420/11
+W6c-b gamma_(L2 x L2) = -12/5 (Delta shift, units 1/N), as in W6/W6b: PASS
+   bosonic (1,1) channel, (h,hbar) = (4,8):  C0 = 4.8 /pi^4 N^2 (expect 4.8); gamma_DGTZ = -1.37142857143 /N
+W6c-c bosonic (4,8) singlet average reproduces DGTZ (4.36) gamma = -48/(35N) in the DGTZ normalisation of (4.33): PASS
+     L2 x L2: gamma = -2.4   closed form -2.4
+     L3 x L3: gamma = -8.5714285714286   closed form -8.5714285714286
+     L4 x L4: gamma = -20.0   closed form -20.0
+     L5 x L5: gamma = -38.181818181818   closed form -38.181818181818
+     L6 x L6: gamma = -64.615384615385   closed form -64.615384615385
+     L7 x L7: gamma = -100.8   closed form -100.8
+W6c-d gamma_(Ln x Ln) = -(n-1)n(n+1)(n+2)/(2(2n+1)N) for n = 2..7; all L_m x L_n (m != n) unrenormalised: PASS
+[W6c_twisted_unmixing.py: 19 s]
+==================== W6b_bosonic_gamma.py (separate run, 683 s) ====================
+   singlet-channel log coefficients: c11 = (3.5849e-44 + 9.1851e-45j)  c12 = (-4.7855e-33 + 1.08e-43j)  c22 = -9.6 /pi^4
+   gamma (bosonic route) = -2.4 /N
+W6b bosonic route reproduces gamma_(Delta=4 singlet) = -12/(5N) from the superblock route: PASS
+[exited with code 0]
