@@ -21,7 +21,7 @@ Can an AI reviewer recognise when the evidence leaves a question open? An explor
 
 [Worked example](https://github.com/sarthak-hep/PhD-Upgrade/tree/main/verification#one-error-two-checks) · [Prompts and responses](https://github.com/sarthak-hep/PhD-Upgrade/tree/main/verification#inspect-the-records) · [Proposed human review study](https://github.com/sarthak-hep/PhD-Upgrade/blob/main/verification/study-design.md)
 
-## [Wilson surfaces and the conformal bootstrap](https://github.com/sarthak-hep/PhD-Upgrade#readme)
+## [Wilson Surfaces and Conformal Bootstrap](https://github.com/sarthak-hep/PhD-Upgrade#readme)
 
 ![Three ways of pairing the same four operator insertions.](https://raw.githubusercontent.com/sarthak-hep/PhD-Upgrade/main/docs/channels.svg)
 
