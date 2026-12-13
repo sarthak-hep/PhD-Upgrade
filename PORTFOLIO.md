@@ -44,7 +44,9 @@ Substituting a solution back into a crossing equation tells me that it works. Cl
 
 ![Three ways of pairing the same four operator insertions.](https://raw.githubusercontent.com/sarthak-hep/PhD-Upgrade/main/docs/channels.svg)
 
-The three pairings describe the same four-point function. Requiring them to agree constrains the answer, but several solutions can survive. In my PhD work I use short-distance expansions and integral identities to distinguish them.
+I study how four local changes in the internal orientation of a Wilson surface interact. The three pairings above give different expansions of the same four-point function. I built a superspace framework in Mathematica to relate them, then used short-distance data and an integral identity to recover the leading interaction calculated from a membrane action. The same method produced a family of other solutions. My next question was how to tell them apart.
+
+[Read the project from the beginning](https://github.com/sarthak-hep/PhD-Upgrade#background) · [Notebook guide](https://github.com/sarthak-hep/PhD-Upgrade#notebook-guide) · [AI interventions by step](https://github.com/sarthak-hep/PhD-Upgrade#ai-interventions)
 
 - [Ten annotated Mathematica notebooks](https://github.com/sarthak-hep/PhD-Upgrade#notebook-guide) follow the calculation from superspace and superconformal blocks to tree-level solutions and one-loop crossing equations. Each includes the physics question, the calculation and checks on the result.
 - [From a four-point function to operator dimensions](https://github.com/sarthak-hep/PhD-Upgrade#families-of-solutions-and-operator-data) explains how logarithms encode changes in the spectrum. A [standalone Python check](https://github.com/sarthak-hep/PhD-Upgrade/blob/main/tower-and-anomaly/check_ope.py) recovers all 29 saved rules with exact fractions.
