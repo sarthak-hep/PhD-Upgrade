@@ -21,6 +21,25 @@ Can an AI reviewer recognise when the evidence leaves a question open? An explor
 
 [Worked example](https://github.com/sarthak-hep/PhD-Upgrade/tree/main/verification#one-error-two-checks) · [Prompts and responses](https://github.com/sarthak-hep/PhD-Upgrade/tree/main/verification#inspect-the-records) · [Proposed human review study](https://github.com/sarthak-hep/PhD-Upgrade/blob/main/verification/study-design.md)
 
+## Scientific epistemology in AI-assisted research
+
+Substituting a solution back into a crossing equation tells me that it works. Claiming it is the only physical solution requires ruling out alternatives. These papers inform how I decide what to automate, when to intervene and what evidence to ask for. The open questions are my own.
+
+**What can a single correlator tell us?**  
+[Ferrero and Meneghelli, *Unmixing the Wilson line defect CFT. Part II. Analytic bootstrap*](https://doi.org/10.1007/JHEP06%282024%29010) (JHEP, 2024) show how different correlation functions help separate contributions that appear together in a weighted average. In my Wilson surface problem, which additional correlators would distinguish operators that share the same symmetry labels?
+
+**When is a calculation complete?**  
+[Mao et al.](https://arxiv.org/abs/2610.21767) (2026 preprint) found that 83 of 229 attempts scoring at least 8/10 on the PhysClosureBench checklist still fell short of answering the full research question. Could an AI reviewer recognise that all the algebra is correct while the claim of uniqueness remains unsupported?
+
+**Did the code check the intended claim?**  
+[Eigner, Süli and Hollós, *Trust, but verify, audit and attribute*](https://arxiv.org/abs/2611.13042) (2026 preprint) checked two readings of the same claim. The maximum was $1/e$, so 0.37 was correct to two decimal places and false as an exact value. When AI infers a formula from my first few exact coefficients, what independent test could distinguish it from another formula that fits the same data?
+
+**What should a reviewer be able to reconstruct?**  
+[Luo, Kasirzadeh and Shah, *The more you automate, the less you see*](https://doi.org/10.1073/pnas.2610214123) (PNAS, 2026) found that an automated auditor’s accuracy on a balanced test rose from 53.7% with manuscripts alone to 81.5% with execution records. What would another physicist need to see to judge my decision to abandon the AI-generated interaction terms in my one-loop calculation?
+
+**How do we know whether an AI reviewer helps?**  
+[Zubeldia et al., *Auditing AI peer reviewers*](https://arxiv.org/abs/2611.17052) (2026 preprint) introduced 177 errors into 15 astrophysics papers. With structured prompts, one model’s detection rate rose from 11.9% to 37.3% and another’s from 60.5% to 61.3%. In my [proposed review study](https://github.com/sarthak-hep/PhD-Upgrade/blob/main/verification/study-design.md), I want to test whether a physicist choosing one targeted check helps AI catch more unsupported claims without rejecting more correct results.
+
 ## [Wilson Surfaces and Conformal Bootstrap](https://github.com/sarthak-hep/PhD-Upgrade#readme)
 
 ![Three ways of pairing the same four operator insertions.](https://raw.githubusercontent.com/sarthak-hep/PhD-Upgrade/main/docs/channels.svg)
