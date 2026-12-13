@@ -17,9 +17,9 @@ D for 1/2<rho<3/2: rho = 1 - cos(pi u)/2 and Gauss-Legendre in u and theta.
 f evaluated in arb ball arithmetic with precision chosen from |chi - chibar| (explicit Dbar's have
 (chi-chibar)^-19 denominators); ball radii are checked.
 """
+from pathlib import Path
 import numpy as np
 import sys, time, pickle
-sys.path.insert(0, '/home/claude/scripts')
 import flint
 from flint import acb, arb, ctx
 import beval
@@ -143,5 +143,5 @@ if __name__ == '__main__':
             print(f"  L[B{k[0]}{k[1]}]/pi = {tot[i]/np.pi: .13f}")
         print(f"  W[B00]/pi (original form, eq. 7 integral) = {tot[-1]/np.pi: .13f}   (claim: L[B00]/(2 pi) = {tot[0]/(2*np.pi): .13f})")
         sys.stdout.flush()
-    with open(f'/home/claude/scripts/s3_results_{Nr}_{Nth}.pkl', 'wb') as fh:
+    with open(Path(__file__).resolve().parent / f's3_results_{Nr}_{Nth}.pkl', 'wb') as fh:
         pickle.dump(results, fh)

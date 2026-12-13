@@ -10,7 +10,6 @@ import numpy as np
 from scipy.special import loggamma
 import sympy as sp
 import sys
-sys.path.insert(0, '/home/claude/scripts')
 from beval import eval_all
 from s1_mellin_and_functional import Mhat_B, s, r, t
 

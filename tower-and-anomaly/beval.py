@@ -2,11 +2,12 @@
 Arbitrary-precision (arb ball arithmetic, python-flint) evaluation of the explicit B_{a,b}(chi, chibar)
 built in dbar_flint.py (stored in B_explicit.pkl). chibar = conj(chi) (Euclidean section).
 """
+from pathlib import Path
 import pickle
 import flint
 from flint import acb, arb, ctx
 
-with open('/home/claude/scripts/B_explicit.pkl', 'rb') as fh:
+with open(Path(__file__).resolve().parent / 'B_explicit.pkl', 'rb') as fh:
     STORE = pickle.load(fh)
 
 def _prep(store):

@@ -7,8 +7,8 @@ curvature identity for each B_{a,b}:
       P2 := z^2 zb^2 d db f        = h1 + h2
       h1  = -(A + Ab)/2,  A = z^2 d (1 - zb db) f,  Ab = zb^2 db (1 - z d) f
 """
+from pathlib import Path
 import sys, pickle, time
-sys.path.insert(0, '/home/claude/scripts')
 import dbar_flint as DF
 Z, ZB, ONE = DF.Z, DF.ZB, DF.ONE
 
@@ -33,5 +33,5 @@ if __name__ == '__main__':
         t0 = time.time()
         out[ab] = build(*ab)
         print(ab, {k: v['E'] for k, v in out[ab].items()}, f"{time.time()-t0:.1f}s", flush=True)
-    with open('/home/claude/scripts/dks_store.pkl', 'wb') as fh:
+    with open(Path(__file__).resolve().parent / 'dks_store.pkl', 'wb') as fh:
         pickle.dump(out, fh)

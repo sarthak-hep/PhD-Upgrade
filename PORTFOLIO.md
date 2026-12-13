@@ -4,7 +4,7 @@
 
 [King’s College London](https://www.kcl.ac.uk/people/sarthak-talukdar) · [INSPIRE](https://inspirehep.net/authors/2750926) · [Personal website](https://sites.google.com/view/sarthak-talukdar/bio)
 
-I study how excitations interact on two-dimensional surfaces in quantum field theory. I use Mathematica to turn symmetry constraints into equations and check their solutions. I also co-authored a [book on topology, differential geometry and general relativity](https://github.com/sarthak-hep/sarthak-hep/blob/main/docs/book.md) for physics students.
+I study how excitations interact on two-dimensional surfaces in quantum field theory. I use Mathematica and Python to solve symmetry equations and test which solutions describe a physical system. I also co-authored a [book on topology, differential geometry and general relativity](https://github.com/sarthak-hep/sarthak-hep/blob/main/docs/book.md) for physics students.
 
 ## [Wilson surfaces and the conformal bootstrap](https://github.com/sarthak-hep/PhD-Upgrade#readme)
 
@@ -15,13 +15,29 @@ The three pairings describe the same four-point function. Requiring them to agre
 - [Ten research notebooks](https://github.com/sarthak-hep/PhD-Upgrade#notebook-guide) follow the calculation from superspace and superconformal blocks to tree-level solutions and one-loop crossing equations.
 - [Why did two tests return False?](https://github.com/sarthak-hep/PhD-Upgrade/blob/main/docs/monodromy.md) A worked example of how a dilogarithm identity resolves two apparent failures of a symbolic calculation. The derivation can be read directly on GitHub.
 
-## [Topology, geometry and relativity in Mathematica](https://github.com/diffgeo-topology-mathematica/DiffGeo_Topology_in_Mathematica)
+### [Ward identities on a surface defect](https://github.com/sarthak-hep/PhD-Upgrade/tree/main/surface-defect-ward)
+
+A symmetry test can fail for each contribution to a correlator and pass for their sum. In the [tree-level calculation](https://github.com/sarthak-hep/PhD-Upgrade/blob/main/surface-defect-ward/W5_dgtz_tree.py), I separate the two membrane interactions and test each one at three pairs of cross-ratios. The individual terms give nonzero residuals. Together they cancel to within $2\times10^{-37}$ in the units used by the code. The test is sensitive to the relative strength of the two interactions.
+
+### [Towers of solutions and the defect anomaly](https://github.com/sarthak-hep/PhD-Upgrade/tree/main/tower-and-anomaly)
+
+How far do two independent constraints narrow a family of solutions? Two examples, $H_{11}$ and $H_{13}$, have the same vanishing short-distance coefficient. The integrated anomaly separates them, giving $1$ and $0$ in units of $\pi$. The [exact calculation](https://github.com/sarthak-hep/PhD-Upgrade/blob/main/tower-and-anomaly/s5_two_functionals_exact.py) leaves five independent combinations invisible to both tests in the seven-function basis.
+
+## [Weight-shifting operators](https://github.com/sarthak-hep/PhD-Upgrade/tree/main/weight-shifting)
+
+Can we reuse a known conformal block when we change the external fields but keep the exchanged operator fixed? I proposed adapting a [construction for unitary supergroups](https://arxiv.org/abs/2506.08682) to the symmetries of Wilson lines and surfaces. I worked with AI to implement the operators and test their covariance in Python. The lectures start with a one-dimensional example and build up to tensor fields in superspace.
+
+One way to test a proposed formula is to change a coefficient deliberately. In [four tensor examples](https://github.com/sarthak-hep/PhD-Upgrade/blob/main/weight-shifting/code/negctrl.py), the change breaks covariance in three. The fourth projects out the altered term, so it still passes. All four outputs remain nonzero.
+
+[Lecture notes (PDF)](https://github.com/sarthak-hep/PhD-Upgrade/blob/main/weight-shifting/ws_lectures.pdf) · [LaTeX source](https://github.com/sarthak-hep/PhD-Upgrade/blob/main/weight-shifting/lecture_notes_source/ws_lectures.tex) · [Python and Wolfram Language checks](https://github.com/sarthak-hep/PhD-Upgrade/tree/main/weight-shifting/code)
+
+## [Topology, geometry and relativity in Mathematica](https://github.com/sarthak-hep/DiffGeo_Topology_in_Mathematica)
 
 ![The Hopf fibration shown with one circle, two linked circles and ten pairwise linked circles.](https://raw.githubusercontent.com/sarthak-hep/sarthak-hep/main/docs/hopf.svg)
 
 In Appendix A.2 of [*Elements of Topology, Differential Geometry and General Relativity for Physicists*](https://arxiv.org/abs/2608.23266), we trace a vector field from 40 starting points. Every path closes into a circle. Pick any two of these circles and they link exactly once.
 
-[Explore the Hopf fibration](https://github.com/sarthak-hep/sarthak-hep/blob/main/docs/book.md#the-hopf-fibration) · [Find all 47 notebooks by chapter](https://github.com/sarthak-hep/sarthak-hep/blob/main/docs/book.md#chapter-guide) · [Companion repository](https://github.com/diffgeo-topology-mathematica/DiffGeo_Topology_in_Mathematica)
+[Explore the Hopf fibration](https://github.com/sarthak-hep/sarthak-hep/blob/main/docs/book.md#the-hopf-fibration) · [Find all 47 notebooks by chapter](https://github.com/sarthak-hep/sarthak-hep/blob/main/docs/book.md#chapter-guide) · [Download the notebooks](https://github.com/sarthak-hep/DiffGeo_Topology_in_Mathematica/archive/refs/heads/main.zip) · [Co-authors’ repository](https://github.com/diffgeo-topology-mathematica/DiffGeo_Topology_in_Mathematica)
 
 ## [Finite groups in Mathematica](https://github.com/sarthak-hep/Group-Theory-by-Mathematica-#readme)
 

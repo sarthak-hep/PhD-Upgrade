@@ -1,6 +1,5 @@
 """Compare DKS's explicit leading-order h0 - h2 (DKS 2203.17157, h_i = (6/N) U^2[...]) with P0 - P2 built from B00."""
 import sys, pickle
-sys.path.insert(0, '/home/claude/scripts'); 
 import dbar_flint as DF, beval
 from flint import acb, arb, ctx
 import s7_dks_kernel_integrate as DI

@@ -10,7 +10,6 @@ from scipy import integrate
 from scipy.special import gamma, loggamma
 import sympy as sp
 import sys
-sys.path.insert(0, '/home/claude/scripts')
 from s1_mellin_and_functional import bracket, s, r, t
 
 def kernel_numeric(sh, rh):

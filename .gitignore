@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.pkl
+weight-shifting/lecture_notes_source/*.aux
+weight-shifting/lecture_notes_source/*.toc
+weight-shifting/lecture_notes_source/*.out
+weight-shifting/lecture_notes_source/*.log

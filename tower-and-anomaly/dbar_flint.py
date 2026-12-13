@@ -12,6 +12,7 @@ Raising operators (from the Mellin representation; see s1 docstring):
  R5: (D1,D2+1,D3,D4+1)   = D2 + u d_u + v d_v
  R6: (D1+1,D2,D3+1,D4)   = (Sigma-D4) + u d_u + v d_v
 """
+from pathlib import Path
 import flint, pickle, time
 
 ctx = flint.fmpz_mpoly_ctx.get(('z', 'zb'), 'lex')
@@ -188,13 +189,10 @@ if __name__ == '__main__':
     diff = A + Bx.mulpoly(-ONE)
     print("path-independence check Dbar_2422 (paths", p1, alt, "): difference is zero:", len(diff.num) == 0)
     # also check Dbar_3533 two paths
-    p1 = find_path((3, 5, 3, 3)); alt = [6, 5, 5, 1, 1, 2][:]
-    try:
-        Bx = dbar((3, 5, 3, 3), alt)
-        diff = dbar((3, 5, 3, 3), p1) + Bx.mulpoly(-ONE)
-        print("path-independence check Dbar_3533 (paths", p1, alt, "): difference is zero:", len(diff.num) == 0)
-    except AssertionError:
-        print("alt path wrong")
+    p1 = find_path((3, 5, 3, 3)); alt = [6, 5, 5, 1, 2]
+    Bx = dbar((3, 5, 3, 3), alt)
+    diff = dbar((3, 5, 3, 3), p1) + Bx.mulpoly(-ONE)
+    print("path-independence check Dbar_3533 (paths", p1, alt, "): difference is zero:", len(diff.num) == 0)
     for (a, b) in [(0,0),(1,0),(0,1),(2,0),(1,1),(3,0),(0,2)]:
         t0 = time.time()
         n, m = a+b+2, a+3*b+4
@@ -202,6 +200,6 @@ if __name__ == '__main__':
         out[(a, b)] = to_store(F)
         print(f"B{a}{b}: Dbar_({n},{m},{n},{n}) path={find_path((n,m,n,n))}; denominator exps (z,zb,1-z,1-zb,z-zb)={F.E}; "
               f"terms={ {k: len(v.to_dict()) for k, v in F.num.items()} }; {time.time()-t0:.1f}s", flush=True)
-    with open('/home/claude/scripts/B_explicit.pkl', 'wb') as fh:
+    with open(Path(__file__).resolve().parent / 'B_explicit.pkl', 'wb') as fh:
         pickle.dump(out, fh)
     print("saved")

@@ -2,7 +2,7 @@
 
 **Sarthak Talukdar** · Theoretical Physics, King’s College London · [Research portfolio](PORTFOLIO.md) · [Worked example](docs/monodromy.md)
 
-How much can symmetry tell us about four excitations on a Wilson surface? These ten Mathematica notebooks accompany my MPhil-to-PhD upgrade report. They cover the first 18 months of my work on the displacement multiplet in six-dimensional $\mathcal{N}=(2,0)$ theory.
+How much can symmetry tell us about four excitations on a Wilson surface? The ten Mathematica notebooks in this directory accompany my MPhil-to-PhD upgrade report. They cover the first 18 months of my work on the displacement multiplet in six-dimensional $\mathcal{N}=(2,0)$ theory.
 
 ![The same four labelled insertions paired as 12 and 34, 13 and 24, or 14 and 23.](docs/channels.svg)
 
@@ -13,6 +13,18 @@ Each pairing gives a different way to expand the same four-point function. Cross
 - **For a quick calculation**, open [characters.nb](characters.nb) and evaluate the definitions under **sl(2)**. The example `sl2productexpand[{2}, {2}]` gives labels 0, 2 and 4. The dimensions agree, since $3 \times 3 = 1 + 3 + 5$.
 - **For the main physics result**, follow [treeboot.nb](treeboot.nb) from **Crossing and Braiding** through **Final Correlator**. The integral identity fixes `lambda[D2,D2,1]` to −9 in the notebook's conventions.
 - **To read a calculation without Mathematica**, see [why two single-valuedness tests initially return False](docs/monodromy.md). The residuals vanish after applying a dilogarithm identity.
+
+## Research code and lecture notes
+
+Each project includes a worked example, dependencies and instructions for running the checks. The Python examples run independently of the Mathematica notebooks.
+
+| Project | Calculation to try |
+| --- | --- |
+| [Surface-defect Ward identities](surface-defect-ward/) | Test the two membrane interactions separately, then check that their sum satisfies the Ward identities. |
+| [Towers of solutions and the defect anomaly](tower-and-anomaly/) | Compute two observables exactly and find the five directions they leave undetermined in a seven-function basis. |
+| [Weight-shifting operators](weight-shifting/) | Start with a one-dimensional block, then alter a coefficient to test which tensor channels detect the error. [Read the lecture notes](weight-shifting/ws_lectures.pdf). |
+
+The [original scripts and lecture source](https://github.com/sarthak-hep/PhD-Upgrade/tree/dd85d6d0d466de9e2aad912ffa78b26ea3fd2c80) are preserved in Git history. The current version uses local paths, separates the SymPy and FLINT caches and corrects the second sequence of raising operations in the $\bar D_{3533}$ consistency check.
 
 ## Notebook guide
 

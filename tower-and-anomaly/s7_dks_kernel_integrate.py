@@ -7,14 +7,14 @@ Integration over the upper half of the unit disc (x2 by conjugation symmetry), s
   B : |chi-1| < 1/2, |chi| < 1      polar about 1, graded GL in R, GL in phi on [arccos(-R/2), pi]
   D : 1/2 <= |chi| <= 1 minus B      rho = 1/2 + u^2/2, GL in u and theta on [theta_min, pi]
 """
+from pathlib import Path
 import sys, pickle, time
 import numpy as np
-sys.path.insert(0, '/home/claude/scripts')
 import flint
 from flint import acb, arb, ctx
 import beval
 
-with open('/home/claude/scripts/dks_store.pkl', 'rb') as fh:
+with open(Path(__file__).resolve().parent / 'dks_store.pkl', 'rb') as fh:
     RAW = pickle.load(fh)
 KEYS = [(0,0),(1,0),(0,1),(2,0),(1,1),(3,0),(0,2)]
 COMP = ['P0', 'P2', 'S']
@@ -94,7 +94,7 @@ if __name__ == '__main__':
     t0 = time.time()
     tot, maxim = run(Nr, Nth)
     res = {o: tot[i] for i, o in enumerate(ORDER)}
-    with open(f'/home/claude/scripts/dks_{Nr}_{Nth}.pkl', 'wb') as fh:
+    with open(Path(__file__).resolve().parent / f'dks_{Nr}_{Nth}.pkl', 'wb') as fh:
         pickle.dump(res, fh)
     print(f"Nr={Nr} Nth={Nth} time={time.time()-t0:.0f}s max|im|={maxim:.1e}")
     for k in KEYS:

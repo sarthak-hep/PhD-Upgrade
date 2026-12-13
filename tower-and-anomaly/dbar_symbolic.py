@@ -12,6 +12,7 @@ Raising operators (derived from the Mellin representation, see s1 docstring):
  R5: (D1,D2+1,D3,D4+1)   = D2 + u d_u + v d_v
  R6: (D1+1,D2,D3+1,D4)   = (Sigma-D4) + u d_u + v d_v
 """
+from pathlib import Path
 import sympy as sp
 import itertools, pickle, os, time
 
@@ -157,6 +158,6 @@ if __name__ == '__main__':
         out[(a, b)] = store
         sizes = {k: (len(v[0]), len(v[1])) for k, v in store.items()}
         print(f"   done in {time.time()-t0:.1f}s; terms (num,den) per basis: {sizes}", flush=True)
-    with open('/home/claude/scripts/B_explicit.pkl', 'wb') as fh:
+    with open(Path(__file__).resolve().parent / 'B_symbolic.pkl', 'wb') as fh:
         pickle.dump(out, fh)
     print("saved")

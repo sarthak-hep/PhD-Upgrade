@@ -6,7 +6,6 @@ Two independent evaluations for each B_{a,b}:
       c[M] = int dr/(2 pi i) G(r)G(r+1)G(1-r)G(2-r) M(0, 1-r, r),  Re r = 1/3  (mpmath quadrature)
 """
 import sys
-sys.path.insert(0, '/home/claude/scripts')
 import mpmath as mp
 import beval
 mp.mp.dps = 30
